@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.22.0');
+define('AMATCHLESS_VERSION', '3.23.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -224,6 +224,9 @@ require_once get_template_directory() . '/inc/leads.php';
 
 /* ── Ad landing pages (/lp/…/), /thank-you/, their lead form, Google Sheet and Conversions API live in inc/landing.php ── */
 require_once get_template_directory() . '/inc/landing.php';
+
+/* ── /llms.txt (site guide for AI assistants) lives in inc/llms.php ── */
+require_once get_template_directory() . '/inc/llms.php';
 
 function amatchless_contact_submit() {
     check_ajax_referer('amatchless_contact_nonce', 'nonce');
