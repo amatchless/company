@@ -11,33 +11,61 @@
  */
 defined('ABSPATH') || exit;
 
-// Hand-written part: who we are and what we do. Plain Markdown.
+// Hand-written part: who we are, who we help, how we work and what we do. Plain Markdown.
 function amatchless_llms_intro() {
     return <<<MD
 # Amatchless
 
-> Amatchless is a Delhi-based digital agency and one-stop partner for custom software, AI and automation, and marketing. We learn how a business works and where it is losing time or customers, then build what makes it efficient and market it to grow. One team plans and delivers all of it, for brands, creators and businesses in India and worldwide.
+> Amatchless is a digital agency based in Delhi, India, and a one-stop partner for custom software, AI and automation, and marketing. We learn how a business works and where it is losing time, money or customers, then build what makes it efficient (software, AI tools, automations) and market it to grow (SEO, ads, influencer, content and social). One senior team plans and delivers all of it, for businesses, founders and creators in India, the US and Canada.
 
-Key facts:
+## About Amatchless
 
-- What we do: business discovery and strategy, custom software and websites, AI solutions, process automation, SEO (including AEO and GEO, visibility in AI answers), digital marketing and ads (Google and Meta), influencer marketing, and content, social and branding.
-- How we work: a free 30-minute discovery call, then a clear written plan of what to build, automate and market, in order of impact, with the price before any commitment. We reply to enquiries within 24 hours.
-- Where: Delhi, India. We work with clients across India and abroad (including the US and Canada).
-- Ownership: software ownership, access and data handling are agreed in writing before work starts.
+Amatchless ("peerless by name, relentless by nature") was started to be the one partner a business needs to run better and grow faster. Most businesses juggle a developer here, a marketing freelancer there and a stack of tools that don't talk to each other. Amatchless replaces that with one team that understands the business first, suggests how to make it more efficient, and then builds and runs the fix with the client.
+
+What makes us different:
+
+- Understand first: every plan starts with the client's business and its real pain points, not a template.
+- One accountable team: strategy, software, AI and marketing in one room, with one point of contact.
+- Systems that scale: we automate the repeatable work so growth doesn't depend on hustle.
+- Honest partnership: clear reporting, straight talk and no jargon.
+- Senior team, direct access: clients work 1:1 with the people doing the work.
+
+At a glance:
+
+- Based in: Delhi, India. Working with clients worldwide.
+- Countries served: India, the United States and Canada.
+- Services: 8 core services under one roof, across software, AI, automation and marketing.
+- Results: 4x return on ad spend delivered on Meta ads for a D2C clothing brand.
+
+## Who we help
+
+- Businesses and founders, from local shops to funded startups: we find what is slowing the business down, then fix it with custom software, AI and automation, and marketing that brings in qualified leads.
+- D2C and e-commerce brands: online stores, Meta and Google ads built for return on ad spend, creative testing and conversion tracking.
+- Service and local businesses (studios, salons, travel and hospitality): SEO, Google Maps and review growth, visibility in AI answers, booking and lead-handling automation.
+- Creators and influencers: audience growth, brand deals through influencer marketing, and launching their own products and stores, with a team that treats their name as an asset.
+
+## How we work
+
+1. Understand (listen): we learn the business, its customers and where time and money leak, before suggesting anything. This starts with a free 30-minute discovery call.
+2. Recommend (advise): a clear written plan of what to build, automate and market, ranked by impact on revenue and efficiency, with the price agreed before any commitment.
+3. Build (deliver): software, AI, automations and campaigns go live, built by one team to one plan.
+4. Scale (improve): we measure, refine and automate what works, so results build on themselves.
+
+Enquiries get a reply within 24 hours. Ownership of software, access and data handling are agreed in writing before work starts.
 MD;
 }
 
-// The services, in the order shown on /services/: [name, one-line description].
+// The services, in the order shown on /services/: [name, what it is, what it includes].
 function amatchless_llms_services() {
     return [
-        ['Business discovery and strategy', 'We learn how you operate, find the pain points and bottlenecks, and hand you a clear plan to run leaner and grow faster.'],
-        ['Custom software and web', 'Software, apps, dashboards, websites and online stores built around how the business actually works.'],
-        ['AI solutions', 'AI assistants and tools put to work where they save the most time or win the most business.'],
-        ['Process automation', 'Connecting existing tools and automating repeatable work such as leads, follow-ups, reporting and operations.'],
-        ['SEO, AEO and GEO', 'Technical, on-page and content SEO, local and map listings, and content that AI assistants can find and quote.'],
-        ['Digital marketing and ads', 'Google and Meta campaigns built for return on ad spend across Search, Social and Shopping.'],
-        ['Influencer marketing', 'Creators and campaigns matched to the brand, with tracking so campaigns can be judged on sales.'],
-        ['Content, social and branding', 'Brand identity, storytelling and social media, from strategy through production.'],
+        ['Business discovery and strategy', 'We learn how the business operates, find the pain points and bottlenecks, and hand over a clear plan to run leaner and grow faster.', 'Process and tool review, customer journey review, prioritised roadmap of what to build, automate and market.'],
+        ['Custom software and web', 'Software, apps, portals, dashboards, websites and online stores built around how the business actually works, not the other way round.', 'Websites, e-commerce stores, booking systems, client portals, internal dashboards, integrations.'],
+        ['AI solutions', 'AI assistants and tools, trained on the brand and its data, put to work where they save the most time or win the most business.', 'AI chat and enquiry assistants, drafting and summarising tools, AI built into existing workflows.'],
+        ['Process automation', 'Connecting existing tools and automating repeatable work so it runs on its own and the team can focus on growth.', 'Lead capture and instant follow-up, CRM and sheet sync, WhatsApp and email automation, reporting, HR and onboarding flows, back-office tasks.'],
+        ['SEO, AEO and GEO', 'Ranking where buyers search: technical, on-page and content SEO engineered to last, plus visibility in AI answers (answer engine and generative engine optimisation).', 'Technical SEO, keyword and content strategy, local SEO and Google Business Profile, Google Maps and reviews, content AI assistants can find and quote.'],
+        ['Digital marketing and ads', 'Google and Meta (Facebook and Instagram) campaigns built for return on ad spend across Search, Social and Shopping.', 'Campaign strategy, ad creative and testing, Meta Pixel and Conversions API, Google tag and conversion tracking, reporting on ROAS.'],
+        ['Influencer marketing', 'Creators and campaigns matched to the brand, so the right audiences hear about it from voices they trust, tracked on sales rather than likes.', 'Creator search and shortlists, outreach and negotiation, content briefs, campaign management, sales tracking.'],
+        ['Content, social and branding', 'Brand identity, storytelling and social media that earn attention and compound, from strategy through production.', 'Brand positioning and identity, social media management, content calendars, graphic design, short-form video and editing.'],
     ];
 }
 
@@ -60,10 +88,14 @@ function amatchless_llms_txt() {
 
     $out[] = '## Services';
     $out[] = '';
-    foreach (amatchless_llms_services() as [$name, $text]) {
-        $out[] = '- ' . $name . ': ' . $text;
+    foreach (amatchless_llms_services() as [$name, $text, $incl]) {
+        $out[] = '### ' . $name;
+        $out[] = '';
+        $out[] = $text;
+        $out[] = '';
+        $out[] = 'Includes: ' . $incl;
+        $out[] = '';
     }
-    $out[] = '';
 
     $out[] = '## Main pages';
     $out[] = '';
@@ -107,9 +139,11 @@ function amatchless_llms_txt() {
     $out[] = '## FAQ';
     $out[] = '';
     foreach (amatchless_faqs() as [$q, $a]) {
-        $out[] = '- ' . amatchless_llms_clean($q) . ' ' . amatchless_llms_clean($a);
+        $out[] = '### ' . amatchless_llms_clean($q);
+        $out[] = '';
+        $out[] = amatchless_llms_clean($a);
+        $out[] = '';
     }
-    $out[] = '';
 
     $out[] = '## Contact';
     $out[] = '';
