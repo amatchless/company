@@ -3,6 +3,14 @@
 // Quotes live in inc/testimonials.php. Visitors see approved ones only; nothing renders until one is approved.
 $tms = amatchless_visible_testimonials();
 if (!$tms) return;
+// Optional $args from a service page: 'feature' => slug of the quote to show large and first, 'first' => slugs to show next.
+if (!empty($args['feature'])) {
+    $lead = array_merge([$args['feature']], $args['first'] ?? []);
+    $rank = function ($t) use ($lead) { $i = array_search($t['slug'], $lead, true); return $i === false ? 99 : $i; };
+    foreach ($tms as &$t) { $t['featured'] = ($t['slug'] === $args['feature']); }
+    unset($t);
+    usort($tms, function ($a, $b) use ($rank) { return $rank($a) <=> $rank($b); });
+}
 $drafts = count(array_filter($tms, function ($t) { return empty($t['approved']); }));
 $star   = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';
 ?>
