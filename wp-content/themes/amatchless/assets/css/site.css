@@ -999,3 +999,8 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
 @media (max-width:359px){
   .brand span{display:none}
 }
+
+/* ---- influencer marketing page (reuses the social and SEO page layouts) ---- */
+.im-card{background-color:var(--yellow)}
+.im-card .ch-caption{background:#fff}
+@media (min-width:1180px){.im-steps{grid-template-columns:repeat(5, minmax(0, 1fr))}}
