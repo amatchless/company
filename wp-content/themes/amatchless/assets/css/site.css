@@ -756,10 +756,59 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
   .bc-plan{transform:none;box-shadow:6px 6px 0 var(--ink)}
 }
 
-/* seven header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
-@media (max-width:1240px){.navlinks{gap:20px;font-size:15px}}
-@media (max-width:1140px){.navlinks .nav-how{display:none}}
-@media (max-width:1000px){.navlinks{display:none}.menu-btn{display:inline-flex}}
+/* ---- AI automation page (reuses the business consultancy hero, proof, grid and compare styles) ---- */
+.aa-audit{background-color:var(--mint)}
+.aa-h1{font-size:clamp(42px, 5.6vw, 84px)}
+.aa-cases{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:20px}
+.aa-case{background:#fff;color:var(--ink);border:var(--line);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:14px;box-shadow:6px 6px 0 var(--ink);transition:transform .3s}
+.aa-case:hover{transform:translateY(-6px) rotate(-.6deg)}
+.aa-tag{align-self:flex-start;background:var(--c);border:var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:12px;letter-spacing:.1em}
+.aa-yellow{--c:var(--yellow)}
+.aa-mint{--c:var(--mint)}
+.aa-pink{--c:var(--pink)}
+.aa-case h3{font-size:clamp(24px, 2.2vw, 30px);font-weight:800;line-height:1}
+.aa-ba{display:flex;flex-direction:column;gap:10px;flex-grow:1}
+.aa-ba p{font-size:15px;line-height:1.5;border-radius:16px;padding:12px 14px}
+.aa-ba b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.aa-before{background:#EEEAF7;color:var(--muted);text-decoration:none}
+.aa-before b{color:var(--muted)}
+.aa-after{background:var(--c);border:var(--line)}
+.aa-win{font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1.15;display:flex;gap:10px;align-items:flex-start}
+.aa-win::before{content:"⚡";flex-shrink:0}
+.aa-maths{margin-top:8px;background:var(--ink);color:#fff;border:3px solid var(--ink);border-radius:28px;padding:clamp(22px, 3vw, 36px);display:flex;flex-direction:column;gap:18px;box-shadow:8px 8px 0 var(--yellow)}
+.aa-maths-title{font-family:var(--f-display);font-weight:800;font-size:clamp(24px, 2.6vw, 34px);letter-spacing:-.03em;line-height:1}
+.aa-maths ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px}
+.aa-maths li{display:flex;flex-direction:column;gap:4px;border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:18px}
+.aa-m-v{font-family:var(--f-display);font-weight:800;font-size:40px;line-height:1;color:var(--mint)}
+.aa-m-what{font-size:15px;color:rgba(255,255,255,.85)}
+.aa-m-x{font-weight:700;font-size:15px;margin-top:6px}
+.aa-m-total{font-family:var(--f-display);font-weight:800;font-size:26px;color:var(--yellow);letter-spacing:-.02em}
+.aa-maths-note{font-size:14px;color:rgba(255,255,255,.7)}
+.aa-tools{list-style:none;margin:0;padding:0;gap:10px}
+.aa-tools li{border:var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:16px;background:#fff;transition:background .2s,transform .2s}
+.aa-tools li:nth-child(3n+1):hover{background:var(--yellow)}
+.aa-tools li:nth-child(3n+2):hover{background:var(--mint)}
+.aa-tools li:nth-child(3n):hover{background:var(--pink)}
+.aa-tools li:hover{transform:rotate(-3deg)}
+.aa-tools .aa-tools-more{background:var(--ink);color:#fff}
+.sx-dark .sx-more{color:#fff}
+.sx-dark .sx-more:hover{color:var(--mint)}
+@media (max-width:1060px){
+  .aa-cases{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+@media (max-width:760px){
+  .aa-maths ul{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .aa-cases{grid-template-columns:1fr}
+  .aa-case{box-shadow:4px 4px 0 var(--ink)}
+  .aa-tools li{font-size:14px;padding:6px 14px}
+}
+
+/* eight header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
+@media (max-width:1320px){.navlinks{gap:20px;font-size:15px}}
+@media (max-width:1220px){.navlinks .nav-how{display:none}}
+@media (max-width:1080px){.navlinks{display:none}.menu-btn{display:inline-flex}}
 
 /* ---- footer ---- */
 .foot{padding:24px var(--gutter) 48px}

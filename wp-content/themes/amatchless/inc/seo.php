@@ -31,8 +31,8 @@ function amatchless_seo_map() {
             'desc'  => 'Amatchless is one team for creative, media and code. We understand your business first, then build and market what helps it run leaner and grow faster.',
         ],
         'ai-automation' => [
-            'title' => 'AI & Automation for Business | Amatchless',
-            'desc'  => 'Practical AI and automation that cut manual work in sales, HR and onboarding, plus custom software built around how your business runs.',
+            'title' => 'AI Automation Agency India | Workflow Automation | Amatchless',
+            'desc'  => 'Business automation services: marketing, sales and CRM, reporting, AI chatbots and Zapier, Make or n8n workflows. Book a free automation audit.',
         ],
         'contact' => [
             'title' => 'Contact Amatchless | Book a Discovery Call',
@@ -212,3 +212,48 @@ function amatchless_consultancy_schema() {
     echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
 add_action('wp_head', 'amatchless_consultancy_schema');
+
+/* ── /ai-automation/: Service and FAQ structured data, built from the same copy the page shows ── */
+function amatchless_automation_schema() {
+    if (amatchless_seo_key() !== 'ai-automation') return;
+    $url  = amatchless_page_url('ai-automation');
+    $seo  = amatchless_seo_map()['ai-automation'];
+    $org  = ['@id' => 'https://amatchless.com/#organization'];
+    $subs = ['Marketing automation', 'Sales and CRM automation', 'Reporting and analytics automation', 'AI-powered chatbots', 'Custom workflow automation (Zapier, Make, n8n)', 'AI integration services'];
+    // Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
+    $graph = [[
+        '@type'       => 'Service',
+        '@id'         => $url . '#service',
+        'name'        => 'AI Automation',
+        'serviceType' => 'Business process and workflow automation',
+        'description' => $seo['desc'],
+        'url'         => $url,
+        'provider'    => [
+            '@type' => 'Organization',
+            '@id'   => $org['@id'],
+            'name'  => 'Amatchless',
+            'url'   => 'https://amatchless.com/',
+            'email' => AMATCHLESS_EMAIL,
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
+        ],
+        'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
+        'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+        'hasOfferCatalog' => [
+            '@type' => 'OfferCatalog',
+            'name'  => 'AI automation services',
+            'itemListElement' => array_map(function ($n) use ($org) {
+                return ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $n, 'provider' => $org]];
+            }, $subs),
+        ],
+    ], [
+        '@type'      => 'FAQPage',
+        '@id'        => $url . '#faq',
+        'url'        => $url,
+        'inLanguage' => 'en-IN',
+        'mainEntity' => array_map(function ($qa) {
+            return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
+        }, amatchless_automation_faqs()),
+    ]];
+    echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+}
+add_action('wp_head', 'amatchless_automation_schema');

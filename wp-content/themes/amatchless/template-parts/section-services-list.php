@@ -41,6 +41,12 @@
           ['grow',       '',        'influencer', 'Influencer Marketing',              'Creators and campaigns matched to your brand, so the right audiences hear about you from voices they trust.'],
           ['grow',       'wide',    'content',    'Content, Social &amp; Branding',    'Identity, stories and social that earn attention and compound, from strategy through production.'],
       ];
+      // Cards with their own service page: icon => [page slug, link text].
+      $more = [
+          'discovery'  => ['business-consultancy', 'Explore business consultancy'],
+          'ai'         => ['ai-automation', 'Explore AI automation'],
+          'automation' => ['ai-automation', 'Explore AI automation'],
+      ];
       $groups = ['understand' => 'UNDERSTAND', 'build' => 'BUILD &amp; AUTOMATE', 'grow' => 'MARKET &amp; GROW'];
       foreach ($svcs as $i => [$grp, $size, $icon, $title, $text]) : ?>
       <article class="sx-card sx-<?php echo $grp; ?><?php echo $size ? ' sx-' . $size : ''; ?> reveal">
@@ -51,8 +57,10 @@
           <h3><?php echo $title; ?></h3>
           <p><?php echo esc_html($text); ?></p>
         </div>
+        <?php if (isset($more[$icon])) : ?>
+        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url($more[$icon][0])); ?>"><?php echo esc_html($more[$icon][1]); ?> <span aria-hidden="true">→</span></a>
+        <?php endif; ?>
         <?php if ($size === 'feature') : ?>
-        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Explore business consultancy <span aria-hidden="true">→</span></a>
         <span class="sx-start" aria-hidden="true">Start here</span>
         <?php endif; ?>
       </article>

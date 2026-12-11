@@ -2,7 +2,7 @@
 <?php
 // $args['service']: the option to preselect when the form sits on a service page.
 $pick = $args['service'] ?? '';
-$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO', 'Digital marketing & ads', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
+$opts = ['Business consultancy', 'AI automation', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO', 'Digital marketing & ads', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
 ?>
 <div class="lead-card" id="book">
   <form id="leadForm" novalidate>

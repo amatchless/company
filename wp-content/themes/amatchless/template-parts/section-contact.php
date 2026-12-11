@@ -1,4 +1,5 @@
 <!-- ============ CTA / CONTACT ============ -->
+<?php // $args['cta'] / $args['cta_id']: a service page's own button label and tracking id; $args['service'] preselects the form. ?>
 <section class="cta-sec" id="contact">
   <div class="cta">
     <div class="blob cta-blob" aria-hidden="true"></div>
@@ -10,7 +11,7 @@
         <h2 class="h2 h2-xl reveal">Let's make your business <span style="color:#FFE14D">matchless.</span></h2>
         <p class="cta-lede">Tell us what's slowing you down and where you want to be in twelve months. Pick a 30-minute slot on our calendar, or send us a message and we'll reply within 24 hours.</p>
         <div class="btn-row">
-          <a class="btn btn-yellow btn-lg" <?php echo amatchless_calendly_attrs(); ?> id="ctaBook">Book a discovery call <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-yellow btn-lg" <?php echo amatchless_calendly_attrs(); ?> id="ctaBook"<?php if (!empty($args['cta_id'])) echo ' data-cta="' . esc_attr($args['cta_id']) . '"'; ?>><?php echo esc_html($args['cta'] ?? 'Book a discovery call'); ?> <span aria-hidden="true">↗</span></a>
           <a class="btn btn-outline-white btn-lg" href="mailto:<?php echo esc_attr(AMATCHLESS_EMAIL); ?>"><?php echo esc_html(AMATCHLESS_EMAIL); ?></a>
         </div>
         <ul class="cta-contacts">

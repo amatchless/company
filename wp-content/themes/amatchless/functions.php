@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.24.0');
+define('AMATCHLESS_VERSION', '3.28.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -67,7 +67,7 @@ function amatchless_create_section_pages() {
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
-        'ai-automation' => 'Custom software, AI and automation built around your business so processes run on their own.',
+        'ai-automation' => 'AI automation for growing businesses: marketing, sales and CRM, reporting, chatbots and custom workflows. Book a free automation audit.',
         'contact'       => 'Book a discovery call, email or WhatsApp the Amatchless team. We reply within 24 hours.',
         'careers'       => 'Work at Amatchless: social media and Meta ads for real brands, in a small team that is growing.',
     ];
@@ -113,6 +113,19 @@ function amatchless_consultancy_faqs() {
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
         ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
+    ];
+}
+
+// Questions on /ai-automation/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_automation_faqs() {
+    return [
+        ['What is AI automation, and how is it different from regular automation?', 'Regular automation follows fixed rules: when a form is filled in, add a row and send an email. AI automation adds judgement to those steps, so a workflow can read an enquiry, sort it, draft a reply or summarise a report. We use both, and keep a person in the loop wherever a decision matters.'],
+        ['Which processes should a business automate first?', 'The ones your team repeats most often, the same way every time, and that cost you money when they are slow or forgotten: replying to leads, follow-ups, invoicing, reporting and onboarding. The free automation audit ranks your processes by the hours and money each automation would save, so you start with the fastest payback.'],
+        ['Do we need to change the tools we already use?', 'Usually not. We connect the apps you already pay for, such as Google Workspace, your CRM, WhatsApp Business, Shopify or your accounting software, using Zapier, Make, n8n or their own APIs. We only suggest a new tool or custom software where it clearly saves more than it costs.'],
+        ['How much do your automation services cost?', 'It depends on how many workflows we build and how complex they are. The automation audit is free, and you get a plan with the hours saved and the price for each automation before you commit to anything. Any tool subscriptions are billed to you directly, in your own accounts.'],
+        ['How long does it take to set up an automation?', 'It depends on the workflow and the tools involved. Your plan gives a timeline for each automation, and we start with the quick wins so you see time saved early while larger workflows are built and tested.'],
+        ['Is our data safe with AI and automation tools?', 'Yes. Everything is built in accounts you own, we only connect the data a workflow needs, and we agree confidentiality, access and data handling in writing before any work starts. Where data is sensitive, we choose tools and settings that keep it out of AI model training.'],
+        ['What happens if an automation breaks or one of our tools changes?', 'Every workflow we build has error alerts and a manual fallback, so nothing is silently lost. We document each automation and train your team on it, and we can monitor and maintain your workflows on an ongoing basis.'],
     ];
 }
 
