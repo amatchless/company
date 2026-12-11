@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.24.0');
+define('AMATCHLESS_VERSION', '3.25.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -29,6 +29,7 @@ function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
         'business-consultancy' => ['Business Consultancy', 'services'],
+        'seo-aeo-geo'   => ['SEO, AEO & GEO', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -61,10 +62,11 @@ function amatchless_terms_url()   { return home_url('/terms/'); }
 
 // Create the section pages once per set (only the ones that don't exist yet). Bump the number when a page is added.
 function amatchless_create_section_pages() {
-    if (get_option('amatchless_pages_created') === '4') return;
+    if (get_option('amatchless_pages_created') === '5') return;
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
+        'seo-aeo-geo'   => 'SEO, AEO and GEO services: technical, on-page and local SEO to rank on Google, plus answer and generative engine optimisation so AI Overviews, ChatGPT and Gemini recommend you.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'Custom software, AI and automation built around your business so processes run on their own.',
@@ -81,7 +83,7 @@ function amatchless_create_section_pages() {
             'post_excerpt' => $excerpts[$slug],
         ]);
     }
-    update_option('amatchless_pages_created', '4');
+    update_option('amatchless_pages_created', '5');
 }
 add_action('init', 'amatchless_create_section_pages', 20);
 
@@ -113,6 +115,19 @@ function amatchless_consultancy_faqs() {
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
         ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
+    ];
+}
+
+// Questions on /seo-aeo-geo/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_seo_faqs() {
+    return [
+        ['What is the difference between SEO, AEO and GEO?', 'SEO (search engine optimisation) gets your pages ranked in Google\'s results so people click through. AEO (answer engine optimisation) makes your content the direct answer shown in featured snippets, AI Overviews and voice assistants. GEO (generative engine optimisation) makes your brand one that ChatGPT, Gemini and other AI assistants name and cite when someone asks for a recommendation. They build on each other, so we run them as one plan.'],
+        ['What is answer engine optimisation (AEO)?', 'AEO is the work of making your content the answer a search engine or assistant gives directly, without the searcher scrolling. It means clear question-and-answer content, well-structured pages and FAQ and other structured data, so you win featured snippets, People Also Ask boxes, AI Overviews and voice search answers.'],
+        ['What is generative engine optimisation (GEO)?', 'GEO is the work of getting your brand mentioned and cited in answers from AI assistants like ChatGPT, Gemini, Perplexity and Claude. AI tools recommend brands they can verify, so GEO focuses on consistent facts about your business across the web, content worth quoting, and mentions on sites those tools trust.'],
+        ['How long does SEO take to show results?', 'Technical and local fixes can show movement sooner, while competitive keywords and AI visibility take longer to build. Your free audit tells you where the quick wins are and what to expect for each goal, so you know the timeline before you start.'],
+        ['Can you guarantee a #1 ranking or a mention in ChatGPT?', 'No, and you should be wary of anyone who does. Google and AI assistants decide what they show. What we can promise is the work that makes you the strongest answer: a technically sound site, content that answers your buyers\' questions, and a reputation those systems can verify.'],
+        ['How much do your SEO services cost?', 'It depends on your site, your market and your goals. Every engagement starts with a free SEO audit, so you see the plan and the price before you commit to anything.'],
+        ['Do you work with businesses outside India?', 'Yes. We are an SEO agency based in Delhi and work with businesses across India, the US and Canada, including local SEO for businesses that serve a city or region.'],
     ];
 }
 

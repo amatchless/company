@@ -22,6 +22,10 @@ function amatchless_seo_map() {
             'title' => 'Business Consultancy Services in India | Amatchless',
             'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
         ],
+        'seo-aeo-geo' => [
+            'title' => 'SEO, AEO & GEO Agency in India | Amatchless',
+            'desc'  => 'SEO agency in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free SEO audit.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -168,20 +172,15 @@ function amatchless_faq_schema() {
 }
 add_action('wp_head', 'amatchless_faq_schema');
 
-/* ── /business-consultancy/: Service and FAQ structured data, built from the same copy the page shows ── */
-function amatchless_consultancy_schema() {
-    if (amatchless_seo_key() !== 'business-consultancy') return;
-    $url  = amatchless_page_url('business-consultancy');
-    $seo  = amatchless_seo_map()['business-consultancy'];
-    $org  = ['@id' => 'https://amatchless.com/#organization'];
-    $subs = ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'];
-    // Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
-    $graph = [[
+/* ── Service pages: Service and FAQ structured data, built from the same copy the page shows ── */
+// Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
+function amatchless_service_schema($key, array $service, array $subs, array $faqs) {
+    $url = amatchless_page_url($key);
+    $org = ['@id' => 'https://amatchless.com/#organization'];
+    $graph = [array_merge([
         '@type'       => 'Service',
         '@id'         => $url . '#service',
-        'name'        => 'Business Consultancy',
-        'serviceType' => 'Business consulting',
-        'description' => $seo['desc'],
+        'description' => amatchless_seo_map()[$key]['desc'],
         'url'         => $url,
         'provider'    => [
             '@type' => 'Organization',
@@ -192,23 +191,43 @@ function amatchless_consultancy_schema() {
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
         ],
         'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
-        'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+    ], $service, [
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
-            'name'  => 'Business consulting services',
+            'name'  => $service['name'] . ' services',
             'itemListElement' => array_map(function ($n) use ($org) {
                 return ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $n, 'provider' => $org]];
             }, $subs),
         ],
-    ], [
+    ]), [
         '@type'      => 'FAQPage',
         '@id'        => $url . '#faq',
         'url'        => $url,
         'inLanguage' => 'en-IN',
         'mainEntity' => array_map(function ($qa) {
             return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
-        }, amatchless_consultancy_faqs()),
+        }, $faqs),
     ]];
     echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
-add_action('wp_head', 'amatchless_consultancy_schema');
+
+function amatchless_service_page_schema() {
+    $key = amatchless_seo_key();
+    if ($key === 'business-consultancy') {
+        amatchless_service_schema($key, [
+            'name'        => 'Business Consultancy',
+            'serviceType' => 'Business consulting',
+            'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+        ], ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'],
+        amatchless_consultancy_faqs());
+    } elseif ($key === 'seo-aeo-geo') {
+        amatchless_service_schema($key, [
+            'name'          => 'SEO, AEO & GEO',
+            'alternateName' => ['SEO services', 'Answer engine optimisation', 'Generative engine optimisation'],
+            'serviceType'   => 'Search engine optimisation',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Businesses, D2C brands, local service businesses and creators'],
+        ], ['Technical SEO', 'On-page SEO and content', 'Local SEO', 'Answer engine optimisation (AEO)', 'Generative engine optimisation (GEO)', 'Link building and digital PR'],
+        amatchless_seo_faqs());
+    }
+}
+add_action('wp_head', 'amatchless_service_page_schema');

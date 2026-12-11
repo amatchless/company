@@ -22,6 +22,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="navlinks">
       <a href="<?php echo esc_url(amatchless_page_url('services')); ?>">Services</a>
       <a href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Consultancy</a>
+      <a href="<?php echo esc_url(amatchless_page_url('seo-aeo-geo')); ?>">SEO</a>
       <a href="<?php echo esc_url(is_front_page() ? '#process' : home_url('/#process')); ?>" class="nav-how">How we work</a>
       <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
       <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
@@ -38,6 +39,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="mobile-menu" id="mobileMenu">
     <a href="<?php echo esc_url(amatchless_page_url('services')); ?>">Services</a>
     <a href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Business Consultancy</a>
+    <a href="<?php echo esc_url(amatchless_page_url('seo-aeo-geo')); ?>">SEO, AEO &amp; GEO</a>
     <a href="<?php echo esc_url(is_front_page() ? '#process' : home_url('/#process')); ?>">How we work</a>
     <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
     <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
