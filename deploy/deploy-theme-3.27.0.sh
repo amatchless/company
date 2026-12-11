@@ -20,7 +20,7 @@ grep -q "Version: 3.27.0" wp-content/themes/amatchless/style.css || { echo "Not 
 # 1. Safety check: the live theme should be 3.24.0 (commit $PREV)
 rm -rf /tmp/amx-prev && mkdir -p /tmp/amx-prev && git archive "$PREV" wp-content/themes/amatchless | tar -x -C /tmp/amx-prev
 echo "== Live files that differ from GitHub 3.24.0 (should be empty apart from ._ junk):"
-rsync -rcn --delete --exclude='._*' --exclude='.DS_Store' -i -e "ssh -n" "$SRV:$LIVE/" /tmp/amx-prev/wp-content/themes/amatchless/ | grep -v '^\.d' || true
+rsync -rcn --delete --exclude='._*' --exclude='.DS_Store' -i "$SRV:$LIVE/" /tmp/amx-prev/wp-content/themes/amatchless/ | grep -v '^\.d' || true
 echo "== Files this deploy changes:"
 git diff --stat "$PREV" HEAD -- wp-content/themes/amatchless
 read -p "Continue with backup and deploy? (y/N) " ok; [ "$ok" = y ] || exit 1
