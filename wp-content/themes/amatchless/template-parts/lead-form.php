@@ -2,7 +2,9 @@
 <?php
 // $args['service']: the option to preselect when the form sits on a service page.
 $pick = $args['service'] ?? '';
-$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO', 'Digital marketing & ads', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
+// $args['submit']: button text on a service page (default: the general enquiry wording).
+$submit = $args['submit'] ?? 'Send — we reply within 24 hours';
+$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO', 'Ads management (Google & Meta)', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
 ?>
 <div class="lead-card" id="book">
   <form id="leadForm" novalidate>
@@ -40,7 +42,7 @@ $opts = ['Business consultancy', 'Business discovery & strategy', 'Custom softwa
       <label class="form-lbl" for="f-msg">What's slowing your business down? *</label>
       <textarea class="form-ctrl" id="f-msg" name="message" placeholder="What's not working today, and where do you want to be in twelve months?" required></textarea>
     </div>
-    <button type="submit" class="btn btn-pink btn-lg form-submit">Send — we reply within 24 hours <span aria-hidden="true">↗</span></button>
+    <button type="submit" class="btn btn-pink btn-lg form-submit"><?php echo esc_html($submit); ?> <span aria-hidden="true">↗</span></button>
     <p class="form-note">Confidential. No spam. A 30-minute call, then a clear plan.</p>
     <p class="form-legal">By sending this form you agree to our <a href="<?php echo esc_url(amatchless_privacy_url()); ?>">Privacy Policy</a> and <a href="<?php echo esc_url(amatchless_terms_url()); ?>">Terms</a>.</p>
   </form>

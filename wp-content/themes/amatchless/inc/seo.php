@@ -22,6 +22,10 @@ function amatchless_seo_map() {
             'title' => 'Business Consultancy Services in India | Amatchless',
             'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
         ],
+        'google-meta-ads' => [
+            'title' => 'Google Ads & Meta Ads Agency in India | Amatchless',
+            'desc'  => 'PPC management in India built for ROAS: Google Search, Shopping, YouTube and Meta (Facebook & Instagram) ads, landing pages and tracking. Get a free ads audit.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -212,3 +216,49 @@ function amatchless_consultancy_schema() {
     echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
 add_action('wp_head', 'amatchless_consultancy_schema');
+
+/* ── /google-meta-ads/: Service and FAQ structured data, built from the same copy the page shows ── */
+function amatchless_ads_schema() {
+    if (amatchless_seo_key() !== 'google-meta-ads') return;
+    $url  = amatchless_page_url('google-meta-ads');
+    $seo  = amatchless_seo_map()['google-meta-ads'];
+    $org  = ['@id' => 'https://amatchless.com/#organization'];
+    $subs = ['Google Search Ads', 'Google Shopping and Performance Max', 'Google Display Ads', 'YouTube Ads', 'Meta Ads (Facebook and Instagram)', 'Remarketing', 'Landing page optimisation', 'Conversion tracking'];
+    // Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
+    $graph = [[
+        '@type'       => 'Service',
+        '@id'         => $url . '#service',
+        'name'        => 'Google Ads and Meta Ads Management',
+        'alternateName' => ['PPC management', 'Paid advertising', 'Facebook Ads management'],
+        'serviceType' => 'Pay-per-click advertising management',
+        'description' => $seo['desc'],
+        'url'         => $url,
+        'provider'    => [
+            '@type' => 'Organization',
+            '@id'   => $org['@id'],
+            'name'  => 'Amatchless',
+            'url'   => 'https://amatchless.com/',
+            'email' => AMATCHLESS_EMAIL,
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
+        ],
+        'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
+        'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and e-commerce brands, local and service businesses, founders and creators'],
+        'hasOfferCatalog' => [
+            '@type' => 'OfferCatalog',
+            'name'  => 'Paid advertising services',
+            'itemListElement' => array_map(function ($n) use ($org) {
+                return ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $n, 'provider' => $org]];
+            }, $subs),
+        ],
+    ], [
+        '@type'      => 'FAQPage',
+        '@id'        => $url . '#faq',
+        'url'        => $url,
+        'inLanguage' => 'en-IN',
+        'mainEntity' => array_map(function ($qa) {
+            return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
+        }, amatchless_ads_faqs()),
+    ]];
+    echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+}
+add_action('wp_head', 'amatchless_ads_schema');

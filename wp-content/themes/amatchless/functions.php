@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.24.0');
+define('AMATCHLESS_VERSION', '3.27.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -29,6 +29,7 @@ function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
         'business-consultancy' => ['Business Consultancy', 'services'],
+        'google-meta-ads' => ['Google & Meta Ads', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -61,10 +62,11 @@ function amatchless_terms_url()   { return home_url('/terms/'); }
 
 // Create the section pages once per set (only the ones that don't exist yet). Bump the number when a page is added.
 function amatchless_create_section_pages() {
-    if (get_option('amatchless_pages_created') === '4') return;
+    if (get_option('amatchless_pages_created') === '5') return;
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
+        'google-meta-ads' => 'Google Ads and Meta Ads management built for return on ad spend: campaigns, landing pages and conversion tracking run as one system by one team.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'Custom software, AI and automation built around your business so processes run on their own.',
@@ -81,7 +83,7 @@ function amatchless_create_section_pages() {
             'post_excerpt' => $excerpts[$slug],
         ]);
     }
-    update_option('amatchless_pages_created', '4');
+    update_option('amatchless_pages_created', '5');
 }
 add_action('init', 'amatchless_create_section_pages', 20);
 
@@ -113,6 +115,19 @@ function amatchless_consultancy_faqs() {
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
         ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
+    ];
+}
+
+// Questions on /google-meta-ads/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_ads_faqs() {
+    return [
+        ['How much does Google Ads and Meta Ads management cost?', 'It depends on how many platforms and campaigns you need and whether we also make the creative and landing pages. We quote after the free ads audit, so you see the plan and the price before you commit to anything. Our fee is separate from your ad spend, which you pay to Google and Meta directly.'],
+        ['How much should I spend on ads?', 'We work it out backwards from your goal: how many sales or leads you want each month and what each one can cost you and still be profitable. That gives a starting budget you can test, and we only scale it once the numbers prove it pays back.'],
+        ['Should I advertise on Google or on Meta (Facebook and Instagram)?', 'Google catches people who are already searching for what you sell. Meta finds people who are not searching yet but match your best customers. Most businesses do best with both, in the right order, and the audit shows which one to start with for your product and budget.'],
+        ['How soon will we see results?', 'Search campaigns can bring traffic within days of launch. Google and Meta both need a few weeks of data to learn who converts, so we judge campaigns on the trend over the first two to three months and report ROAS, cost per lead and revenue throughout.'],
+        ['What is included in the free ads audit?', 'We look at your ad accounts, tracking, creative and landing pages, show where spend is being wasted and what is holding back return on ad spend, and give you a prioritised list of fixes. You keep the findings whether or not you work with us.'],
+        ['Do you make the ad creative and landing pages too?', 'Yes. Our team writes the ads, makes the static, carousel and video creative, and builds or improves the landing pages the ads send people to, so the whole path from ad to sale is tested together.'],
+        ['Who owns the ad accounts and the data?', 'You do. Campaigns run in ad accounts that belong to your business, and you keep full access to the accounts, the data and the creative at all times.'],
     ];
 }
 

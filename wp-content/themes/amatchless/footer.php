@@ -7,6 +7,7 @@
     <nav class="foot-links" aria-label="Footer">
       <a href="<?php echo esc_url(amatchless_page_url('services')); ?>">Services</a>
       <a href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Business Consultancy</a>
+      <a href="<?php echo esc_url(amatchless_page_url('google-meta-ads')); ?>">Google &amp; Meta Ads</a>
       <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
       <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
       <a href="<?php echo esc_url(amatchless_page_url('ai-automation')); ?>">AI Automation</a>
