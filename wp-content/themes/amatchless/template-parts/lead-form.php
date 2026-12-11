@@ -1,4 +1,9 @@
 <!-- Enquiry form (posts to amatchless_contact_submit via assets/js/site.js) -->
+<?php
+// $args['service']: the option to preselect when the form sits on a service page.
+$pick = $args['service'] ?? '';
+$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO', 'Digital marketing & ads', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
+?>
 <div class="lead-card" id="book">
   <form id="leadForm" novalidate>
     <p class="lead-title">Tell us about your project</p>
@@ -26,16 +31,9 @@
       <label class="form-lbl" for="f-service">Service</label>
       <select class="form-ctrl" id="f-service" name="service">
         <option value="">Select a service</option>
-        <option>Business discovery &amp; strategy</option>
-        <option>Custom software &amp; web</option>
-        <option>AI solutions</option>
-        <option>Process automation</option>
-        <option>SEO</option>
-        <option>Digital marketing &amp; ads</option>
-        <option>Influencer marketing</option>
-        <option>Content, social &amp; branding</option>
-        <option>Not sure yet — help me decide</option>
-        <option>Careers / joining the team</option>
+        <?php foreach ($opts as $o) : ?>
+        <option<?php selected($pick, $o); ?>><?php echo esc_html($o); ?></option>
+        <?php endforeach; ?>
       </select>
     </div>
     <div class="form-grp">

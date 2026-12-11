@@ -20,7 +20,7 @@
         </ul>
       </div>
 
-      <?php get_template_part('template-parts/lead-form'); ?>
+      <?php get_template_part('template-parts/lead-form', null, $args ?? []); ?>
     </div>
   </div>
 </section>

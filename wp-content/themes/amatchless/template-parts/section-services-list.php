@@ -52,6 +52,7 @@
           <p><?php echo esc_html($text); ?></p>
         </div>
         <?php if ($size === 'feature') : ?>
+        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Explore business consultancy <span aria-hidden="true">→</span></a>
         <span class="sx-start" aria-hidden="true">Start here</span>
         <?php endif; ?>
       </article>

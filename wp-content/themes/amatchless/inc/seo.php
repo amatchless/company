@@ -18,6 +18,10 @@ function amatchless_seo_map() {
             'title' => 'Services: Software, AI, Automation & Marketing | Amatchless',
             'desc'  => 'From business discovery and custom software to AI, process automation, SEO, ads, influencer and content marketing. One team, one plan.',
         ],
+        'business-consultancy' => [
+            'title' => 'Business Consultancy Services in India | Amatchless',
+            'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -163,3 +167,48 @@ function amatchless_faq_schema() {
     echo '<script type="application/ld+json">' . wp_json_encode($faq, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
 add_action('wp_head', 'amatchless_faq_schema');
+
+/* ── /business-consultancy/: Service and FAQ structured data, built from the same copy the page shows ── */
+function amatchless_consultancy_schema() {
+    if (amatchless_seo_key() !== 'business-consultancy') return;
+    $url  = amatchless_page_url('business-consultancy');
+    $seo  = amatchless_seo_map()['business-consultancy'];
+    $org  = ['@id' => 'https://amatchless.com/#organization'];
+    $subs = ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'];
+    // Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
+    $graph = [[
+        '@type'       => 'Service',
+        '@id'         => $url . '#service',
+        'name'        => 'Business Consultancy',
+        'serviceType' => 'Business consulting',
+        'description' => $seo['desc'],
+        'url'         => $url,
+        'provider'    => [
+            '@type' => 'Organization',
+            '@id'   => $org['@id'],
+            'name'  => 'Amatchless',
+            'url'   => 'https://amatchless.com/',
+            'email' => AMATCHLESS_EMAIL,
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
+        ],
+        'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
+        'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+        'hasOfferCatalog' => [
+            '@type' => 'OfferCatalog',
+            'name'  => 'Business consulting services',
+            'itemListElement' => array_map(function ($n) use ($org) {
+                return ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $n, 'provider' => $org]];
+            }, $subs),
+        ],
+    ], [
+        '@type'      => 'FAQPage',
+        '@id'        => $url . '#faq',
+        'url'        => $url,
+        'inLanguage' => 'en-IN',
+        'mainEntity' => array_map(function ($qa) {
+            return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
+        }, amatchless_consultancy_faqs()),
+    ]];
+    echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+}
+add_action('wp_head', 'amatchless_consultancy_schema');
