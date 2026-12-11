@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.23.0');
+define('AMATCHLESS_VERSION', '3.24.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -28,6 +28,7 @@ function amatchless_anchor($id) {
 function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
+        'business-consultancy' => ['Business Consultancy', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -60,9 +61,10 @@ function amatchless_terms_url()   { return home_url('/terms/'); }
 
 // Create the section pages once per set (only the ones that don't exist yet). Bump the number when a page is added.
 function amatchless_create_section_pages() {
-    if (get_option('amatchless_pages_created') === '3') return;
+    if (get_option('amatchless_pages_created') === '4') return;
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
+        'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'Custom software, AI and automation built around your business so processes run on their own.',
@@ -79,7 +81,7 @@ function amatchless_create_section_pages() {
             'post_excerpt' => $excerpts[$slug],
         ]);
     }
-    update_option('amatchless_pages_created', '3');
+    update_option('amatchless_pages_created', '4');
 }
 add_action('init', 'amatchless_create_section_pages', 20);
 
@@ -98,6 +100,19 @@ function amatchless_faqs() {
         ['How soon will we see results?', "It depends on the work. On the discovery call we'll tell you what to expect for your plan and how we'll measure it."],
         ['Who owns the software and the data?', 'We agree ownership, access and data handling in writing before any work starts.'],
         ['What happens after I send the form?', 'We reply within 24 hours, set up a 30-minute discovery call, and then send you a clear plan: what to build, automate and market, in order of impact.'],
+    ];
+}
+
+// Questions on /business-consultancy/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_consultancy_faqs() {
+    return [
+        ['What does a business consultant do?', 'A business consultant looks at how your company runs today, finds what is holding back growth or wasting time and money, and gives you a clear plan to fix it. At Amatchless we also help carry out that plan, from new processes and software to automation and marketing.'],
+        ['How much does business consultancy cost?', 'It depends on the scope. We scope every engagement after a free 30-minute discovery call, so you see the plan and the price before you commit to anything.'],
+        ['How long does a consulting engagement take?', 'It depends on what we are solving. On the discovery call we agree the scope, the timeline and the KPIs we will measure, so you know what to expect from day one.'],
+        ['Do you only advise, or do you also implement?', 'Both. Most consultancies stop at the recommendation. Our team builds the custom software, AI, automations and marketing campaigns the plan calls for, so nothing is lost between strategy and execution.'],
+        ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
+        ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
+        ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
     ];
 }
 
