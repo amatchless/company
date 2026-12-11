@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.28.0');
+define('AMATCHLESS_VERSION', '3.29.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -29,6 +29,7 @@ function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
         'business-consultancy' => ['Business Consultancy', 'services'],
+        'business-discovery-strategy' => ['Business Discovery & Strategy', 'services'],
         'seo-aeo-geo'   => ['SEO, AEO & GEO', 'services'],
         'google-meta-ads' => ['Google & Meta Ads', 'services'],
         'social-media-management' => ['Social Media Management', 'services'],
@@ -70,6 +71,7 @@ function amatchless_create_section_pages() {
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
+        'business-discovery-strategy' => 'Business discovery and strategy: business model review, market and competitor analysis, customer personas, a digital maturity audit, a strategic roadmap and a go-to-market plan.',
         'seo-aeo-geo'   => 'SEO, AEO and GEO services: technical, on-page and local SEO to rank on Google, plus answer and generative engine optimisation so AI Overviews, ChatGPT and Gemini recommend you.',
         'google-meta-ads' => 'Google Ads and Meta Ads management built for return on ad spend: campaigns, landing pages and conversion tracking run as one system by one team.',
         'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
@@ -121,6 +123,19 @@ function amatchless_consultancy_faqs() {
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
         ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
+    ];
+}
+
+// Questions on /business-discovery-strategy/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_discovery_faqs() {
+    return [
+        ['What is a business discovery and strategy engagement?', 'It is a structured look at where your business is today and where it can go next. We review your business model, market, competitors and customers, audit your digital maturity, and turn what we find into a strategic roadmap and a go-to-market plan, ranked by impact, with owners and KPIs.'],
+        ['How is this different from your business consultancy service?', 'Discovery and strategy is a focused engagement with an agreed scope that ends with a roadmap and a go-to-market plan in your hands. Business consultancy is ongoing advisory and implementation. Many clients start with discovery, then carry on with us to put the roadmap into action.'],
+        ['How long does a discovery engagement take?', 'It depends on the size of the business and which parts you need. The timeline is set out in the proposal before we start, and you see findings as they come in rather than waiting for one big reveal at the end.'],
+        ['How much does business strategy consulting cost?', 'The discovery call is free. After it we send a proposal with the scope, timeline and price for the parts you need, so you know the cost before you commit to anything.'],
+        ['What do we need to provide?', 'Some time with the founders and key people for interviews, access to your numbers (sales, website analytics, ad accounts) and, where possible, a few customers we can speak to. Confidentiality and data handling are agreed in writing before any work starts.'],
+        ['Can you also help us carry out the roadmap?', 'Yes. The same team builds software, AI and automation and runs SEO, ads, social and influencer marketing, so nothing is lost between the plan and the work. The roadmap is yours to keep, though, and you are free to run it in-house or with anyone you choose.'],
+        ['Do you build go-to-market strategies for launches in India?', 'Yes. We work with founders, startups, SMEs and D2C brands in India, the US and Canada, including go-to-market strategy for launching a product, entering a new city or market in India, or taking an Indian brand abroad.'],
     ];
 }
 

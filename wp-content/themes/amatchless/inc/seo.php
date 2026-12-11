@@ -22,6 +22,10 @@ function amatchless_seo_map() {
             'title' => 'Business Consultancy Services in India | Amatchless',
             'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
         ],
+        'business-discovery-strategy' => [
+            'title' => 'Business Discovery & Strategy Consulting in India | Amatchless',
+            'desc'  => 'Business strategy consulting in India: business model, market and competitor analysis, personas, digital audit, a strategic roadmap and go-to-market plan.',
+        ],
         'seo-aeo-geo' => [
             'title' => 'SEO, AEO & GEO Agency in India | Amatchless',
             'desc'  => 'SEO agency in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free SEO audit.',
@@ -228,6 +232,14 @@ function amatchless_service_page_schema() {
             'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
         ], ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'],
         amatchless_consultancy_faqs());
+    } elseif ($key === 'business-discovery-strategy') {
+        amatchless_service_schema($key, [
+            'name'          => 'Business Discovery & Strategy',
+            'alternateName' => ['Business strategy consulting', 'Business discovery services', 'Strategic roadmap', 'Go-to-market strategy'],
+            'serviceType'   => 'Business strategy consulting',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, startups, SMEs and D2C brands'],
+        ], ['Business model review', 'Market and competitor analysis', 'Customer persona mapping', 'Digital maturity audit', 'Strategic roadmap', 'Go-to-market plan'],
+        amatchless_discovery_faqs());
     } elseif ($key === 'seo-aeo-geo') {
         amatchless_service_schema($key, [
             'name'          => 'SEO, AEO & GEO',
