@@ -10,7 +10,7 @@ $f = ($args['form'] ?? []) + [
     'submit'          => 'Send — we reply within 24 hours',
     'note'            => 'Confidential. No spam. A 30-minute call, then a clear plan.',
 ];
-$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO / AEO / GEO', 'Digital marketing & ads', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
+$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO / AEO / GEO', 'Ads management (Google & Meta)', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
 ?>
 <div class="lead-card" id="book">
   <form id="leadForm" novalidate>

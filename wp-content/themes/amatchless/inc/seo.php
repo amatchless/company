@@ -26,6 +26,10 @@ function amatchless_seo_map() {
             'title' => 'SEO, AEO & GEO Agency in India | Amatchless',
             'desc'  => 'SEO agency in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free SEO audit.',
         ],
+        'google-meta-ads' => [
+            'title' => 'Google Ads & Meta Ads Agency in India | Amatchless',
+            'desc'  => 'PPC management in India built for ROAS: Google Search, Shopping, YouTube and Meta (Facebook & Instagram) ads, landing pages and tracking. Get a free ads audit.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -228,6 +232,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Businesses, D2C brands, local service businesses and creators'],
         ], ['Technical SEO', 'On-page SEO and content', 'Local SEO', 'Answer engine optimisation (AEO)', 'Generative engine optimisation (GEO)', 'Link building and digital PR'],
         amatchless_seo_faqs());
+    } elseif ($key === 'google-meta-ads') {
+        amatchless_service_schema($key, [
+            'name'          => 'Google Ads & Meta Ads Management',
+            'alternateName' => ['PPC management', 'Paid advertising', 'Facebook Ads management'],
+            'serviceType'   => 'Pay-per-click advertising management',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and e-commerce brands, local and service businesses, founders and creators'],
+        ], ['Google Search Ads', 'Google Shopping and Performance Max', 'Google Display Ads', 'YouTube Ads', 'Meta Ads (Facebook and Instagram)', 'Remarketing', 'Landing page optimisation', 'Conversion tracking'],
+        amatchless_ads_faqs());
     }
 }
 add_action('wp_head', 'amatchless_service_page_schema');

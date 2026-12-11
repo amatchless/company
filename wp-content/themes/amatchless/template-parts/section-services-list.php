@@ -56,6 +56,8 @@
         <span class="sx-start" aria-hidden="true">Start here</span>
         <?php elseif ($icon === 'seo') : ?>
         <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('seo-aeo-geo')); ?>">Explore SEO, AEO &amp; GEO <span aria-hidden="true">→</span></a>
+        <?php elseif ($icon === 'ads') : ?>
+        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('google-meta-ads')); ?>">Explore Google &amp; Meta ads <span aria-hidden="true">→</span></a>
         <?php endif; ?>
       </article>
       <?php endforeach; ?>

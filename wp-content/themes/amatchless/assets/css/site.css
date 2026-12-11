@@ -787,7 +787,33 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
   .sg-note{font-size:17px}
 }
 
-/* eight header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
+/* ---- google & meta ads page (reuses the business consultancy layout) ---- */
+.ads-h1{font-size:clamp(42px, 5.4vw, 84px)}
+.ads-grid .sx-cta{grid-column:span 2;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.ads-grid .sx-cta h3{flex:0 0 auto;max-width:560px}
+.ads-funnel{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;counter-reset:none}
+.ads-funnel li{position:relative;background:#fff;border:var(--line);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.ads-funnel li:nth-child(1){background:var(--mint)}
+.ads-funnel li:nth-child(2){background:var(--yellow)}
+.ads-funnel li:nth-child(3){background:#FFC2DD}
+.ads-funnel li:nth-child(4){background:var(--ink);color:#fff;box-shadow:6px 6px 0 var(--pink)}
+.ads-funnel li:not(:last-child)::after{content:"→";position:absolute;z-index:2;right:-19px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.ads-funnel-n{font-weight:800;font-size:13px;letter-spacing:.1em;opacity:.7}
+.ads-funnel b{font-family:var(--f-display);font-weight:800;font-size:clamp(22px, 2vw, 28px);letter-spacing:-.03em;line-height:1}
+.ads-funnel li > span:last-child{font-size:15px;font-weight:600;line-height:1.35}
+.ads-audit .ch-sfx text{font-size:17px}
+@media (max-width:1060px){
+  .ads-grid .sx-cta{grid-column:span 1}
+  .ads-funnel{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .ads-funnel li:nth-child(2)::after{display:none}
+}
+@media (max-width:560px){
+  .ads-grid .sx-cta{grid-column:auto}
+  .ads-funnel{grid-template-columns:1fr;gap:12px}
+  .ads-funnel li::after{display:none}
+}
+
+/* nine header links (fit down to 1061px with these steps): tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
 @media (max-width:1300px){.navlinks{gap:20px;font-size:15px}}
 @media (max-width:1200px){.navlinks .nav-how{display:none}}
 @media (max-width:1060px){.navlinks{display:none}.menu-btn{display:inline-flex}}
