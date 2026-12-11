@@ -1026,3 +1026,9 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
 @media (max-width:359px){
   .brand span{display:none}
 }
+
+/* ---- business discovery & strategy page ---- */
+.bd-plan{background-color:var(--mint)}
+.bd-h1{font-size:clamp(42px, 5.6vw, 84px)}
+.sx-card .bd-out{margin-top:auto;display:flex;flex-direction:column;gap:2px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.35}
+.sx-card .bd-out b{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
