@@ -23,7 +23,7 @@ echo "main is theme $(grep -o 'Version: [0-9.]*' wp-content/themes/amatchless/st
 # 1. Safety check: what is live, and which files this deploy changes
 LIVEV=$(ssh -n "$SRV" "grep -o 'Version: [0-9.]*' ~/$LIVE/style.css")
 echo "== Live theme: $LIVEV (expected Version: 3.26.0, commit $PREV)"
-[ "$LIVEV" = "Version: 3.26.0" ] || read -p "Live is not 3.26.0. Continue anyway? (y/N) " v && [ "${v:-y}" = y ] || exit 1
+if [ "$LIVEV" != "Version: 3.26.0" ]; then read -p "Live is not 3.26.0. Continue anyway? (y/N) " v; [ "$v" = y ] || exit 1; fi
 echo "== Files this deploy changes (git, $PREV to main):"
 git diff --stat "$PREV" HEAD -- wp-content/themes/amatchless
 echo "== Files that differ between live and main (should match the list above, apart from ._ junk):"
