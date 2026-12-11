@@ -27,7 +27,64 @@
     mb.addEventListener('click', function() { setMenu(!open); });
     mm.addEventListener('click', function(e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function(e) { if (open && e.key === 'Escape') { setMenu(false); mb.focus(); } });
-    window.addEventListener('resize', function() { if (open && window.innerWidth > 860) setMenu(false); });
+    window.addEventListener('resize', function() { if (open && window.innerWidth > 920) setMenu(false); });
+
+    /* Services group: tap to expand or collapse */
+    var mt = document.getElementById('mmToggle');
+    var ms = document.getElementById('mmServices');
+    if (mt && ms) {
+      mt.addEventListener('click', function() {
+        var v = mt.getAttribute('aria-expanded') !== 'true';
+        mt.setAttribute('aria-expanded', v ? 'true' : 'false');
+        ms.hidden = !v;
+      });
+    }
+  }
+
+  /* ── Services dropdown (desktop) ──────────────────────────────
+     Opens on hover (pointer devices), on click/tap of the button, and from the keyboard
+     (Enter/Space on the button, ArrowDown into the links). Escape, a click outside, or
+     tabbing out closes it. Without JS, CSS opens it on :hover and :focus-within. */
+  var dd = document.getElementById('navDd');
+  var ddBtn = document.getElementById('navDdBtn');
+  var ddPanel = document.getElementById('navDdPanel');
+  if (dd && ddBtn && ddPanel) {
+    dd.classList.add('dd-js');
+    var ddOpen = false, ddTimer = null;
+    var ddLinks = function() { return Array.prototype.slice.call(ddPanel.querySelectorAll('a[href]')); };
+    var setDd = function(v) {
+      clearTimeout(ddTimer);
+      if (v === ddOpen) return;
+      ddOpen = v;
+      dd.classList.toggle('open', v);
+      ddBtn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    };
+    var hover = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: true };
+    ddBtn.addEventListener('click', function() { setDd(!ddOpen); });
+    dd.addEventListener('mouseenter', function() { if (hover.matches) setDd(true); });
+    dd.addEventListener('mouseleave', function() {
+      if (!hover.matches) return;
+      clearTimeout(ddTimer);
+      ddTimer = setTimeout(function() { setDd(false); }, 220);
+    });
+    dd.addEventListener('focusout', function(e) { if (ddOpen && !dd.contains(e.relatedTarget)) setDd(false); });
+    document.addEventListener('click', function(e) { if (ddOpen && !dd.contains(e.target)) setDd(false); });
+    dd.addEventListener('keydown', function(e) {
+      var links = ddLinks(), i = links.indexOf(document.activeElement);
+      if (e.key === 'Escape' && ddOpen) {
+        setDd(false); ddBtn.focus();
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!ddOpen) setDd(true);
+        var next = i < 0 ? (e.key === 'ArrowDown' ? 0 : links.length - 1)
+                         : (i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length;
+        links[next].focus();
+      } else if ((e.key === 'Home' || e.key === 'End') && i >= 0) {
+        e.preventDefault();
+        links[e.key === 'Home' ? 0 : links.length - 1].focus();
+      }
+    });
+    window.addEventListener('resize', function() { if (ddOpen && window.innerWidth <= 920) setDd(false); });
   }
 
   /* ── Lead form — AJAX submission ──────────────────────────── */
@@ -187,7 +244,7 @@
     } else if (type) {
       dataLayer.push({ event: 'card_click', card_type: type, card_title: text, card_url: href, click_source: source });
     } else if (el.matches('.navlinks a, .mobile-menu a, .foot-links a, .brand')) {
-      dataLayer.push({ event: 'nav_click', nav_link_text: el.matches('.brand') ? 'Logo' : text, nav_link_url: href, nav_location: el.matches('.foot-links a') ? 'footer' : (el.closest('.mobile-menu') ? 'mobile_menu' : 'header') });
+      dataLayer.push({ event: 'nav_click', nav_link_text: el.matches('.brand') ? 'Logo' : (el.getAttribute('data-nav') || text), nav_link_url: href, nav_location: el.matches('.foot-links a') ? 'footer' : (el.closest('.mobile-menu') ? 'mobile_menu' : 'header') });
     }
   });
 
