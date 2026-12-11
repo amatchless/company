@@ -756,10 +756,26 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
   .bc-plan{transform:none;box-shadow:6px 6px 0 var(--ink)}
 }
 
-/* seven header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
-@media (max-width:1240px){.navlinks{gap:20px;font-size:15px}}
-@media (max-width:1140px){.navlinks .nav-how{display:none}}
-@media (max-width:1000px){.navlinks{display:none}.menu-btn{display:inline-flex}}
+/* ---- social media management page ---- */
+.sm-plat{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:16px}
+.sm-plat-card{background:#fff;border:var(--line);border-top:14px solid var(--c);border-radius:28px;padding:24px 22px 26px;display:flex;flex-direction:column;gap:16px;transition:transform .2s, box-shadow .2s}
+.sm-plat-card:hover{transform:translate(-3px, -3px);box-shadow:6px 6px 0 var(--ink)}
+.sm-plat-card h3{font-size:clamp(26px, 2.3vw, 32px);font-weight:800;line-height:1;letter-spacing:-.03em;display:flex;flex-direction:column;gap:10px}
+.sm-plat-for{align-self:flex-start;font-family:var(--f-body);font-size:13px;font-weight:700;letter-spacing:.02em;background:var(--c);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px}
+.sm-plat-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.sm-plat-card li{position:relative;padding-left:24px;font-size:16px;font-weight:600;line-height:1.4}
+.sm-plat-card li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.sm-res{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:16px}
+.sm-res-card .sx-tag{text-transform:uppercase}
+.sm-res-card h3{font-size:clamp(26px, 2.4vw, 32px)}
+@media (max-width:1060px){.sm-plat{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+@media (max-width:760px){.sm-res{grid-template-columns:1fr}}
+@media (max-width:560px){.sm-plat{grid-template-columns:1fr}}
+
+/* eight header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
+@media (max-width:1340px){.navlinks{gap:20px;font-size:15px}}
+@media (max-width:1240px){.navlinks .nav-how{display:none}}
+@media (max-width:1100px){.navlinks{display:none}.menu-btn{display:inline-flex}}
 
 /* ---- footer ---- */
 .foot{padding:24px var(--gutter) 48px}

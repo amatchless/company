@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.24.0');
+define('AMATCHLESS_VERSION', '3.26.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -29,6 +29,7 @@ function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
         'business-consultancy' => ['Business Consultancy', 'services'],
+        'social-media-management' => ['Social Media Management', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -59,12 +60,15 @@ function amatchless_page_url($slug) {
 function amatchless_privacy_url() { return home_url('/privacy-policy/'); }
 function amatchless_terms_url()   { return home_url('/terms/'); }
 
-// Create the section pages once per set (only the ones that don't exist yet). Bump the number when a page is added.
+// Create the section pages once per set (only the ones that don't exist yet). The stored marker is a hash of the page
+// slugs, so adding a page to amatchless_section_pages() is enough, even when several page releases ship in any order.
 function amatchless_create_section_pages() {
-    if (get_option('amatchless_pages_created') === '4') return;
+    $marker = 'p-' . substr(md5(implode(',', array_keys(amatchless_section_pages()))), 0, 10);
+    if (get_option('amatchless_pages_created') === $marker) return;
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
+        'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'Custom software, AI and automation built around your business so processes run on their own.',
@@ -81,7 +85,7 @@ function amatchless_create_section_pages() {
             'post_excerpt' => $excerpts[$slug],
         ]);
     }
-    update_option('amatchless_pages_created', '4');
+    update_option('amatchless_pages_created', $marker);
 }
 add_action('init', 'amatchless_create_section_pages', 20);
 
@@ -113,6 +117,19 @@ function amatchless_consultancy_faqs() {
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
         ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
+    ];
+}
+
+// Questions on /social-media-management/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_social_faqs() {
+    return [
+        ['What does a social media management agency do?', 'We plan your social media, create the posts, reels and videos, publish them, reply to comments and DMs, run paid social and influencer campaigns, and report every month on what it brought in. You approve the plan; we do the daily work.'],
+        ['Which platforms do you manage?', 'Instagram, LinkedIn, Facebook and YouTube. We recommend the platforms your buyers actually use, rather than being everywhere for the sake of it.'],
+        ['How much does social media management cost?', 'It depends on the platforms, how much content you need and whether ads and influencers are included. We quote after the free social media audit, so you see the plan and the price before you commit.'],
+        ['Do you create the content, or do we have to send it?', 'We create it: design, copy, photography direction and short-form video editing, all in-house and in your brand voice. If you have photos, products or people you want featured, we build them into the plan.'],
+        ['How soon will we see results?', 'You will see a consistent, on-brand feed from the first month. Growth in reach, enquiries and sales builds over the following months, and paid social can bring leads sooner. We agree the goals and how we measure them up front.'],
+        ['Do you also run Instagram and LinkedIn ads?', 'Yes. We run Meta ads on Instagram and Facebook and LinkedIn ads, with creative testing and tracking that ties spend to leads and sales. For one Shark Tank brand our Meta ads return four times what they spend.'],
+        ['What is included in the free social media audit?', 'A review of your profiles, your recent content and how it performed, a comparison with competitors, and the first changes we would make. It is free, with no obligation to work with us.'],
     ];
 }
 

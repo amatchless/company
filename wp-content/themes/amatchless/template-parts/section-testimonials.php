@@ -2,6 +2,11 @@
 <?php
 // Quotes live in inc/testimonials.php. Visitors see approved ones only; nothing renders until one is approved.
 $tms = amatchless_visible_testimonials();
+// $args['only']: client slugs to show, in that order (a service page shows the quotes closest to that service).
+if (!empty($args['only'])) {
+    $by  = array_column($tms, null, 'slug');
+    $tms = array_values(array_filter(array_map(function ($s) use ($by) { return $by[$s] ?? null; }, $args['only'])));
+}
 if (!$tms) return;
 $drafts = count(array_filter($tms, function ($t) { return empty($t['approved']); }));
 $star   = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';
