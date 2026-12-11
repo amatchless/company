@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.31.0');
+define('AMATCHLESS_VERSION', '3.32.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -58,6 +58,39 @@ function amatchless_page_url($slug) {
     }
     if ($urls[$slug]) return $urls[$slug];
     return home_url('/#' . ($pages[$slug][1] ?? $slug));
+}
+
+// The header's Services dropdown (desktop panel and mobile menu), in two groups, highest-intent first.
+// Each service: page slug => [label, one-line description, icon]. Icons are drawn on a 48×48 grid.
+function amatchless_nav_services() {
+    return [
+        'build' => ['Strategy &amp; build', [
+            'business-discovery-strategy' => ['Business Discovery &amp; Strategy', 'Find the bottlenecks, get a clear plan', 'discovery'],
+            'business-consultancy'        => ['Business Consultancy', 'Senior advice to run leaner and grow', 'consultancy'],
+            'custom-software-web'         => ['Custom Software &amp; Web', 'Websites, stores and web apps', 'software'],
+            'ai-automation'               => ['AI Automation', 'Take the repetitive work off your team', 'automation'],
+        ]],
+        'grow' => ['Marketing &amp; growth', [
+            'google-meta-ads'             => ['Google &amp; Meta Ads', 'Paid campaigns measured on sales', 'ads'],
+            'seo-aeo-geo'                 => ['SEO, AEO &amp; GEO', 'Rank on Google and in AI answers', 'seo'],
+            'social-media-management'     => ['Social Media Management', 'Content, posting and community', 'content'],
+            'influencer-marketing'        => ['Influencer Marketing', 'Creator campaigns tracked to sales', 'influencer'],
+        ]],
+    ];
+}
+
+function amatchless_nav_icon($icon) {
+    $ic = [
+        'discovery'   => '<circle cx="20" cy="20" r="12"/><path d="M29 29 L42 42"/><path d="M14 22 L18 17 L22 20 L27 14"/>',
+        'consultancy' => '<rect x="5" y="14" width="38" height="26" rx="5"/><path d="M17 14 V9 H31 V14"/><path d="M5 25 H43"/><path d="M21 25 V29 H27 V25"/>',
+        'software'    => '<rect x="5" y="8" width="38" height="32" rx="5"/><path d="M5 16 H43"/><path d="M19 23 L14 28 L19 33 M29 23 L34 28 L29 33"/>',
+        'automation'  => '<path d="M38 18 A15 15 0 0 0 10 16"/><path d="M10 8 V16 H18"/><path d="M10 30 A15 15 0 0 0 38 32"/><path d="M38 40 V32 H30"/><path d="M26 15 L20 25 H28 L22 34"/>',
+        'ads'         => '<path d="M6 19 V29 H13 L30 38 V10 L13 19 Z"/><path d="M13 29 L16 41 H21 L19 30"/><path d="M36 17 Q40 24 36 31 M41 13 Q47 24 41 35"/>',
+        'seo'         => '<path d="M8 40 V30 M18 40 V24 M28 40 V18"/><path d="M6 14 L18 10 L26 12 L40 4"/><path d="M33 4 H40 V11"/><circle cx="37" cy="33" r="6"/><path d="M41.5 37.5 L45 41"/>',
+        'content'     => '<path d="M30 6 L42 18 L22 38 L8 42 L12 28 Z"/><path d="M26 10 L38 22"/><path d="M12 28 L22 38"/><circle cx="19" cy="31" r="2.5"/>',
+        'influencer'  => '<circle cx="18" cy="15" r="7"/><path d="M5 40 C5 30, 31 30, 31 40"/><path d="M38 28 C33 23, 33 18, 37 17 C39 16.5, 40 18, 40 18 C40 18, 41 16.5, 43 17 C47 18, 47 23, 40 28"/>',
+    ];
+    return '<svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($ic[$icon] ?? '') . '</svg>';
 }
 
 // Privacy Policy and Terms page URLs (pages edited in wp-admin). Fixed paths, so the links work even if

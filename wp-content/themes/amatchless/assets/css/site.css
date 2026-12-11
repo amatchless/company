@@ -121,7 +121,7 @@ header.nav.scrolled .nav-pill{box-shadow:5px 5px 0 var(--ink)}
 .nav-cta{display:flex;align-items:center;gap:10px}
 .menu-btn{display:none;width:48px;height:48px;border-radius:50%;border:var(--line);background:var(--yellow);color:var(--ink);cursor:pointer;align-items:center;justify-content:center;padding:0}
 .menu-btn svg{width:22px;height:22px}
-.mobile-menu{display:none;max-width:560px;margin:10px 0 0 auto;background:#fff;border:var(--line);border-radius:28px;padding:10px 22px 14px;box-shadow:6px 6px 0 var(--ink)}
+.mobile-menu{display:none;max-width:560px;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;margin:10px 0 0 auto;background:#fff;border:var(--line);border-radius:28px;padding:10px 22px 14px;box-shadow:6px 6px 0 var(--ink)}
 .mobile-menu a{display:block;padding:12px 0;font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;border-bottom:2px solid #EEEAF7}
 .mobile-menu a:last-child{border-bottom:0}
 
@@ -905,10 +905,61 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
 @media (max-width:760px){.cw-cases{grid-template-columns:1fr}}
 @media (max-width:560px){.cw-case{box-shadow:4px 4px 0 var(--ink)}}
 
-/* eleven header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
-@media (max-width:1620px){.navlinks{gap:20px;font-size:15px}}
-@media (max-width:1300px){.navlinks .nav-how{display:none}}
-@media (max-width:1180px){.navlinks{display:none}.menu-btn{display:inline-flex}}
+/* ---- header: Services dropdown (desktop) ---- */
+.navlinks{align-items:center}
+.nav-dd{position:relative}
+.nav-dd-btn{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:0;margin:0;font:inherit;color:var(--ink);cursor:pointer;position:relative;white-space:nowrap}
+.nav-dd-btn::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:3px;border-radius:3px;background:var(--pink);transition:right .25s}
+.nav-dd-btn:hover::after,.nav-dd-btn.is-current::after,.nav-dd.open .nav-dd-btn::after{right:0}
+.nav-chev{transition:transform .2s}
+.nav-dd.open .nav-chev{transform:rotate(180deg)}
+.nav-dd-panel{
+  display:none;position:absolute;top:calc(100% + 26px);left:50%;transform:translateX(-36%);z-index:60;
+  width:min(720px, calc(100vw - 2 * var(--gutter)));background:#fff;border:var(--line);border-radius:28px;
+  box-shadow:8px 8px 0 var(--ink);font-weight:500;overflow:visible;
+}
+.nav-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-30px;height:30px}
+.nav-dd.open .nav-dd-panel{display:block;animation:amx-dd .18s ease-out both}
+@keyframes amx-dd{from{opacity:0;margin-top:-6px}to{opacity:1;margin-top:0}}
+.nav-dd-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;padding:22px 22px 14px}
+.nav-dd-label{margin:0 0 8px 10px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.nav-dd-label::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:var(--c)}
+.nav-dd-build{--c:var(--mint)}
+.nav-dd-grow{--c:var(--pink)}
+.nav-dd-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.navlinks .nav-dd-link{display:flex;align-items:center;gap:12px;padding:10px;border-radius:16px;color:var(--ink);text-decoration:none;white-space:normal;transition:background .15s}
+.navlinks .nav-dd-link::after,.navlinks .nav-dd-foot a::after{display:none}
+.nav-dd-link:hover,.nav-dd-link:focus-visible{background:#F3EFFF}
+.nav-dd-link[aria-current="page"]{background:#F3EFFF}
+.nav-dd-ic{flex:none;width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);background:var(--c);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.nav-dd-link:hover .nav-dd-ic{transform:rotate(-6deg)}
+.nav-dd-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nav-dd-txt b{font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:-.01em;line-height:1.2}
+.nav-dd-txt small{font-size:13.5px;line-height:1.3;color:var(--muted)}
+.nav-dd-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 22px 16px 32px;border-top:var(--line);background:var(--yellow);border-radius:0 0 26px 26px;font-size:14.5px}
+.navlinks .nav-dd-all{font-weight:800;color:var(--ink);text-decoration:none}
+.navlinks .nav-dd-all:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.nav-dd-help{color:var(--ink)}
+.navlinks .nav-dd-help a{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* without JS the panel still opens on hover and keyboard focus */
+.nav-dd:not(.dd-js):hover .nav-dd-panel,.nav-dd:not(.dd-js):focus-within .nav-dd-panel{display:block}
+
+/* ---- header: Services group in the mobile menu ---- */
+.mm-group{border-bottom:2px solid #EEEAF7}
+.mm-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;padding:12px 0;margin:0;font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--ink);cursor:pointer;text-align:left}
+.mm-toggle .nav-chev{width:22px;height:22px;transition:transform .2s}
+.mm-toggle[aria-expanded="true"] .nav-chev{transform:rotate(180deg)}
+.mm-sub{list-style:none;margin:0 0 12px;padding:6px 0 6px 14px;border-left:3px solid var(--pink)}
+.mm-sub[hidden]{display:none}
+.mobile-menu .mm-sub a{padding:8px 0;font-family:var(--f-body);font-weight:600;font-size:17px;letter-spacing:0;border-bottom:0}
+.mobile-menu .mm-sub a[aria-current="page"]{color:var(--purple)}
+.mobile-menu .mm-sub .mm-all{font-weight:800}
+
+/* six header links: tighten, then drop "How we work" (a home page anchor, also in the mobile menu), then switch to the menu button */
+@media (max-width:1180px){.navlinks{gap:24px}}
+@media (max-width:1060px){.navlinks .nav-how{display:none}}
+@media (max-width:920px){.navlinks{display:none}.menu-btn{display:inline-flex}}
+@media (prefers-reduced-motion:reduce){.nav-dd.open .nav-dd-panel{animation:none}}
 
 /* ---- footer ---- */
 .foot{padding:24px var(--gutter) 48px}

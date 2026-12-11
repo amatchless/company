@@ -97,10 +97,22 @@ function amatchless_llms_txt() {
         $out[] = '';
     }
 
+    // One page per service, in the same order as the header's Services dropdown.
+    $service_pages = [];
+    foreach (amatchless_nav_services() as [, $items]) $service_pages += $items;
+    $out[] = '## Service pages';
+    $out[] = '';
+    $out[] = amatchless_llms_link('All services', amatchless_page_url('services'), $seo['services']['desc'] ?? '');
+    foreach ($service_pages as $slug => [$title]) {
+        $out[] = amatchless_llms_link($title, amatchless_page_url($slug), $seo[$slug]['desc'] ?? '');
+    }
+    $out[] = '';
+
     $out[] = '## Main pages';
     $out[] = '';
     $out[] = amatchless_llms_link('Home', home_url('/'), $seo['home']['desc']);
     foreach (amatchless_section_pages() as $slug => [$title]) {
+        if ($slug === 'services' || isset($service_pages[$slug])) continue;
         $out[] = amatchless_llms_link($title, amatchless_page_url($slug), $seo[$slug]['desc'] ?? '');
     }
     if ($blog = amatchless_blog_url()) {
