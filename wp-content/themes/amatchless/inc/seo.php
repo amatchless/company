@@ -22,6 +22,10 @@ function amatchless_seo_map() {
             'title' => 'Business Consultancy Services in India | Amatchless',
             'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
         ],
+        'business-discovery-strategy' => [
+            'title' => 'Business Discovery & Strategy Consulting in India | Amatchless',
+            'desc'  => 'Business strategy consulting in India: business model, market and competitor analysis, personas, digital audit, a strategic roadmap and go-to-market plan.',
+        ],
         'seo-aeo-geo' => [
             'title' => 'SEO, AEO & GEO Agency in India | Amatchless',
             'desc'  => 'SEO agency in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free SEO audit.',
@@ -33,6 +37,10 @@ function amatchless_seo_map() {
         'social-media-management' => [
             'title' => 'Social Media Management Agency in India | Amatchless',
             'desc'  => 'Social media marketing company in India for brands and founders: Instagram, LinkedIn, Facebook and YouTube content, community, ads and reports. Free audit.',
+        ],
+        'custom-software-web' => [
+            'title' => 'Custom Web Development Company in India | Amatchless',
+            'desc'  => 'Web design and development company in India: custom WordPress sites, web apps, WooCommerce and Shopify stores, landing pages and maintenance. Free web audit.',
         ],
         'influencer-marketing' => [
             'title' => 'Influencer Marketing Agency in India | Amatchless',
@@ -232,6 +240,14 @@ function amatchless_service_page_schema() {
             'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
         ], ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'],
         amatchless_consultancy_faqs());
+    } elseif ($key === 'business-discovery-strategy') {
+        amatchless_service_schema($key, [
+            'name'          => 'Business Discovery & Strategy',
+            'alternateName' => ['Business strategy consulting', 'Business discovery services', 'Strategic roadmap', 'Go-to-market strategy'],
+            'serviceType'   => 'Business strategy consulting',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, startups, SMEs and D2C brands'],
+        ], ['Business model review', 'Market and competitor analysis', 'Customer persona mapping', 'Digital maturity audit', 'Strategic roadmap', 'Go-to-market plan'],
+        amatchless_discovery_faqs());
     } elseif ($key === 'seo-aeo-geo') {
         amatchless_service_schema($key, [
             'name'          => 'SEO, AEO & GEO',
@@ -272,6 +288,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
         ], ['Marketing automation', 'Sales and CRM automation', 'Reporting and analytics automation', 'AI-powered chatbots', 'Custom workflow automation (Zapier, Make, n8n)', 'AI integration services'],
         amatchless_automation_faqs());
+    } elseif ($key === 'custom-software-web') {
+        amatchless_service_schema($key, [
+            'name'          => 'Custom Software & Web Development',
+            'alternateName' => ['Custom web development', 'WordPress development', 'Web design', 'E-commerce development'],
+            'serviceType'   => 'Website and web application development',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, D2C and e-commerce brands, creators and service businesses'],
+        ], ['Custom WordPress development', 'Web app development', 'E-commerce development (WooCommerce and Shopify)', 'Landing pages', 'Performance and Core Web Vitals optimisation', 'Website maintenance and support'],
+        amatchless_web_faqs());
     }
 }
 add_action('wp_head', 'amatchless_service_page_schema');

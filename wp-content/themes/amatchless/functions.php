@@ -29,9 +29,11 @@ function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
         'business-consultancy' => ['Business Consultancy', 'services'],
+        'business-discovery-strategy' => ['Business Discovery & Strategy', 'services'],
         'seo-aeo-geo'   => ['SEO, AEO & GEO', 'services'],
         'google-meta-ads' => ['Google & Meta Ads', 'services'],
         'social-media-management' => ['Social Media Management', 'services'],
+        'custom-software-web' => ['Custom Software & Web', 'services'],
         'influencer-marketing' => ['Influencer Marketing', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
@@ -71,9 +73,11 @@ function amatchless_create_section_pages() {
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
+        'business-discovery-strategy' => 'Business discovery and strategy: business model review, market and competitor analysis, customer personas, a digital maturity audit, a strategic roadmap and a go-to-market plan.',
         'seo-aeo-geo'   => 'SEO, AEO and GEO services: technical, on-page and local SEO to rank on Google, plus answer and generative engine optimisation so AI Overviews, ChatGPT and Gemini recommend you.',
         'google-meta-ads' => 'Google Ads and Meta Ads management built for return on ad spend: campaigns, landing pages and conversion tracking run as one system by one team.',
         'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
+        'custom-software-web' => 'Custom web development: WordPress websites, web apps, WooCommerce and Shopify stores, landing pages, Core Web Vitals and maintenance. Get a free web audit.',
         'influencer-marketing' => 'Influencer marketing for brands in India: Instagram, YouTube and LinkedIn creators found, vetted, briefed and managed, with campaigns measured on sales. Free strategy call.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
@@ -126,6 +130,19 @@ function amatchless_consultancy_faqs() {
     ];
 }
 
+// Questions on /business-discovery-strategy/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_discovery_faqs() {
+    return [
+        ['What is a business discovery and strategy engagement?', 'It is a structured look at where your business is today and where it can go next. We review your business model, market, competitors and customers, audit your digital maturity, and turn what we find into a strategic roadmap and a go-to-market plan, ranked by impact, with owners and KPIs.'],
+        ['How is this different from your business consultancy service?', 'Discovery and strategy is a focused engagement with an agreed scope that ends with a roadmap and a go-to-market plan in your hands. Business consultancy is ongoing advisory and implementation. Many clients start with discovery, then carry on with us to put the roadmap into action.'],
+        ['How long does a discovery engagement take?', 'It depends on the size of the business and which parts you need. The timeline is set out in the proposal before we start, and you see findings as they come in rather than waiting for one big reveal at the end.'],
+        ['How much does business strategy consulting cost?', 'The discovery call is free. After it we send a proposal with the scope, timeline and price for the parts you need, so you know the cost before you commit to anything.'],
+        ['What do we need to provide?', 'Some time with the founders and key people for interviews, access to your numbers (sales, website analytics, ad accounts) and, where possible, a few customers we can speak to. Confidentiality and data handling are agreed in writing before any work starts.'],
+        ['Can you also help us carry out the roadmap?', 'Yes. The same team builds software, AI and automation and runs SEO, ads, social and influencer marketing, so nothing is lost between the plan and the work. The roadmap is yours to keep, though, and you are free to run it in-house or with anyone you choose.'],
+        ['Do you build go-to-market strategies for launches in India?', 'Yes. We work with founders, startups, SMEs and D2C brands in India, the US and Canada, including go-to-market strategy for launching a product, entering a new city or market in India, or taking an Indian brand abroad.'],
+    ];
+}
+
 // Questions on /social-media-management/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
 function amatchless_social_faqs() {
     return [
@@ -162,6 +179,19 @@ function amatchless_ads_faqs() {
         ['What is included in the free ads audit?', 'We look at your ad accounts, tracking, creative and landing pages, show where spend is being wasted and what is holding back return on ad spend, and give you a prioritised list of fixes. You keep the findings whether or not you work with us.'],
         ['Do you make the ad creative and landing pages too?', 'Yes. Our team writes the ads, makes the static, carousel and video creative, and builds or improves the landing pages the ads send people to, so the whole path from ad to sale is tested together.'],
         ['Who owns the ad accounts and the data?', 'You do. Campaigns run in ad accounts that belong to your business, and you keep full access to the accounts, the data and the creative at all times.'],
+    ];
+}
+
+// Questions on /custom-software-web/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_web_faqs() {
+    return [
+        ['How much does a custom website cost in India?', 'It depends on what the site has to do: the number of pages and templates, whether it sells online or takes bookings, and what it connects to. Every project starts with a free web audit and a call, and you get a plan, a timeline and the price before you commit to anything.'],
+        ['How long does it take to build a website?', 'A focused landing page or small business site is quicker than an online store or a web app with custom features. We agree the timeline in the plan before work starts, and you see designs and a working preview along the way, not just on launch day.'],
+        ['Should we use WordPress, Shopify or custom code?', 'WordPress suits content-led sites your team wants to update easily, and WooCommerce adds a store to it. Shopify suits brands that mainly sell products and want hosting and payments handled for them. Custom code fits portals, booking systems and anything off-the-shelf tools cannot do. We recommend whatever fits your business and budget, not what is easiest for us.'],
+        ['Will our website work well on mobile and load fast?', 'Yes. Every site is designed mobile-first and tested on real phones, and we build to pass Core Web Vitals: fast loading, no jumping layouts and quick responses to taps. If you already have a site, the free audit shows how it scores today.'],
+        ['Will we be able to update the website ourselves?', 'Yes. We set up content so your team can change text, images, products and blog posts without a developer, and we train you at handover. For bigger changes, we are on call.'],
+        ['Who owns the website, the code and the data?', 'We agree ownership, access and data handling in writing before any work starts. The domain, hosting, analytics and store accounts are set up in your business\'s name, so you keep full access to them.'],
+        ['What does website maintenance include?', 'Software and plugin updates, backups, security monitoring, uptime checks, speed checks and small content changes each month, so the site stays fast, safe and current. You can add maintenance to any site we build, or ask us to look after one you already have.'],
     ];
 }
 
