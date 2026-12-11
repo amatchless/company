@@ -44,6 +44,7 @@
       // Cards with their own service page: icon => [page slug, link text].
       $more = [
           'discovery'  => ['business-consultancy', 'Explore business consultancy'],
+          'software'   => ['custom-software-web', 'Explore custom software & web'],
           'ai'         => ['ai-automation', 'Explore AI automation'],
           'automation' => ['ai-automation', 'Explore AI automation'],
           'seo'        => ['seo-aeo-geo', 'Explore SEO, AEO & GEO'],
