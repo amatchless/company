@@ -43,8 +43,8 @@ function amatchless_seo_map() {
             'desc'  => 'Amatchless is one team for creative, media and code. We understand your business first, then build and market what helps it run leaner and grow faster.',
         ],
         'ai-automation' => [
-            'title' => 'AI & Automation for Business | Amatchless',
-            'desc'  => 'Practical AI and automation that cut manual work in sales, HR and onboarding, plus custom software built around how your business runs.',
+            'title' => 'AI Automation Agency India | Workflow Automation | Amatchless',
+            'desc'  => 'Business automation services: marketing, sales and CRM, reporting, AI chatbots and Zapier, Make or n8n workflows. Book a free automation audit.',
         ],
         'contact' => [
             'title' => 'Contact Amatchless | Book a Discovery Call',
@@ -252,6 +252,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Brands, D2C companies, B2B businesses, founders and creators'],
         ], ['Social media strategy and planning', 'Social media content creation', 'Community management', 'Paid social advertising', 'Influencer coordination', 'Social media analytics and reporting', 'Instagram marketing', 'LinkedIn marketing', 'Facebook marketing', 'YouTube marketing'],
         amatchless_social_faqs());
+    } elseif ($key === 'ai-automation') {
+        amatchless_service_schema($key, [
+            'name'          => 'AI Automation',
+            'alternateName' => ['Business automation services', 'Workflow automation', 'AI integration services'],
+            'serviceType'   => 'Business process and workflow automation',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+        ], ['Marketing automation', 'Sales and CRM automation', 'Reporting and analytics automation', 'AI-powered chatbots', 'Custom workflow automation (Zapier, Make, n8n)', 'AI integration services'],
+        amatchless_automation_faqs());
     }
 }
 add_action('wp_head', 'amatchless_service_page_schema');

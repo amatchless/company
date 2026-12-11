@@ -1,6 +1,7 @@
 <!-- ============ CTA / CONTACT ============ -->
 <?php
-// Optional $args from a service page: 'title' (static HTML), 'lede', and 'book' => false to leave out the
+// Optional $args from a service page: 'title' (static HTML), 'lede', 'cta' / 'cta_id' (the book button's label and
+// tracking id), and 'book' => false to leave out the
 // Calendly button when the page has one action (the form). 'service' and the form copy pass on to lead-form.
 $c_title = $args['title'] ?? 'Let\'s make your business <span style="color:#FFE14D">matchless.</span>';
 $c_lede  = $args['lede']  ?? 'Tell us what\'s slowing you down and where you want to be in twelve months. Pick a 30-minute slot on our calendar, or send us a message and we\'ll reply within 24 hours.';
@@ -17,7 +18,7 @@ $c_book  = $args['book']  ?? true;
         <h2 class="h2 h2-xl reveal"><?php echo $c_title; // static HTML from the template ?></h2>
         <p class="cta-lede"><?php echo esc_html($c_lede); ?></p>
         <div class="btn-row">
-          <?php if ($c_book) : ?><a class="btn btn-yellow btn-lg" <?php echo amatchless_calendly_attrs(); ?> id="ctaBook">Book a discovery call <span aria-hidden="true">↗</span></a><?php endif; ?>
+          <?php if ($c_book) : ?><a class="btn btn-yellow btn-lg" <?php echo amatchless_calendly_attrs(); ?> id="ctaBook"<?php if (!empty($args['cta_id'])) echo ' data-cta="' . esc_attr($args['cta_id']) . '"'; ?>><?php echo esc_html($args['cta'] ?? 'Book a discovery call'); ?> <span aria-hidden="true">↗</span></a><?php endif; ?>
           <a class="btn btn-outline-white btn-lg" href="mailto:<?php echo esc_attr(AMATCHLESS_EMAIL); ?>"><?php echo esc_html(AMATCHLESS_EMAIL); ?></a>
         </div>
         <ul class="cta-contacts">

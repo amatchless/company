@@ -41,6 +41,15 @@
           ['grow',       '',        'influencer', 'Influencer Marketing',              'Creators and campaigns matched to your brand, so the right audiences hear about you from voices they trust.'],
           ['grow',       'wide',    'content',    'Content, Social &amp; Branding',    'Identity, stories and social that earn attention and compound, from strategy through production.'],
       ];
+      // Cards with their own service page: icon => [page slug, link text].
+      $more = [
+          'discovery'  => ['business-consultancy', 'Explore business consultancy'],
+          'ai'         => ['ai-automation', 'Explore AI automation'],
+          'automation' => ['ai-automation', 'Explore AI automation'],
+          'seo'        => ['seo-aeo-geo', 'Explore SEO, AEO & GEO'],
+          'ads'        => ['google-meta-ads', 'Explore Google & Meta ads'],
+          'content'    => ['social-media-management', 'Explore social media management'],
+      ];
       $groups = ['understand' => 'UNDERSTAND', 'build' => 'BUILD &amp; AUTOMATE', 'grow' => 'MARKET &amp; GROW'];
       foreach ($svcs as $i => [$grp, $size, $icon, $title, $text]) : ?>
       <article class="sx-card sx-<?php echo $grp; ?><?php echo $size ? ' sx-' . $size : ''; ?> reveal">
@@ -51,16 +60,11 @@
           <h3><?php echo $title; ?></h3>
           <p><?php echo esc_html($text); ?></p>
         </div>
-        <?php if ($icon === 'content') : ?>
-        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('social-media-management')); ?>">Explore social media management <span aria-hidden="true">→</span></a>
+        <?php if (isset($more[$icon])) : ?>
+        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url($more[$icon][0])); ?>"><?php echo esc_html($more[$icon][1]); ?> <span aria-hidden="true">→</span></a>
         <?php endif; ?>
         <?php if ($size === 'feature') : ?>
-        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Explore business consultancy <span aria-hidden="true">→</span></a>
         <span class="sx-start" aria-hidden="true">Start here</span>
-        <?php elseif ($icon === 'seo') : ?>
-        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('seo-aeo-geo')); ?>">Explore SEO, AEO &amp; GEO <span aria-hidden="true">→</span></a>
-        <?php elseif ($icon === 'ads') : ?>
-        <a class="sx-more" href="<?php echo esc_url(amatchless_page_url('google-meta-ads')); ?>">Explore Google &amp; Meta ads <span aria-hidden="true">→</span></a>
         <?php endif; ?>
       </article>
       <?php endforeach; ?>
