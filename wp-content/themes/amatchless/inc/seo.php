@@ -30,6 +30,10 @@ function amatchless_seo_map() {
             'title' => 'Google Ads & Meta Ads Agency in India | Amatchless',
             'desc'  => 'PPC management in India built for ROAS: Google Search, Shopping, YouTube and Meta (Facebook & Instagram) ads, landing pages and tracking. Get a free ads audit.',
         ],
+        'social-media-management' => [
+            'title' => 'Social Media Management Agency in India | Amatchless',
+            'desc'  => 'Social media marketing company in India for brands and founders: Instagram, LinkedIn, Facebook and YouTube content, community, ads and reports. Free audit.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -240,6 +244,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and e-commerce brands, local and service businesses, founders and creators'],
         ], ['Google Search Ads', 'Google Shopping and Performance Max', 'Google Display Ads', 'YouTube Ads', 'Meta Ads (Facebook and Instagram)', 'Remarketing', 'Landing page optimisation', 'Conversion tracking'],
         amatchless_ads_faqs());
+    } elseif ($key === 'social-media-management') {
+        amatchless_service_schema($key, [
+            'name'          => 'Social Media Management',
+            'alternateName' => ['Social media marketing', 'Instagram marketing', 'LinkedIn marketing'],
+            'serviceType'   => 'Social media marketing',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Brands, D2C companies, B2B businesses, founders and creators'],
+        ], ['Social media strategy and planning', 'Social media content creation', 'Community management', 'Paid social advertising', 'Influencer coordination', 'Social media analytics and reporting', 'Instagram marketing', 'LinkedIn marketing', 'Facebook marketing', 'YouTube marketing'],
+        amatchless_social_faqs());
     }
 }
 add_action('wp_head', 'amatchless_service_page_schema');

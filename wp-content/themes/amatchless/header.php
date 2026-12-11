@@ -24,6 +24,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Consultancy</a>
       <a href="<?php echo esc_url(amatchless_page_url('seo-aeo-geo')); ?>">SEO</a>
       <a href="<?php echo esc_url(amatchless_page_url('google-meta-ads')); ?>">Ads</a>
+      <a href="<?php echo esc_url(amatchless_page_url('social-media-management')); ?>">Social</a>
       <a href="<?php echo esc_url(is_front_page() ? '#process' : home_url('/#process')); ?>" class="nav-how">How we work</a>
       <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
       <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
@@ -42,6 +43,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="<?php echo esc_url(amatchless_page_url('business-consultancy')); ?>">Business Consultancy</a>
     <a href="<?php echo esc_url(amatchless_page_url('seo-aeo-geo')); ?>">SEO, AEO &amp; GEO</a>
     <a href="<?php echo esc_url(amatchless_page_url('google-meta-ads')); ?>">Google &amp; Meta Ads</a>
+    <a href="<?php echo esc_url(amatchless_page_url('social-media-management')); ?>">Social Media Management</a>
     <a href="<?php echo esc_url(is_front_page() ? '#process' : home_url('/#process')); ?>">How we work</a>
     <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
     <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>

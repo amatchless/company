@@ -2,6 +2,11 @@
 <?php
 // Quotes live in inc/testimonials.php. Visitors see approved ones only; nothing renders until one is approved.
 $tms = amatchless_visible_testimonials();
+// $args['only']: client slugs to show, in that order (a service page shows the quotes closest to that service).
+if (!empty($args['only'])) {
+    $by  = array_column($tms, null, 'slug');
+    $tms = array_values(array_filter(array_map(function ($s) use ($by) { return $by[$s] ?? null; }, $args['only'])));
+}
 if (!$tms) return;
 // Optional $args from a service page: 'feature' => slug of the quote to show large and first, 'first' => slugs to show next.
 if (!empty($args['feature'])) {
