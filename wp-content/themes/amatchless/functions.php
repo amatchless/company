@@ -29,6 +29,9 @@ function amatchless_section_pages() {
     return [
         'services'      => ['Services',      'services'],
         'business-consultancy' => ['Business Consultancy', 'services'],
+        'seo-aeo-geo'   => ['SEO, AEO & GEO', 'services'],
+        'google-meta-ads' => ['Google & Meta Ads', 'services'],
+        'social-media-management' => ['Social Media Management', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -59,12 +62,17 @@ function amatchless_page_url($slug) {
 function amatchless_privacy_url() { return home_url('/privacy-policy/'); }
 function amatchless_terms_url()   { return home_url('/terms/'); }
 
-// Create the section pages once per set (only the ones that don't exist yet). Bump the number when a page is added.
+// Create the section pages once per set (only the ones that don't exist yet). The stored marker is a hash of the page
+// slugs, so adding a page to amatchless_section_pages() is enough, even when several page releases ship in any order.
 function amatchless_create_section_pages() {
-    if (get_option('amatchless_pages_created') === '4') return;
+    $marker = 'p-' . substr(md5(implode(',', array_keys(amatchless_section_pages()))), 0, 10);
+    if (get_option('amatchless_pages_created') === $marker) return;
     $excerpts = [
         'services'      => 'Business discovery, custom software, AI, automation and marketing — SEO, digital, influencer and content — from one accountable team.',
         'business-consultancy' => 'Business consultancy for founders and growing companies: strategic planning, process optimisation and growth advisory, then one team to build it.',
+        'seo-aeo-geo'   => 'SEO, AEO and GEO services: technical, on-page and local SEO to rank on Google, plus answer and generative engine optimisation so AI Overviews, ChatGPT and Gemini recommend you.',
+        'google-meta-ads' => 'Google Ads and Meta Ads management built for return on ad spend: campaigns, landing pages and conversion tracking run as one system by one team.',
+        'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'AI automation for growing businesses: marketing, sales and CRM, reporting, chatbots and custom workflows. Book a free automation audit.',
@@ -81,7 +89,7 @@ function amatchless_create_section_pages() {
             'post_excerpt' => $excerpts[$slug],
         ]);
     }
-    update_option('amatchless_pages_created', '4');
+    update_option('amatchless_pages_created', $marker);
 }
 add_action('init', 'amatchless_create_section_pages', 20);
 
@@ -113,6 +121,45 @@ function amatchless_consultancy_faqs() {
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
         ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
+    ];
+}
+
+// Questions on /social-media-management/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_social_faqs() {
+    return [
+        ['What does a social media management agency do?', 'We plan your social media, create the posts, reels and videos, publish them, reply to comments and DMs, run paid social and influencer campaigns, and report every month on what it brought in. You approve the plan; we do the daily work.'],
+        ['Which platforms do you manage?', 'Instagram, LinkedIn, Facebook and YouTube. We recommend the platforms your buyers actually use, rather than being everywhere for the sake of it.'],
+        ['How much does social media management cost?', 'It depends on the platforms, how much content you need and whether ads and influencers are included. We quote after the free social media audit, so you see the plan and the price before you commit.'],
+        ['Do you create the content, or do we have to send it?', 'We create it: design, copy, photography direction and short-form video editing, all in-house and in your brand voice. If you have photos, products or people you want featured, we build them into the plan.'],
+        ['How soon will we see results?', 'You will see a consistent, on-brand feed from the first month. Growth in reach, enquiries and sales builds over the following months, and paid social can bring leads sooner. We agree the goals and how we measure them up front.'],
+        ['Do you also run Instagram and LinkedIn ads?', 'Yes. We run Meta ads on Instagram and Facebook and LinkedIn ads, with creative testing and tracking that ties spend to leads and sales. For one Shark Tank brand our Meta ads return four times what they spend.'],
+        ['What is included in the free social media audit?', 'A review of your profiles, your recent content and how it performed, a comparison with competitors, and the first changes we would make. It is free, with no obligation to work with us.'],
+    ];
+}
+
+// Questions on /seo-aeo-geo/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_seo_faqs() {
+    return [
+        ['What is the difference between SEO, AEO and GEO?', 'SEO (search engine optimisation) gets your pages ranked in Google\'s results so people click through. AEO (answer engine optimisation) makes your content the direct answer shown in featured snippets, AI Overviews and voice assistants. GEO (generative engine optimisation) makes your brand one that ChatGPT, Gemini and other AI assistants name and cite when someone asks for a recommendation. They build on each other, so we run them as one plan.'],
+        ['What is answer engine optimisation (AEO)?', 'AEO is the work of making your content the answer a search engine or assistant gives directly, without the searcher scrolling. It means clear question-and-answer content, well-structured pages and FAQ and other structured data, so you win featured snippets, People Also Ask boxes, AI Overviews and voice search answers.'],
+        ['What is generative engine optimisation (GEO)?', 'GEO is the work of getting your brand mentioned and cited in answers from AI assistants like ChatGPT, Gemini, Perplexity and Claude. AI tools recommend brands they can verify, so GEO focuses on consistent facts about your business across the web, content worth quoting, and mentions on sites those tools trust.'],
+        ['How long does SEO take to show results?', 'Technical and local fixes can show movement sooner, while competitive keywords and AI visibility take longer to build. Your free audit tells you where the quick wins are and what to expect for each goal, so you know the timeline before you start.'],
+        ['Can you guarantee a #1 ranking or a mention in ChatGPT?', 'No, and you should be wary of anyone who does. Google and AI assistants decide what they show. What we can promise is the work that makes you the strongest answer: a technically sound site, content that answers your buyers\' questions, and a reputation those systems can verify.'],
+        ['How much do your SEO services cost?', 'It depends on your site, your market and your goals. Every engagement starts with a free SEO audit, so you see the plan and the price before you commit to anything.'],
+        ['Do you work with businesses outside India?', 'Yes. We are an SEO agency based in Delhi and work with businesses across India, the US and Canada, including local SEO for businesses that serve a city or region.'],
+    ];
+}
+
+// Questions on /google-meta-ads/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_ads_faqs() {
+    return [
+        ['How much does Google Ads and Meta Ads management cost?', 'It depends on how many platforms and campaigns you need and whether we also make the creative and landing pages. We quote after the free ads audit, so you see the plan and the price before you commit to anything. Our fee is separate from your ad spend, which you pay to Google and Meta directly.'],
+        ['How much should I spend on ads?', 'We work it out backwards from your goal: how many sales or leads you want each month and what each one can cost you and still be profitable. That gives a starting budget you can test, and we only scale it once the numbers prove it pays back.'],
+        ['Should I advertise on Google or on Meta (Facebook and Instagram)?', 'Google catches people who are already searching for what you sell. Meta finds people who are not searching yet but match your best customers. Most businesses do best with both, in the right order, and the audit shows which one to start with for your product and budget.'],
+        ['How soon will we see results?', 'Search campaigns can bring traffic within days of launch. Google and Meta both need a few weeks of data to learn who converts, so we judge campaigns on the trend over the first two to three months and report ROAS, cost per lead and revenue throughout.'],
+        ['What is included in the free ads audit?', 'We look at your ad accounts, tracking, creative and landing pages, show where spend is being wasted and what is holding back return on ad spend, and give you a prioritised list of fixes. You keep the findings whether or not you work with us.'],
+        ['Do you make the ad creative and landing pages too?', 'Yes. Our team writes the ads, makes the static, carousel and video creative, and builds or improves the landing pages the ads send people to, so the whole path from ad to sale is tested together.'],
+        ['Who owns the ad accounts and the data?', 'You do. Campaigns run in ad accounts that belong to your business, and you keep full access to the accounts, the data and the creative at all times.'],
     ];
 }
 

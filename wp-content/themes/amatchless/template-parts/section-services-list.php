@@ -36,7 +36,7 @@
           ['build',      'wide',    'software',   'Custom Software &amp; Web',         'Software, apps, dashboards, websites and stores built around exactly how your business works, not the other way round.'],
           ['build',      'dark',    'ai',         'AI Solutions',                      'AI assistants and tools put to work where they save the most time or win the most business.'],
           ['build',      '',        'automation', 'Process Automation',                'Connect your tools and automate the repeatable work — leads, follow-ups, reporting and operations.'],
-          ['grow',       '',        'seo',        'SEO',                               'Rank where your buyers search — technical, on-page and content engineered to last, including visibility in AI answers.'],
+          ['grow',       '',        'seo',        'SEO, AEO &amp; GEO',                 'Rank where your buyers search — technical, on-page and content engineered to last, including visibility in AI answers.'],
           ['grow',       '',        'ads',        'Digital Marketing &amp; Ads',       'Google and Meta campaigns built for return on ad spend across Search, Social and Shopping.'],
           ['grow',       '',        'influencer', 'Influencer Marketing',              'Creators and campaigns matched to your brand, so the right audiences hear about you from voices they trust.'],
           ['grow',       'wide',    'content',    'Content, Social &amp; Branding',    'Identity, stories and social that earn attention and compound, from strategy through production.'],
@@ -46,6 +46,9 @@
           'discovery'  => ['business-consultancy', 'Explore business consultancy'],
           'ai'         => ['ai-automation', 'Explore AI automation'],
           'automation' => ['ai-automation', 'Explore AI automation'],
+          'seo'        => ['seo-aeo-geo', 'Explore SEO, AEO & GEO'],
+          'ads'        => ['google-meta-ads', 'Explore Google & Meta ads'],
+          'content'    => ['social-media-management', 'Explore social media management'],
       ];
       $groups = ['understand' => 'UNDERSTAND', 'build' => 'BUILD &amp; AUTOMATE', 'grow' => 'MARKET &amp; GROW'];
       foreach ($svcs as $i => [$grp, $size, $icon, $title, $text]) : ?>

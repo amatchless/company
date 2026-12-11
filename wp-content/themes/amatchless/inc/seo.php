@@ -22,6 +22,18 @@ function amatchless_seo_map() {
             'title' => 'Business Consultancy Services in India | Amatchless',
             'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
         ],
+        'seo-aeo-geo' => [
+            'title' => 'SEO, AEO & GEO Agency in India | Amatchless',
+            'desc'  => 'SEO agency in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free SEO audit.',
+        ],
+        'google-meta-ads' => [
+            'title' => 'Google Ads & Meta Ads Agency in India | Amatchless',
+            'desc'  => 'PPC management in India built for ROAS: Google Search, Shopping, YouTube and Meta (Facebook & Instagram) ads, landing pages and tracking. Get a free ads audit.',
+        ],
+        'social-media-management' => [
+            'title' => 'Social Media Management Agency in India | Amatchless',
+            'desc'  => 'Social media marketing company in India for brands and founders: Instagram, LinkedIn, Facebook and YouTube content, community, ads and reports. Free audit.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -168,20 +180,15 @@ function amatchless_faq_schema() {
 }
 add_action('wp_head', 'amatchless_faq_schema');
 
-/* ── /business-consultancy/: Service and FAQ structured data, built from the same copy the page shows ── */
-function amatchless_consultancy_schema() {
-    if (amatchless_seo_key() !== 'business-consultancy') return;
-    $url  = amatchless_page_url('business-consultancy');
-    $seo  = amatchless_seo_map()['business-consultancy'];
-    $org  = ['@id' => 'https://amatchless.com/#organization'];
-    $subs = ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'];
-    // Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
-    $graph = [[
+/* ── Service pages: Service and FAQ structured data, built from the same copy the page shows ── */
+// Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
+function amatchless_service_schema($key, array $service, array $subs, array $faqs) {
+    $url = amatchless_page_url($key);
+    $org = ['@id' => 'https://amatchless.com/#organization'];
+    $graph = [array_merge([
         '@type'       => 'Service',
         '@id'         => $url . '#service',
-        'name'        => 'Business Consultancy',
-        'serviceType' => 'Business consulting',
-        'description' => $seo['desc'],
+        'description' => amatchless_seo_map()[$key]['desc'],
         'url'         => $url,
         'provider'    => [
             '@type' => 'Organization',
@@ -192,68 +199,67 @@ function amatchless_consultancy_schema() {
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
         ],
         'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
-        'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+    ], $service, [
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
-            'name'  => 'Business consulting services',
+            'name'  => $service['name'] . ' services',
             'itemListElement' => array_map(function ($n) use ($org) {
                 return ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $n, 'provider' => $org]];
             }, $subs),
         ],
-    ], [
+    ]), [
         '@type'      => 'FAQPage',
         '@id'        => $url . '#faq',
         'url'        => $url,
         'inLanguage' => 'en-IN',
         'mainEntity' => array_map(function ($qa) {
             return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
-        }, amatchless_consultancy_faqs()),
+        }, $faqs),
     ]];
     echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
 }
-add_action('wp_head', 'amatchless_consultancy_schema');
 
-/* ── /ai-automation/: Service and FAQ structured data, built from the same copy the page shows ── */
-function amatchless_automation_schema() {
-    if (amatchless_seo_key() !== 'ai-automation') return;
-    $url  = amatchless_page_url('ai-automation');
-    $seo  = amatchless_seo_map()['ai-automation'];
-    $org  = ['@id' => 'https://amatchless.com/#organization'];
-    $subs = ['Marketing automation', 'Sales and CRM automation', 'Reporting and analytics automation', 'AI-powered chatbots', 'Custom workflow automation (Zapier, Make, n8n)', 'AI integration services'];
-    // Yoast already outputs the WebPage and breadcrumb for every page, so only the Service and FAQ are added here.
-    $graph = [[
-        '@type'       => 'Service',
-        '@id'         => $url . '#service',
-        'name'        => 'AI Automation',
-        'serviceType' => 'Business process and workflow automation',
-        'description' => $seo['desc'],
-        'url'         => $url,
-        'provider'    => [
-            '@type' => 'Organization',
-            '@id'   => $org['@id'],
-            'name'  => 'Amatchless',
-            'url'   => 'https://amatchless.com/',
-            'email' => AMATCHLESS_EMAIL,
-            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
-        ],
-        'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
-        'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
-        'hasOfferCatalog' => [
-            '@type' => 'OfferCatalog',
-            'name'  => 'AI automation services',
-            'itemListElement' => array_map(function ($n) use ($org) {
-                return ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $n, 'provider' => $org]];
-            }, $subs),
-        ],
-    ], [
-        '@type'      => 'FAQPage',
-        '@id'        => $url . '#faq',
-        'url'        => $url,
-        'inLanguage' => 'en-IN',
-        'mainEntity' => array_map(function ($qa) {
-            return ['@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $qa[1]]];
-        }, amatchless_automation_faqs()),
-    ]];
-    echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . '</script>' . "\n";
+function amatchless_service_page_schema() {
+    $key = amatchless_seo_key();
+    if ($key === 'business-consultancy') {
+        amatchless_service_schema($key, [
+            'name'        => 'Business Consultancy',
+            'serviceType' => 'Business consulting',
+            'audience'    => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+        ], ['Strategic planning', 'Business diagnostic and audit', 'Process optimisation', 'Digital transformation roadmap', 'Growth advisory', 'Go-to-market and marketing strategy'],
+        amatchless_consultancy_faqs());
+    } elseif ($key === 'seo-aeo-geo') {
+        amatchless_service_schema($key, [
+            'name'          => 'SEO, AEO & GEO',
+            'alternateName' => ['SEO services', 'Answer engine optimisation', 'Generative engine optimisation'],
+            'serviceType'   => 'Search engine optimisation',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Businesses, D2C brands, local service businesses and creators'],
+        ], ['Technical SEO', 'On-page SEO and content', 'Local SEO', 'Answer engine optimisation (AEO)', 'Generative engine optimisation (GEO)', 'Link building and digital PR'],
+        amatchless_seo_faqs());
+    } elseif ($key === 'google-meta-ads') {
+        amatchless_service_schema($key, [
+            'name'          => 'Google Ads & Meta Ads Management',
+            'alternateName' => ['PPC management', 'Paid advertising', 'Facebook Ads management'],
+            'serviceType'   => 'Pay-per-click advertising management',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and e-commerce brands, local and service businesses, founders and creators'],
+        ], ['Google Search Ads', 'Google Shopping and Performance Max', 'Google Display Ads', 'YouTube Ads', 'Meta Ads (Facebook and Instagram)', 'Remarketing', 'Landing page optimisation', 'Conversion tracking'],
+        amatchless_ads_faqs());
+    } elseif ($key === 'social-media-management') {
+        amatchless_service_schema($key, [
+            'name'          => 'Social Media Management',
+            'alternateName' => ['Social media marketing', 'Instagram marketing', 'LinkedIn marketing'],
+            'serviceType'   => 'Social media marketing',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Brands, D2C companies, B2B businesses, founders and creators'],
+        ], ['Social media strategy and planning', 'Social media content creation', 'Community management', 'Paid social advertising', 'Influencer coordination', 'Social media analytics and reporting', 'Instagram marketing', 'LinkedIn marketing', 'Facebook marketing', 'YouTube marketing'],
+        amatchless_social_faqs());
+    } elseif ($key === 'ai-automation') {
+        amatchless_service_schema($key, [
+            'name'          => 'AI Automation',
+            'alternateName' => ['Business automation services', 'Workflow automation', 'AI integration services'],
+            'serviceType'   => 'Business process and workflow automation',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
+        ], ['Marketing automation', 'Sales and CRM automation', 'Reporting and analytics automation', 'AI-powered chatbots', 'Custom workflow automation (Zapier, Make, n8n)', 'AI integration services'],
+        amatchless_automation_faqs());
+    }
 }
-add_action('wp_head', 'amatchless_automation_schema');
+add_action('wp_head', 'amatchless_service_page_schema');

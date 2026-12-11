@@ -10,6 +10,7 @@ set -euo pipefail
 SRV=hbiwnax0azbu@118.139.163.39
 LIVE=public_html/wp-content/themes/amatchless
 BRANCH=claude/project-thread-nkpn0i
+PREV=f86fb0f   # live before this deploy: theme 3.26.0 (main after PR #24; 3.25.0 and 3.27.0 included)
 UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 
 # 0. Get main, and stop unless the 3.28.0 PR is merged into it
@@ -20,8 +21,12 @@ grep -q "amatchless_automation_faqs" wp-content/themes/amatchless/functions.php 
 echo "main is theme $(grep -o 'Version: [0-9.]*' wp-content/themes/amatchless/style.css)"
 
 # 1. Safety check: what is live, and which files this deploy changes
-echo "== Live theme: $(ssh -n "$SRV" "grep -o 'Version: [0-9.]*' ~/$LIVE/style.css")"
-echo "== Files that differ between live and main (expect only the files of PRs merged since the last deploy):"
+LIVEV=$(ssh -n "$SRV" "grep -o 'Version: [0-9.]*' ~/$LIVE/style.css")
+echo "== Live theme: $LIVEV (expected Version: 3.26.0, commit $PREV)"
+[ "$LIVEV" = "Version: 3.26.0" ] || read -p "Live is not 3.26.0. Continue anyway? (y/N) " v && [ "${v:-y}" = y ] || exit 1
+echo "== Files this deploy changes (git, $PREV to main):"
+git diff --stat "$PREV" HEAD -- wp-content/themes/amatchless
+echo "== Files that differ between live and main (should match the list above, apart from ._ junk):"
 rsync -rcn --delete --exclude='.git' --exclude='._*' --exclude='.DS_Store' -i wp-content/themes/amatchless/ "$SRV:$LIVE/" | grep -v '^\.d' || true
 read -p "Continue with backup and deploy? (y/N) " ok; [ "$ok" = y ] || exit 1
 
