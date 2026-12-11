@@ -42,6 +42,10 @@ function amatchless_seo_map() {
             'title' => 'Custom Web Development Company in India | Amatchless',
             'desc'  => 'Web design and development company in India: custom WordPress sites, web apps, WooCommerce and Shopify stores, landing pages and maintenance. Free web audit.',
         ],
+        'influencer-marketing' => [
+            'title' => 'Influencer Marketing Agency in India | Amatchless',
+            'desc'  => 'Influencer marketing company in India: Instagram and YouTube creators vetted, briefed and managed, with campaigns measured on sales. Free strategy call.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -268,6 +272,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Brands, D2C companies, B2B businesses, founders and creators'],
         ], ['Social media strategy and planning', 'Social media content creation', 'Community management', 'Paid social advertising', 'Influencer coordination', 'Social media analytics and reporting', 'Instagram marketing', 'LinkedIn marketing', 'Facebook marketing', 'YouTube marketing'],
         amatchless_social_faqs());
+    } elseif ($key === 'influencer-marketing') {
+        amatchless_service_schema($key, [
+            'name'          => 'Influencer Marketing',
+            'alternateName' => ['Influencer marketing agency', 'Instagram influencer marketing', 'YouTube influencer marketing', 'Creator marketing'],
+            'serviceType'   => 'Influencer marketing',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and consumer brands, B2B companies, founders and creators'],
+        ], ['Influencer discovery and vetting', 'Influencer campaign strategy', 'Content briefing and creator coordination', 'Instagram influencer marketing', 'YouTube influencer marketing', 'LinkedIn creator marketing', 'Micro and macro influencer strategy', 'Influencer performance reporting'],
+        amatchless_influencer_faqs());
     } elseif ($key === 'ai-automation') {
         amatchless_service_schema($key, [
             'name'          => 'AI Automation',

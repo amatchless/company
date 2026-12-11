@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.30.0');
+define('AMATCHLESS_VERSION', '3.31.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -34,6 +34,7 @@ function amatchless_section_pages() {
         'google-meta-ads' => ['Google & Meta Ads', 'services'],
         'social-media-management' => ['Social Media Management', 'services'],
         'custom-software-web' => ['Custom Software & Web', 'services'],
+        'influencer-marketing' => ['Influencer Marketing', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -77,6 +78,7 @@ function amatchless_create_section_pages() {
         'google-meta-ads' => 'Google Ads and Meta Ads management built for return on ad spend: campaigns, landing pages and conversion tracking run as one system by one team.',
         'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
         'custom-software-web' => 'Custom web development: WordPress websites, web apps, WooCommerce and Shopify stores, landing pages, Core Web Vitals and maintenance. Get a free web audit.',
+        'influencer-marketing' => 'Influencer marketing for brands in India: Instagram, YouTube and LinkedIn creators found, vetted, briefed and managed, with campaigns measured on sales. Free strategy call.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'AI automation for growing businesses: marketing, sales and CRM, reporting, chatbots and custom workflows. Book a free automation audit.',
@@ -190,6 +192,19 @@ function amatchless_web_faqs() {
         ['Will we be able to update the website ourselves?', 'Yes. We set up content so your team can change text, images, products and blog posts without a developer, and we train you at handover. For bigger changes, we are on call.'],
         ['Who owns the website, the code and the data?', 'We agree ownership, access and data handling in writing before any work starts. The domain, hosting, analytics and store accounts are set up in your business\'s name, so you keep full access to them.'],
         ['What does website maintenance include?', 'Software and plugin updates, backups, security monitoring, uptime checks, speed checks and small content changes each month, so the site stays fast, safe and current. You can add maintenance to any site we build, or ask us to look after one you already have.'],
+    ];
+}
+
+// Questions on /influencer-marketing/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_influencer_faqs() {
+    return [
+        ['What does an influencer marketing agency do?', 'We plan the campaign around one business goal, find and vet creators whose audiences match your buyers, negotiate fees and contracts, brief the creators, approve their content, make sure posts go live on time with the right disclosure, and report on the clicks, codes and sales each creator brought in.'],
+        ['How do you choose the right influencers for our brand?', 'By audience, not follower count. We check where a creator\'s followers live, their age and interests, how many are real, how they engage and which brands the creator has worked with before. You see the shortlist with the reasons for each name and approve every creator before we reach out.'],
+        ['Are micro-influencers better than big influencers?', 'Often, for sales and trust. Smaller creators usually have more engaged, closer-knit audiences and cost far less per post, so a group of them can outsell one big name for the same budget. Bigger creators are worth it when a launch needs wide reach fast. Most of our plans mix the two.'],
+        ['How much does influencer marketing cost in India?', 'It depends on the creators, the platforms and how much content you need. Creator fees range from free product for nano creators to several lakh rupees for a single post by a big name, plus our management fee. On the free strategy call we suggest a budget split for your goal before you commit to anything.'],
+        ['How do you measure the ROI of an influencer campaign?', 'Every creator gets their own tracked link and discount code, so clicks, sign-ups and sales trace back to them. We report those alongside reach and engagement, work out the cost per result for each creator, and tell you who to rebook and which posts are worth running as ads.'],
+        ['Which platforms do you run influencer campaigns on?', 'Instagram and YouTube for most consumer brands, and LinkedIn for B2B and founder-led brands. We also test newer platforms and regional-language creators on a small budget when your buyers are already there.'],
+        ['Do influencers have to disclose paid posts in India?', 'Yes. ASCI guidelines require creators to clearly label paid partnerships and gifted products, for example with #ad or the platform\'s paid partnership tag. We write disclosure into every contract and brief and check each post before and after it goes live.'],
     ];
 }
 

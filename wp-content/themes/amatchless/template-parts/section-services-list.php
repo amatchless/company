@@ -49,6 +49,7 @@
           'automation' => ['ai-automation', 'Explore AI automation'],
           'seo'        => ['seo-aeo-geo', 'Explore SEO, AEO & GEO'],
           'ads'        => ['google-meta-ads', 'Explore Google & Meta ads'],
+          'influencer' => ['influencer-marketing', 'Explore influencer marketing'],
           'content'    => ['social-media-management', 'Explore social media management'],
       ];
       $groups = ['understand' => 'UNDERSTAND', 'build' => 'BUILD &amp; AUTOMATE', 'grow' => 'MARKET &amp; GROW'];
