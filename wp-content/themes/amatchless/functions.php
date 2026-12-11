@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.29.0');
+define('AMATCHLESS_VERSION', '3.30.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -33,6 +33,7 @@ function amatchless_section_pages() {
         'seo-aeo-geo'   => ['SEO, AEO & GEO', 'services'],
         'google-meta-ads' => ['Google & Meta Ads', 'services'],
         'social-media-management' => ['Social Media Management', 'services'],
+        'custom-software-web' => ['Custom Software & Web', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -75,6 +76,7 @@ function amatchless_create_section_pages() {
         'seo-aeo-geo'   => 'SEO, AEO and GEO services: technical, on-page and local SEO to rank on Google, plus answer and generative engine optimisation so AI Overviews, ChatGPT and Gemini recommend you.',
         'google-meta-ads' => 'Google Ads and Meta Ads management built for return on ad spend: campaigns, landing pages and conversion tracking run as one system by one team.',
         'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
+        'custom-software-web' => 'Custom web development: WordPress websites, web apps, WooCommerce and Shopify stores, landing pages, Core Web Vitals and maintenance. Get a free web audit.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'AI automation for growing businesses: marketing, sales and CRM, reporting, chatbots and custom workflows. Book a free automation audit.',
@@ -175,6 +177,19 @@ function amatchless_ads_faqs() {
         ['What is included in the free ads audit?', 'We look at your ad accounts, tracking, creative and landing pages, show where spend is being wasted and what is holding back return on ad spend, and give you a prioritised list of fixes. You keep the findings whether or not you work with us.'],
         ['Do you make the ad creative and landing pages too?', 'Yes. Our team writes the ads, makes the static, carousel and video creative, and builds or improves the landing pages the ads send people to, so the whole path from ad to sale is tested together.'],
         ['Who owns the ad accounts and the data?', 'You do. Campaigns run in ad accounts that belong to your business, and you keep full access to the accounts, the data and the creative at all times.'],
+    ];
+}
+
+// Questions on /custom-software-web/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_web_faqs() {
+    return [
+        ['How much does a custom website cost in India?', 'It depends on what the site has to do: the number of pages and templates, whether it sells online or takes bookings, and what it connects to. Every project starts with a free web audit and a call, and you get a plan, a timeline and the price before you commit to anything.'],
+        ['How long does it take to build a website?', 'A focused landing page or small business site is quicker than an online store or a web app with custom features. We agree the timeline in the plan before work starts, and you see designs and a working preview along the way, not just on launch day.'],
+        ['Should we use WordPress, Shopify or custom code?', 'WordPress suits content-led sites your team wants to update easily, and WooCommerce adds a store to it. Shopify suits brands that mainly sell products and want hosting and payments handled for them. Custom code fits portals, booking systems and anything off-the-shelf tools cannot do. We recommend whatever fits your business and budget, not what is easiest for us.'],
+        ['Will our website work well on mobile and load fast?', 'Yes. Every site is designed mobile-first and tested on real phones, and we build to pass Core Web Vitals: fast loading, no jumping layouts and quick responses to taps. If you already have a site, the free audit shows how it scores today.'],
+        ['Will we be able to update the website ourselves?', 'Yes. We set up content so your team can change text, images, products and blog posts without a developer, and we train you at handover. For bigger changes, we are on call.'],
+        ['Who owns the website, the code and the data?', 'We agree ownership, access and data handling in writing before any work starts. The domain, hosting, analytics and store accounts are set up in your business\'s name, so you keep full access to them.'],
+        ['What does website maintenance include?', 'Software and plugin updates, backups, security monitoring, uptime checks, speed checks and small content changes each month, so the site stays fast, safe and current. You can add maintenance to any site we build, or ask us to look after one you already have.'],
     ];
 }
 

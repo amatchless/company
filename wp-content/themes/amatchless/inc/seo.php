@@ -38,6 +38,10 @@ function amatchless_seo_map() {
             'title' => 'Social Media Management Agency in India | Amatchless',
             'desc'  => 'Social media marketing company in India for brands and founders: Instagram, LinkedIn, Facebook and YouTube content, community, ads and reports. Free audit.',
         ],
+        'custom-software-web' => [
+            'title' => 'Custom Web Development Company in India | Amatchless',
+            'desc'  => 'Web design and development company in India: custom WordPress sites, web apps, WooCommerce and Shopify stores, landing pages and maintenance. Free web audit.',
+        ],
         'work' => [
             'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
             'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -272,6 +276,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, startups and D2C brands'],
         ], ['Marketing automation', 'Sales and CRM automation', 'Reporting and analytics automation', 'AI-powered chatbots', 'Custom workflow automation (Zapier, Make, n8n)', 'AI integration services'],
         amatchless_automation_faqs());
+    } elseif ($key === 'custom-software-web') {
+        amatchless_service_schema($key, [
+            'name'          => 'Custom Software & Web Development',
+            'alternateName' => ['Custom web development', 'WordPress development', 'Web design', 'E-commerce development'],
+            'serviceType'   => 'Website and web application development',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'Founders, SMEs, D2C and e-commerce brands, creators and service businesses'],
+        ], ['Custom WordPress development', 'Web app development', 'E-commerce development (WooCommerce and Shopify)', 'Landing pages', 'Performance and Core Web Vitals optimisation', 'Website maintenance and support'],
+        amatchless_web_faqs());
     }
 }
 add_action('wp_head', 'amatchless_service_page_schema');
