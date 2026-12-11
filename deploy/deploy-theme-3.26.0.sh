@@ -1,10 +1,10 @@
 #!/bin/bash
 # Deploy Amatchless theme 3.26.0: new /social-media-management/ service page.
 # The theme creates the Social Media Management page on the first page load after deploy (the pages marker is now a hash of the page slugs).
-# Adds "Social Media" to the header, "Social Media Management" to the mobile menu and footer, a link from the
+# Adds "Social" to the header (ten links now; menu button below 1180px), "Social Media Management" to the mobile menu and footer, a link from the
 # Content, Social & Branding card on /services/, a "Social media management" option on the enquiry form (preselected
 # on the new page, with audit wording), its own SEO title/description, and Service + FAQPage schema.
-# Builds on whatever is on main (3.24.0, or 3.25.0 if that shipped first). Run from the repo root.
+# Builds on main as of 3.27.0 (0d6e83c, with 3.25.0); the script derives the expected live commit from main. Run from the repo root.
 set -euo pipefail
 SRV=hbiwnax0azbu@118.139.163.39
 LIVE=public_html/wp-content/themes/amatchless

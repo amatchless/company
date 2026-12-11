@@ -302,12 +302,14 @@ $steps = [
 
 <?php get_template_part('template-parts/section', 'contact', [
   'service'    => 'Social media management',
-  'form_title' => 'Get your free social media audit',
-  'msg_label'  => 'Your handles and goals',
-  'msg_hint'   => 'Your Instagram, LinkedIn, Facebook or YouTube handles, and what you want social media to do for the business',
-  'submit'     => 'Send me my free audit',
-  'note'       => 'Confidential. No spam. A real person reviews your profiles.',
-  'heading'    => 'Get a free <span style="color:#FFE14D">social media audit.</span>',
+  'form'       => [
+    'title'           => 'Get your free social media audit',
+    'msg_label'       => 'Your handles and goals *',
+    'msg_placeholder' => 'Your Instagram, LinkedIn, Facebook or YouTube handles, and what you want social media to do for the business',
+    'submit'          => 'Send me my free audit',
+    'note'            => 'Confidential. No spam. A real person reviews your profiles.',
+  ],
+  'title'      => 'Get a free <span style="color:#FFE14D">social media audit.</span>',
   'lede'       => 'Tell us your brand, your handles and what you want social to do for the business. We will review your profiles and content and send back what is working, what is not and the first changes we would make. Free, with no obligation.',
   'book'       => false,
 ]); ?>
