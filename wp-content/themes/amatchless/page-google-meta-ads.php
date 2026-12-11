@@ -6,7 +6,7 @@
  * "why us" comparison; and one free, low-risk offer (the ads audit) repeated as the only call to action.
  * Every CTA scrolls to the enquiry form, which is preset to "Ads management (Google & Meta)".
  * Only facts the owner has confirmed are used as proof (4× ROAS is Bailey's Blossoms on Meta ads).
- * FAQ and Service schema for this page are in inc/seo.php; the FAQ copy is amatchless_ads_faqs() in functions.php.
+ * FAQ and Service schema for this page are in inc/seo.php (amatchless_service_page_schema); the FAQ copy is amatchless_ads_faqs() in functions.php.
  */
 get_header();
 
@@ -280,7 +280,7 @@ $who = [
   </div>
 </section>
 
-<?php get_template_part('template-parts/section', 'testimonials'); ?>
+<?php get_template_part('template-parts/section', 'testimonials', ['feature' => 'baileys-blossoms', 'first' => ['moment']]); ?>
 
 <?php get_template_part('template-parts/section', 'faq', [
   'faqs'  => amatchless_ads_faqs(),
@@ -289,10 +289,16 @@ $who = [
 
 <?php get_template_part('template-parts/section', 'contact', [
   'service' => 'Ads management (Google & Meta)',
-  'heading' => 'Get your free <span style="color:#FFE14D">ads audit.</span>',
+  'title'   => 'Get your free <span style="color:#FFE14D">ads audit.</span>',
   'lede'    => "Tell us your website, which platforms you advertise on and roughly what you spend each month. We'll review your accounts, tracking and landing pages and send back where the budget leaks and what to fix first. We reply within 24 hours.",
   'book'    => false,
-  'submit'  => 'Get my free ads audit',
+  'form'    => [
+    'title'           => 'Request your free ads audit',
+    'msg_label'       => 'Where do you advertise today, and what do you spend? *',
+    'msg_placeholder' => 'Your website, Google and/or Meta, rough monthly ad spend, and what you want more of (sales, leads, bookings).',
+    'submit'          => 'Get my free ads audit',
+    'note'            => 'Confidential. No spam. Free audit, no commitment.',
+  ],
 ]); ?>
 
 <?php get_footer(); ?>

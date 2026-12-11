@@ -2,13 +2,19 @@
 <?php
 // $args['service']: the option to preselect when the form sits on a service page.
 $pick = $args['service'] ?? '';
-// $args['submit']: button text on a service page (default: the general enquiry wording).
-$submit = $args['submit'] ?? 'Send — we reply within 24 hours';
-$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO', 'Ads management (Google & Meta)', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
+// $args['form']: optional copy for a service page: title, msg_label, msg_placeholder, submit, note.
+$f = ($args['form'] ?? []) + [
+    'title'           => 'Tell us about your project',
+    'msg_label'       => "What's slowing your business down? *",
+    'msg_placeholder' => "What's not working today, and where do you want to be in twelve months?",
+    'submit'          => 'Send — we reply within 24 hours',
+    'note'            => 'Confidential. No spam. A 30-minute call, then a clear plan.',
+];
+$opts = ['Business consultancy', 'Business discovery & strategy', 'Custom software & web', 'AI solutions', 'Process automation', 'SEO / AEO / GEO', 'Ads management (Google & Meta)', 'Influencer marketing', 'Content, social & branding', 'Not sure yet — help me decide', 'Careers / joining the team'];
 ?>
 <div class="lead-card" id="book">
   <form id="leadForm" novalidate>
-    <p class="lead-title">Tell us about your project</p>
+    <p class="lead-title"><?php echo esc_html($f['title']); ?></p>
     <div class="form-row">
       <div class="form-grp">
         <label class="form-lbl" for="f-name">Your name *</label>
@@ -39,11 +45,11 @@ $opts = ['Business consultancy', 'Business discovery & strategy', 'Custom softwa
       </select>
     </div>
     <div class="form-grp">
-      <label class="form-lbl" for="f-msg">What's slowing your business down? *</label>
-      <textarea class="form-ctrl" id="f-msg" name="message" placeholder="What's not working today, and where do you want to be in twelve months?" required></textarea>
+      <label class="form-lbl" for="f-msg"><?php echo esc_html($f['msg_label']); ?></label>
+      <textarea class="form-ctrl" id="f-msg" name="message" placeholder="<?php echo esc_attr($f['msg_placeholder']); ?>" required></textarea>
     </div>
-    <button type="submit" class="btn btn-pink btn-lg form-submit"><?php echo esc_html($submit); ?> <span aria-hidden="true">↗</span></button>
-    <p class="form-note">Confidential. No spam. A 30-minute call, then a clear plan.</p>
+    <button type="submit" class="btn btn-pink btn-lg form-submit"><?php echo esc_html($f['submit']); ?> <span aria-hidden="true">↗</span></button>
+    <p class="form-note"><?php echo esc_html($f['note']); ?></p>
     <p class="form-legal">By sending this form you agree to our <a href="<?php echo esc_url(amatchless_privacy_url()); ?>">Privacy Policy</a> and <a href="<?php echo esc_url(amatchless_terms_url()); ?>">Terms</a>.</p>
   </form>
   <div class="form-success" id="formOk" tabindex="-1" hidden>
