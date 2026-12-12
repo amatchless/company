@@ -34,7 +34,7 @@ At a glance:
 
 - Based in: Delhi, India. Working with clients worldwide.
 - Countries served: India, the United States and Canada.
-- Services: 8 core services under one roof, across software, AI, automation and marketing.
+- Services: 8 core services under one roof, each with its own page: business discovery and strategy, business consultancy, custom software and web, AI automation, Google and Meta ads, SEO/AEO/GEO, social media management and influencer marketing.
 - Results: 4x return on ad spend delivered on Meta ads for a D2C clothing brand.
 
 ## Who we help
@@ -55,17 +55,18 @@ Enquiries get a reply within 24 hours. Ownership of software, access and data ha
 MD;
 }
 
-// The services, in the order shown on /services/: [name, what it is, what it includes].
+// The services, one per service page: slug => [what it is, what it includes]. Names, order and URLs come from
+// amatchless_nav_services() (the header's Services dropdown), so the two never drift apart.
 function amatchless_llms_services() {
     return [
-        ['Business discovery and strategy', 'We learn how the business operates, find the pain points and bottlenecks, and hand over a clear plan to run leaner and grow faster.', 'Process and tool review, customer journey review, prioritised roadmap of what to build, automate and market.'],
-        ['Custom software and web', 'Software, apps, portals, dashboards, websites and online stores built around how the business actually works, not the other way round.', 'Websites, e-commerce stores, booking systems, client portals, internal dashboards, integrations.'],
-        ['AI solutions', 'AI assistants and tools, trained on the brand and its data, put to work where they save the most time or win the most business.', 'AI chat and enquiry assistants, drafting and summarising tools, AI built into existing workflows.'],
-        ['Process automation', 'Connecting existing tools and automating repeatable work so it runs on its own and the team can focus on growth.', 'Lead capture and instant follow-up, CRM and sheet sync, WhatsApp and email automation, reporting, HR and onboarding flows, back-office tasks.'],
-        ['SEO, AEO and GEO', 'Ranking where buyers search: technical, on-page and content SEO engineered to last, plus visibility in AI answers (answer engine and generative engine optimisation).', 'Technical SEO, keyword and content strategy, local SEO and Google Business Profile, Google Maps and reviews, content AI assistants can find and quote.'],
-        ['Digital marketing and ads', 'Google and Meta (Facebook and Instagram) campaigns built for return on ad spend across Search, Social and Shopping.', 'Campaign strategy, ad creative and testing, Meta Pixel and Conversions API, Google tag and conversion tracking, reporting on ROAS.'],
-        ['Influencer marketing', 'Creators and campaigns matched to the brand, so the right audiences hear about it from voices they trust, tracked on sales rather than likes.', 'Creator search and shortlists, outreach and negotiation, content briefs, campaign management, sales tracking.'],
-        ['Content, social and branding', 'Brand identity, storytelling and social media that earn attention and compound, from strategy through production.', 'Brand positioning and identity, social media management, content calendars, graphic design, short-form video and editing.'],
+        'business-discovery-strategy' => ['We learn how the business operates, find the pain points and bottlenecks, and hand over a clear written plan to run leaner and grow faster.', 'Business model review, market and competitor analysis, customer personas, a digital maturity audit, a prioritised strategic roadmap and a go-to-market plan.'],
+        'business-consultancy'        => ['Senior, ongoing advice for founders and growing companies that want to run leaner and grow, with one team ready to build what the plan calls for.', 'Strategic planning, process optimisation, growth advisory, cost and vendor review, decision support for owner-led businesses, SMEs and D2C brands.'],
+        'custom-software-web'         => ['Websites, online stores and web apps built around how the business actually works, fast, easy to update and looked after once live.', 'Custom WordPress websites, web apps, WooCommerce and Shopify stores, landing pages, Core Web Vitals and speed work, maintenance and backups.'],
+        'ai-automation'               => ['AI and workflow automation that takes repetitive work off the team: leads answered instantly, data synced between tools, reports that build themselves.', 'Lead capture and instant follow-up, sales and CRM automation, finance and reporting automation, AI chatbots and enquiry assistants, Zapier, Make and n8n workflows.'],
+        'google-meta-ads'             => ['Google and Meta (Facebook and Instagram) campaigns run as one system with landing pages and tracking, and measured on sales and return on ad spend.', 'Google Search, Shopping and YouTube ads, Meta ads, creative testing, dedicated landing pages, Meta Pixel and Conversions API, Google tag and conversion tracking, ROAS reporting.'],
+        'seo-aeo-geo'                 => ['Ranking where buyers search: technical, on-page and local SEO for Google, plus answer and generative engine optimisation so AI Overviews, ChatGPT and Gemini recommend the business.', 'Technical SEO audits, keyword and content strategy, on-page SEO, local SEO and Google Business Profile, reviews, structured data, content AI assistants can find and quote.'],
+        'social-media-management'     => ['Social media run to a plan for brands, founders and creators, with content, community and reporting tied to enquiries and sales rather than likes.', 'Strategy and content calendars, content and short-form video production, posting, community and DM management, paid social, monthly reports on Instagram, LinkedIn, Facebook and YouTube.'],
+        'influencer-marketing'        => ['Creator campaigns matched to the brand, with creators vetted for real audiences and campaigns tracked on sales rather than likes.', 'Creator search and vetting (nano to mega, Instagram, YouTube and LinkedIn), outreach and negotiation, content briefs, campaign management, usage rights, sales tracking.'],
     ];
 }
 
@@ -86,20 +87,26 @@ function amatchless_llms_txt() {
     $seo = amatchless_seo_map();
     $out = [amatchless_llms_intro(), ''];
 
+    // One section and one page per service, in the same order as the header's Services dropdown.
+    $service_pages = [];
+    foreach (amatchless_nav_services() as [, $items]) $service_pages += $items;
+    $about = amatchless_llms_services();
+
     $out[] = '## Services';
     $out[] = '';
-    foreach (amatchless_llms_services() as [$name, $text, $incl]) {
-        $out[] = '### ' . $name;
+    foreach ($service_pages as $slug => [$title]) {
+        if (empty($about[$slug])) continue;
+        [$text, $incl] = $about[$slug];
+        $out[] = '### ' . amatchless_llms_clean($title);
         $out[] = '';
         $out[] = $text;
         $out[] = '';
         $out[] = 'Includes: ' . $incl;
         $out[] = '';
+        $out[] = 'Page: ' . amatchless_page_url($slug);
+        $out[] = '';
     }
 
-    // One page per service, in the same order as the header's Services dropdown.
-    $service_pages = [];
-    foreach (amatchless_nav_services() as [, $items]) $service_pages += $items;
     $out[] = '## Service pages';
     $out[] = '';
     $out[] = amatchless_llms_link('All services', amatchless_page_url('services'), $seo['services']['desc'] ?? '');
