@@ -11,44 +11,44 @@ function amatchless_seo_map() {
     }
     return $cases + [
         'home' => [
-            'title' => 'Custom Software, AI & Marketing Partner | Amatchless',
-            'desc'  => 'We learn your business and its pain points, then build custom software, AI and automation, and grow it with SEO and marketing. Book a discovery call.',
+            'title' => 'Digital Marketing Agency in India, Software, AI | Amatchless',
+            'desc'  => 'Digital marketing agency in India that also builds your software and AI: SEO, ads, social and influencer marketing, plus custom software. Book a free call.',
         ],
         'services' => [
-            'title' => 'Services: Software, AI, Automation & Marketing | Amatchless',
-            'desc'  => 'From business discovery and custom software to AI, process automation, SEO, ads, influencer and content marketing. One team, one plan.',
+            'title' => 'Digital Marketing, Software & AI Services | Amatchless',
+            'desc'  => 'Digital marketing services plus software and AI under one team: business discovery, custom software, automation, SEO, ads, social and influencer marketing.',
         ],
         'business-consultancy' => [
-            'title' => 'Business Consultancy Services in India | Amatchless',
-            'desc'  => 'Business consultancy for growing companies: strategic planning, process optimisation and growth advisory, then one team to build it. Book a free call.',
+            'title' => 'Business Consultant & Consultancy Services | Amatchless',
+            'desc'  => 'Business consultant for growing companies in India: strategic planning, process optimisation and growth advisory, then one team to build it. Book a call.',
         ],
         'business-discovery-strategy' => [
-            'title' => 'Business Discovery & Strategy Consulting in India | Amatchless',
-            'desc'  => 'Business strategy consulting in India: business model, market and competitor analysis, personas, digital audit, a strategic roadmap and go-to-market plan.',
+            'title' => 'Business Strategy Consultant in India | Amatchless',
+            'desc'  => 'Business strategy consultant in India: business model, market and competitor analysis, personas, digital audit, a strategic roadmap and go-to-market plan.',
         ],
         'seo-aeo-geo' => [
             'title' => 'SEO, AEO & GEO Agency in India | Amatchless',
-            'desc'  => 'SEO agency in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free SEO audit.',
+            'desc'  => 'SEO services in India for Google, AI Overviews and ChatGPT: technical, on-page and local SEO plus answer and generative engine optimisation. Free audit.',
         ],
         'google-meta-ads' => [
-            'title' => 'Google Ads & Meta Ads Agency in India | Amatchless',
-            'desc'  => 'PPC management in India built for ROAS: Google Search, Shopping, YouTube and Meta (Facebook & Instagram) ads, landing pages and tracking. Get a free ads audit.',
+            'title' => 'Performance Marketing Agency: Google & Meta Ads | Amatchless',
+            'desc'  => 'Performance marketing agency in India: Google Search, Shopping, YouTube and Meta (Facebook & Instagram) ads, landing pages and tracking. Free ads audit.',
         ],
         'social-media-management' => [
-            'title' => 'Social Media Management Agency in India | Amatchless',
-            'desc'  => 'Social media marketing company in India for brands and founders: Instagram, LinkedIn, Facebook and YouTube content, community, ads and reports. Free audit.',
+            'title' => 'Social Media Marketing Agency in India | Amatchless',
+            'desc'  => 'Social media marketing agency in India for brands and founders: Instagram, LinkedIn, Facebook and YouTube content, community, ads and reports. Free audit.',
         ],
         'custom-software-web' => [
-            'title' => 'Custom Web Development Company in India | Amatchless',
-            'desc'  => 'Web design and development company in India: custom WordPress sites, web apps, WooCommerce and Shopify stores, landing pages and maintenance. Free web audit.',
+            'title' => 'Custom Software & Website Development Company | Amatchless',
+            'desc'  => 'Custom software and website development company in India: web apps, WordPress sites, WooCommerce and Shopify stores, landing pages and upkeep. Free audit.',
         ],
         'influencer-marketing' => [
             'title' => 'Influencer Marketing Agency in India | Amatchless',
             'desc'  => 'Influencer marketing company in India: Instagram and YouTube creators vetted, briefed and managed, with campaigns measured on sales. Free strategy call.',
         ],
         'work' => [
-            'title' => 'Our Work: Brands, Creators & Businesses We Help | Amatchless',
-            'desc'  => "Case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
+            'title' => 'Digital Marketing Case Studies & Results | Amatchless',
+            'desc'  => "Digital marketing case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
         ],
         'about' => [
             'title' => 'About Amatchless | One Partner for the Whole Business',
@@ -56,15 +56,15 @@ function amatchless_seo_map() {
         ],
         'ai-automation' => [
             'title' => 'AI Automation Agency India | Workflow Automation | Amatchless',
-            'desc'  => 'Business automation services: marketing, sales and CRM, reporting, AI chatbots and Zapier, Make or n8n workflows. Book a free automation audit.',
+            'desc'  => 'AI automation agency for business process automation: marketing, sales and CRM, reporting, AI chatbots and Zapier, Make or n8n workflows. Free audit.',
         ],
         'contact' => [
             'title' => 'Contact Amatchless | Book a Discovery Call',
             'desc'  => 'Book a free 30-minute discovery call, email info@amatchless.com or message us on WhatsApp. One team for software, AI and marketing replies within 24 hours.',
         ],
         'careers' => [
-            'title' => 'Careers at Amatchless | Join Our Digital Marketing Team',
-            'desc'  => 'Work on social media and Meta ads for real brands in a small, growing team. See open roles or send a speculative application to Amatchless.',
+            'title' => 'Digital Marketing Jobs in Delhi | Careers at Amatchless',
+            'desc'  => 'Digital marketing jobs in Delhi: work on social media and Meta ads for real brands in a small, growing team. See open roles or apply to Amatchless.',
         ],
         'blog' => [
             'title' => 'Blog: Ideas on Brand, Growth & Automation | Amatchless',
