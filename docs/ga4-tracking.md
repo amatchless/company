@@ -24,7 +24,7 @@ Every click on a link or button sends exactly one of these:
 
 Other events: calendly_scheduled (booking made), form_start, form_submit_attempt, form_submit_success, form_error, generate_lead, careers_application, faq_open, scroll_depth, section_view, time_on_page, exit_intent, consent_update. Ad landing pages (landing.js) add lp_view.
 
-## GTM changes needed (not in the theme)
+## GTM changes (done 12 Dec 2026, container version 5 live)
 The GA4 event tag forwards only the events listed in its trigger regex. On 12 Dec 2026 that regex was:
 
 `^(cta_click|form_start|form_submit_attempt|form_submit_success|generate_lead|form_error|scroll_depth|faq_open|whatsapp_click|phone_call_click|section_view|exit_intent|time_on_page|outbound_click|social_click|nav_click|email_click|card_click)$`
@@ -37,6 +37,6 @@ so Calendly clicks and bookings never reached GA4. In GTM:
 3. Tags: in the GA4 event tag, add event parameters `link_url` = `{{DLV - link_url}}` and `lp_service` = `{{DLV - lp_service}}`.
 4. Submit and publish.
 
-## GA4 admin changes
-1. Admin > Key events: add `calendly_scheduled` (a booked call). Existing key events: generate_lead, whatsapp_click, phone_call_click, email_click.
+## GA4 admin changes (custom dimensions done 12 Dec 2026; key event still to do)
+1. Admin > Events: once `calendly_scheduled` shows under Recent events (after the first booking), click its star to make it a key event. GA4 has no way to add a key event before the event has arrived. Existing key events: generate_lead, whatsapp_click, phone_call_click, email_click.
 2. Admin > Custom definitions: add event-scoped dimensions `link_url` and `lp_service`. The other parameters are already registered.
