@@ -198,11 +198,14 @@
   /* ── Click tracking ───────────────────────────────────────
      One delegated listener, and each click sends exactly one event, picked in
      this order: WhatsApp, email, phone, social, other outbound, CTA button,
-     card, navigation. So a WhatsApp button is a whatsapp_click (not also a
-     cta_click, social_click and outbound_click), and a social link is a
-     social_click (not also an outbound_click). */
+     card, navigation, then any other link (link_click) or button (button_click).
+     So a WhatsApp button is a whatsapp_click (not also a cta_click,
+     social_click and outbound_click), and a social link is a social_click (not
+     also an outbound_click). The form's submit button and the cookie buttons
+     send nothing here: form_submit_attempt and consent_update cover them. */
   var clip = function(s) { return (s || '').replace(/\s+/g, ' ').trim().substring(0, 80); };
   var where = function(el) {
+    if (el.closest('.mobile-menu')) return 'mobile_menu';
     var s = el.closest('section, header, footer, aside');
     return s ? (s.id || s.className.split(' ')[0] || 'unknown') : 'unknown';
   };
@@ -217,6 +220,13 @@
     if (el.matches('.chip, .pill-link')) return 'blog_topic';
     if (el.matches('.ct-card')) return 'contact_card';
     return '';
+  };
+
+  var navLocation = function(el) {
+    if (el.matches('.foot-links a')) return 'footer';
+    if (el.closest('.mobile-menu')) return el.closest('#mmServices') ? 'mobile_services_menu' : 'mobile_menu';
+    if (el.closest('.nav-dd-panel')) return 'services_dropdown';
+    return 'header';
   };
 
   document.addEventListener('click', function(e) {
@@ -244,7 +254,13 @@
     } else if (type) {
       dataLayer.push({ event: 'card_click', card_type: type, card_title: text, card_url: href, click_source: source });
     } else if (el.matches('.navlinks a, .mobile-menu a, .foot-links a, .brand')) {
-      dataLayer.push({ event: 'nav_click', nav_link_text: el.matches('.brand') ? 'Logo' : (el.getAttribute('data-nav') || text), nav_link_url: href, nav_location: el.matches('.foot-links a') ? 'footer' : (el.closest('.mobile-menu') ? 'mobile_menu' : 'header') });
+      dataLayer.push({ event: 'nav_click', nav_link_text: el.matches('.brand') ? 'Logo' : (el.getAttribute('data-nav') || text), nav_link_url: href, nav_location: navLocation(el) });
+    } else if (el.matches('.form-submit, [data-cookie]')) {
+      return;
+    } else if (el.tagName === 'A') {
+      dataLayer.push({ event: 'link_click', link_text: text, link_url: href, click_source: source });
+    } else {
+      dataLayer.push({ event: 'button_click', link_text: text, click_source: source });
     }
   });
 
