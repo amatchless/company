@@ -98,7 +98,7 @@ $who = [
     <div class="ct-head-copy">
       <span class="pill-dark pop"><span class="pulse-dot" aria-hidden="true"></span>BUSINESS CONSULTANCY</span>
       <h1 class="h1 rise d1 bc-h1">Business consultancy that doesn't stop at <span class="hl-purple">advice.</span></h1>
-      <p class="hero-lede rise d2">Strategic planning, process optimisation and growth advisory for founders and growing companies. We find what's holding your business back, give you a clear plan, then help you build it with one team for software, AI and marketing.</p>
+      <p class="hero-lede rise d2">Business consultants for founders and growing companies: strategic planning, process optimisation and growth advisory. We find what's holding your business back, give you a clear plan, then help you build it with one team for software, AI and marketing.</p>
       <div class="btn-row rise d3">
         <a class="btn btn-pink btn-lg" <?php echo amatchless_calendly_attrs(); ?> data-cta="consultancy-hero">Book a free strategy call <span aria-hidden="true">↗</span></a>
         <a class="btn btn-white btn-lg" href="#contact">Get a written plan →</a>

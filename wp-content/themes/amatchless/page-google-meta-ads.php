@@ -110,9 +110,9 @@ $who = [
   <svg class="float2 hide-sm ct-spark" aria-hidden="true" width="64" height="64" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
   <div class="sec-in ct-head-in">
     <div class="ct-head-copy">
-      <span class="pill-dark pop"><span class="pulse-dot" aria-hidden="true"></span>GOOGLE ADS &amp; META ADS AGENCY</span>
+      <span class="pill-dark pop"><span class="pulse-dot" aria-hidden="true"></span>PERFORMANCE MARKETING AGENCY</span>
       <h1 class="h1 rise d1 bc-h1 ads-h1">Google &amp; Meta ads that <span class="hl-purple">pay for themselves.</span></h1>
-      <p class="hero-lede rise d2">We plan, run and optimise Google Ads and Meta Ads for growing brands in India, the US and Canada, and we build the landing pages and tracking behind them. Every rupee is measured against sales and leads, not clicks. For one Shark Tank–featured brand, our Meta ads return 4× what they cost.</p>
+      <p class="hero-lede rise d2">We're a performance marketing agency: we plan, run and optimise Google Ads and Meta Ads for growing brands in India, the US and Canada, and we build the landing pages and tracking behind them. Every rupee is measured against sales and leads, not clicks. For one Shark Tank–featured brand, our Meta ads return 4× what they cost.</p>
       <div class="btn-row rise d3">
         <a class="btn btn-pink btn-lg" href="#contact" data-cta="ads-hero"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
       </div>
