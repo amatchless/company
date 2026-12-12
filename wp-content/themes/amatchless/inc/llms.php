@@ -55,17 +55,18 @@ Enquiries get a reply within 24 hours. Ownership of software, access and data ha
 MD;
 }
 
-// The services, in the order shown on /services/: [name, what it is, what it includes].
+// The eight services, one per service page, in the order of the header's Services dropdown:
+// slug => [what it is, what it includes]. The name and link come from amatchless_nav_services().
 function amatchless_llms_services() {
     return [
-        ['Business discovery and strategy', 'We learn how the business operates, find the pain points and bottlenecks, and hand over a clear plan to run leaner and grow faster.', 'Process and tool review, customer journey review, prioritised roadmap of what to build, automate and market.'],
-        ['Custom software and web', 'Software, apps, portals, dashboards, websites and online stores built around how the business actually works, not the other way round.', 'Websites, e-commerce stores, booking systems, client portals, internal dashboards, integrations.'],
-        ['AI solutions', 'AI assistants and tools, trained on the brand and its data, put to work where they save the most time or win the most business.', 'AI chat and enquiry assistants, drafting and summarising tools, AI built into existing workflows.'],
-        ['Process automation', 'Connecting existing tools and automating repeatable work so it runs on its own and the team can focus on growth.', 'Lead capture and instant follow-up, CRM and sheet sync, WhatsApp and email automation, reporting, HR and onboarding flows, back-office tasks.'],
-        ['SEO, AEO and GEO', 'Ranking where buyers search: technical, on-page and content SEO engineered to last, plus visibility in AI answers (answer engine and generative engine optimisation).', 'Technical SEO, keyword and content strategy, local SEO and Google Business Profile, Google Maps and reviews, content AI assistants can find and quote.'],
-        ['Digital marketing and ads', 'Google and Meta (Facebook and Instagram) campaigns built for return on ad spend across Search, Social and Shopping.', 'Campaign strategy, ad creative and testing, Meta Pixel and Conversions API, Google tag and conversion tracking, reporting on ROAS.'],
-        ['Influencer marketing', 'Creators and campaigns matched to the brand, so the right audiences hear about it from voices they trust, tracked on sales rather than likes.', 'Creator search and shortlists, outreach and negotiation, content briefs, campaign management, sales tracking.'],
-        ['Content, social and branding', 'Brand identity, storytelling and social media that earn attention and compound, from strategy through production.', 'Brand positioning and identity, social media management, content calendars, graphic design, short-form video and editing.'],
+        'business-discovery-strategy' => ['We learn how the business operates, find the pain points and bottlenecks, and hand over a clear plan to run leaner and grow faster.', 'Business model and market review, competitor analysis, customer personas, digital audit, prioritised roadmap and go-to-market plan.'],
+        'business-consultancy'        => ['Senior, ongoing advice for growing companies on strategy, operations and growth, with one team to carry out what is agreed.', 'Strategic planning, process optimisation, growth advisory, KPIs and reviews, hands-on help putting the plan into action.'],
+        'custom-software-web'         => ['Websites, online stores, web apps, portals and dashboards built around how the business actually works, not the other way round.', 'Custom WordPress sites, web apps, WooCommerce and Shopify stores, booking systems, client portals, landing pages, integrations, maintenance.'],
+        'ai-automation'               => ['AI assistants and automations that connect existing tools and take repeatable work off the team, so it runs on its own.', 'AI chat and enquiry assistants, lead capture and instant follow-up, CRM and sheet sync, WhatsApp and email automation, reporting, Zapier, Make and n8n workflows.'],
+        'google-meta-ads'             => ['Google and Meta (Facebook and Instagram) campaigns built for return on ad spend across Search, Shopping, YouTube and Social.', 'Campaign strategy, ad creative and testing, landing pages, Meta Pixel and Conversions API, Google tag and conversion tracking, ROAS reporting.'],
+        'seo-aeo-geo'                 => ['Ranking where buyers search: technical, on-page and local SEO, plus visibility in AI answers (answer engine and generative engine optimisation) such as Google AI Overviews and ChatGPT.', 'Technical SEO, keyword and content strategy, local SEO and Google Business Profile, Google Maps and reviews, content AI assistants can find and quote.'],
+        'social-media-management'     => ['Social media content, posting and community management for brands and founders, with brand identity and storytelling that earn attention.', 'Instagram, LinkedIn, Facebook and YouTube content, content calendars, graphic design, short-form video and editing, community management, reports.'],
+        'influencer-marketing'        => ['Creators and campaigns matched to the brand, so the right audiences hear about it from voices they trust, tracked on sales rather than likes.', 'Creator search and shortlists, outreach and negotiation, content briefs and disclosure, campaign management, sales tracking.'],
     ];
 }
 
@@ -88,8 +89,10 @@ function amatchless_llms_txt() {
 
     $out[] = '## Services';
     $out[] = '';
-    foreach (amatchless_llms_services() as [$name, $text, $incl]) {
-        $out[] = '### ' . $name;
+    $svc_names = [];
+    foreach (amatchless_nav_services() as [, $items]) $svc_names += $items;
+    foreach (amatchless_llms_services() as $slug => [$text, $incl]) {
+        $out[] = '### [' . amatchless_llms_clean($svc_names[$slug][0] ?? $slug) . '](' . esc_url_raw(amatchless_page_url($slug)) . ')';
         $out[] = '';
         $out[] = $text;
         $out[] = '';

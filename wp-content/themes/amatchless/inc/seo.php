@@ -299,3 +299,10 @@ function amatchless_service_page_schema() {
     }
 }
 add_action('wp_head', 'amatchless_service_page_schema');
+
+/* ── Tag archives: noindex, and out of the sitemap ─────────────
+   Tag pages only repeat post cards (thin, near-duplicate pages that Search Console showed with a few
+   impressions each). Keep them crawlable for links (follow) but out of the index and the sitemap, so
+   Google spends its crawl on the service pages, case studies and posts. Category pages stay indexed. */
+add_filter('wpseo_robots', fn($v) => is_tag() ? 'noindex, follow' : $v);
+add_filter('wpseo_sitemap_exclude_taxonomy', fn($exclude, $tax) => $tax === 'post_tag' ? true : $exclude, 10, 2);
