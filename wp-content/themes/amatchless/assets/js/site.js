@@ -3,7 +3,45 @@
   'use strict';
 
   window.dataLayer = window.dataLayer || [];
-  var dataLayer = window.dataLayer;
+
+  /* ── track(): every event push goes through here ─────────────
+     GTM's data layer keeps a key's value until something overwrites it, so a
+     parameter from one event (value, currency, cta_text...) was being sent again
+     on every later event on the page. track() sets every known parameter to
+     undefined in the same push, unless the event sets it, so each GA4 event
+     carries only its own parameters. Add any new parameter to DL_KEYS. */
+  var DL_KEYS = ['form_name', 'error_type', 'service_interest', 'currency', 'value', 'click_source', 'link_text',
+    'link_url', 'phone_number', 'social_platform', 'outbound_url', 'cta_text', 'cta_location', 'cta_href',
+    'card_type', 'card_title', 'card_url', 'nav_link_text', 'nav_link_url', 'nav_location', 'faq_question',
+    'faq_position', 'lp_service', 'scroll_percentage', 'section_id', 'page_scroll_pct', 'seconds_on_page', 'consent_choice'];
+  var dataLayer = {
+    push: function(o) {
+      var e = {};
+      for (var i = 0; i < DL_KEYS.length; i++) e[DL_KEYS[i]] = undefined;
+      for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) e[k] = o[k];
+      return window.dataLayer.push(e);
+    }
+  };
+
+  /* ── Old one-page service anchors ─────────────────────────────
+     Before each service had its own page, services were sections of one page.
+     Fragments never reach the server, so links like /services/#seo or /#ads are
+     forwarded here to the service page (the server handles /seo/, /services/seo/). */
+  (function() {
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if (!h || !/^\/(services\/?)?$/.test(location.pathname)) return;
+    var to = {
+      'business-discovery-strategy': 'business-discovery-strategy', 'discovery': 'business-discovery-strategy', 'strategy': 'business-discovery-strategy',
+      'business-consultancy': 'business-consultancy', 'consultancy': 'business-consultancy', 'consulting': 'business-consultancy',
+      'custom-software-web': 'custom-software-web', 'software': 'custom-software-web', 'web': 'custom-software-web', 'web-development': 'custom-software-web', 'custom-software': 'custom-software-web',
+      'ai-automation': 'ai-automation', 'automation': 'ai-automation', 'ai': 'ai-automation', 'ai-solutions': 'ai-automation', 'process-automation': 'ai-automation',
+      'google-meta-ads': 'google-meta-ads', 'ads': 'google-meta-ads', 'digital-marketing': 'google-meta-ads', 'google-ads': 'google-meta-ads', 'meta-ads': 'google-meta-ads',
+      'seo-aeo-geo': 'seo-aeo-geo', 'seo': 'seo-aeo-geo', 'aeo': 'seo-aeo-geo', 'geo': 'seo-aeo-geo',
+      'social-media-management': 'social-media-management', 'social': 'social-media-management', 'social-media': 'social-media-management', 'content': 'social-media-management', 'branding': 'social-media-management',
+      'influencer-marketing': 'influencer-marketing', 'influencer': 'influencer-marketing'
+    }[h];
+    if (to) location.replace('/' + to + '/');
+  })();
 
   /* ── Header border on scroll ──────────────────────────────── */
   var nav = document.getElementById('nav');
