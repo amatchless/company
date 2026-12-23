@@ -1093,3 +1093,20 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
 .im-card{background-color:var(--yellow)}
 .im-card .ch-caption{background:#fff}
 @media (min-width:1180px){.im-steps{grid-template-columns:repeat(5, minmax(0, 1fr))}}
+
+/* ---- marketplace listings page (reuses the social, SEO and influencer page layouts) ---- */
+.mp-card{background-color:#fff}
+.mp-card .ch-caption{background:var(--yellow)}
+.mp-spot-in{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr);gap:clamp(32px, 5vw, 72px);align-items:center}
+.mp-spot-text{font-size:clamp(17px, 1.4vw, 19px);line-height:1.55;font-weight:500;margin-top:20px;max-width:560px}
+.mp-stores{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:18px}
+.mp-store{position:relative;background:#fff;border:var(--line);border-radius:24px;padding:0 20px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:8px 8px 0 var(--ink);transform:rotate(var(--r, 0deg));transition:transform .25s}
+.mp-store:hover{transform:rotate(0deg) translate(-3px, -3px)}
+.mp-store-top{display:flex;gap:6px;margin:0 -20px 8px;padding:12px 16px;background:var(--c);border-bottom:var(--line);border-radius:21px 21px 0 0}
+.mp-store-top span{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.mp-store-name{font-family:var(--f-display);font-weight:800;font-size:clamp(26px, 2.4vw, 34px);letter-spacing:-.03em;line-height:1}
+.mp-store-what{font-size:15px;font-weight:600;line-height:1.4;color:var(--muted);flex-grow:1}
+.mp-live{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
+.mp-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+@media (max-width:1060px){.mp-spot-in{grid-template-columns:1fr}}
+@media (max-width:640px){.mp-stores{grid-template-columns:1fr}.mp-store{transform:none}}

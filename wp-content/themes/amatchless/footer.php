@@ -14,6 +14,7 @@
       <a href="<?php echo esc_url(amatchless_page_url('google-meta-ads')); ?>">Google &amp; Meta Ads</a>
       <a href="<?php echo esc_url(amatchless_page_url('social-media-management')); ?>">Social Media Management</a>
       <a href="<?php echo esc_url(amatchless_page_url('influencer-marketing')); ?>">Influencer Marketing</a>
+      <a href="<?php echo esc_url(amatchless_page_url('marketplace-listings')); ?>">Marketplace Listings</a>
       <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
       <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
       <a href="<?php echo esc_url($blog_url ?: amatchless_anchor('blog')); ?>">Blog</a>

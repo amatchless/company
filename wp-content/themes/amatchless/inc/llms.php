@@ -55,7 +55,7 @@ Enquiries get a reply within 24 hours. Ownership of software, access and data ha
 MD;
 }
 
-// The eight services, one per service page, in the order of the header's Services dropdown:
+// The nine services, one per service page, in the order of the header's Services dropdown:
 // slug => [what it is, what it includes]. The name and link come from amatchless_nav_services().
 function amatchless_llms_services() {
     return [
@@ -67,6 +67,7 @@ function amatchless_llms_services() {
         'seo-aeo-geo'                 => ['Ranking where buyers search: technical, on-page and local SEO, plus visibility in AI answers (answer engine and generative engine optimisation) such as Google AI Overviews and ChatGPT.', 'Technical SEO, keyword and content strategy, local SEO and Google Business Profile, Google Maps and reviews, content AI assistants can find and quote.'],
         'social-media-management'     => ['Social media content, posting and community management for brands and founders, with brand identity and storytelling that earn attention.', 'Instagram, LinkedIn, Facebook and YouTube content, content calendars, graphic design, short-form video and editing, community management, reports.'],
         'influencer-marketing'        => ['Creators and campaigns matched to the brand, so the right audiences hear about it from voices they trust, tracked on sales rather than likes.', 'Creator search and shortlists, outreach and negotiation, content briefs and disclosure, campaign management, sales tracking.'],
+        'marketplace-listings'        => ['Getting products live and selling on Amazon, Flipkart, Meesho and other Indian marketplaces, with listings built to be found, trusted and bought.', 'Seller account setup and approvals, catalogue and bulk listing, product images and A+ content, listing SEO, pricing, stock and order management, marketplace ads.'],
     ];
 }
 
