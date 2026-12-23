@@ -332,6 +332,70 @@ function amatchless_cases() {
             ],
             'metrics' => [['Web', 'Full website, designed &amp; built'], ['Booking', 'Custom reservation system'], ['4-season', 'Stays &amp; activities online']],
         ],
+        'the-golden-months' => [
+            // Added 23 Dec 2026. Only confirmed facts: we built the website, list the products on Amazon, Flipkart and
+            // Meesho, and run social media. Namita's lines are her own words from her video testimonial. No sales numbers.
+            // 'site' is empty until the user confirms the brand's web address; the Visit buttons hide without it.
+            'name'    => 'The Golden Months',
+            'anchor'  => 'golden-months',
+            'site'    => '',
+            'bg'      => '#FF4F9A',
+            'fg'      => '#FFFFFF',
+            'word'    => 'The Golden<br>Months',
+            'badge'   => 'AMAZON · FLIPKART · MEESHO',
+            'label'   => 'Founder-led brand · Marketplaces',
+            'title'   => 'Taking a founder\'s dream to her audience.',
+            'lede'    => 'Namita Sharma founded The Golden Months. Getting it in front of buyers meant a website, social media and listings on India\'s biggest marketplaces: more than one person can run alone.',
+            'client'  => ['name' => 'Namita', 'role' => 'Founder, The Golden Months'],
+            'crew'    => ['bravo', 'dexter', 'blossom', 'kim'],
+            'services' => ['Website', 'Marketplace listings', 'Social media'],
+            'seo_title' => 'The Golden Months Case Study: Website & Marketplaces | Amatchless',
+            'seo_desc'  => 'How we help The Golden Months, founded by Namita Sharma, reach buyers: a website designed and built, listings on Amazon, Flipkart and Meesho, and social media.',
+            'chapters' => [
+                [
+                    'title'   => 'A dream, and too much for one person',
+                    'caption' => 'In her own words…',
+                    'sfx'     => 'PHEW!',
+                    'text'    => 'Namita knew what she wanted The Golden Months to be. Then came the part every founder meets: a website to run, social media to keep up, and marketplaces to sell on, each with its own rules and seller panel. As she puts it, you as a person cannot do everything on your own.',
+                    'say'     => [
+                        ['client', 'How do I really take it to the audience?'],
+                    ],
+                ],
+                [
+                    'title'   => 'Bravo listens first',
+                    'caption' => 'The first sit-down',
+                    'sfx'     => 'DEAL!',
+                    'text'    => 'Bravo didn\'t arrive with a pen, a notepad and a price list. He sat with Namita to understand what The Golden Months means to her and who she wants to reach. Then he put the plan on one page: a website that tells the brand\'s story, social media that keeps it in front of people, and listings on Amazon, Flipkart and Meesho, so buyers find it where they already shop.',
+                    'say'     => [
+                        ['bravo',  'Before any plan, tell me why you started The Golden Months.'],
+                        ['client', 'You actually want to hear that?'],
+                        ['bravo',  'It\'s the whole brief. One website, one feed, three marketplaces. We\'ll handle the panels.'],
+                    ],
+                ],
+                [
+                    'title'   => 'Three shopfronts, one brand',
+                    'caption' => 'Studio and lab, side by side',
+                    'sfx'     => 'ZAP!',
+                    'text'    => 'Dexter designed and built the website. Blossom shaped the look and the social media content, so the brand feels the same on Instagram as on its own site. Then the team set up the seller accounts and listed the products on Amazon, Flipkart and Meesho, with photos, titles, keywords and details adapted to each marketplace\'s rules.',
+                    'say'     => [
+                        ['dexter',  'Website: built. Seller accounts: three. Listings: live.'],
+                        ['blossom', 'And every one of them looks like the same shop.'],
+                    ],
+                    'built'   => ['Website, designed and built', 'Seller accounts on Amazon, Flipkart and Meesho', 'Product listings: photos, titles, keywords', 'Social media management'],
+                ],
+                [
+                    'title'   => 'Live on three marketplaces',
+                    'caption' => 'And the founder\'s verdict',
+                    'sfx'     => 'TA-DA!',
+                    'text'    => 'The Golden Months now sells on Amazon, Flipkart and Meesho, with its own website and social media working alongside. Kim keeps the listings in step as the range grows. And Namita recorded a video to tell the story herself: it\'s just below.',
+                    'say'     => [
+                        ['client', 'They have taken my dreams to reality.'],
+                        ['kim',    'And we\'re right here for whatever comes next.'],
+                    ],
+                ],
+            ],
+            'metrics' => [['3', 'Marketplaces: Amazon, Flipkart &amp; Meesho'], ['Web', 'Website, designed &amp; built'], ['Social', 'Social media management']],
+        ],
     ];
 }
 
@@ -358,7 +422,9 @@ function amatchless_case_url($slug) {
 
 // Create the story pages under "Work" once (only the ones that don't exist yet).
 function amatchless_create_case_pages() {
-    if (get_option('amatchless_case_pages_created') === '1') return;
+    // The marker changes whenever a case is added, so each new case gets its page on the next load.
+    $marker = 'c-' . substr(md5(implode(',', array_keys(amatchless_cases()))), 0, 10);
+    if (get_option('amatchless_case_pages_created') === $marker) return;
     $work = get_page_by_path('work');
     if (!$work) return; // try again once the Work page exists
     foreach (amatchless_cases() as $slug => $c) {
@@ -372,7 +438,7 @@ function amatchless_create_case_pages() {
             'post_excerpt' => $c['seo_desc'],
         ]);
     }
-    update_option('amatchless_case_pages_created', '1');
+    update_option('amatchless_case_pages_created', $marker);
 }
 add_action('init', 'amatchless_create_case_pages', 21);
 

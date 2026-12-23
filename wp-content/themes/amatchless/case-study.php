@@ -9,6 +9,8 @@ $next_slug = $slugs[($pos + 1) % count($slugs)];
 $next  = $cases[$next_slug];
 $host  = preg_replace('#^https?://(www\.)?#', '', $case['site']);
 $word_html = ['br' => [], 'i' => []];
+// A client who sent a video testimonial gets it on their story page, after the last chapter.
+$has_video = (bool) array_filter(amatchless_visible_testimonials(), fn($t) => $t['slug'] === $case['slug'] && !empty($t['video']));
 
 // Panel colours per chapter: the brand, Bravo's yellow, lab lavender, a fresh mint.
 $tints   = [$case['bg'], $case['bg'] === '#FFE14D' ? '#FFC2DD' : '#FFE14D', '#E9E2FF', '#C9F7E6'];
@@ -38,7 +40,9 @@ get_header();
       <div class="chips rise d3"><?php foreach ($case['services'] as $s) : ?><span><?php echo esc_html($s); ?></span><?php endforeach; ?></div>
       <div class="btn-row rise d3">
         <a class="btn btn-ink btn-lg" href="#story">Read the story <span aria-hidden="true">↓</span></a>
+        <?php if ($case['site']) : ?>
         <a class="btn btn-white btn-lg" href="<?php echo esc_url($case['site']); ?>" target="_blank" rel="noopener">Visit <?php echo esc_html($host); ?> <span aria-hidden="true">↗</span></a>
+        <?php endif; ?>
       </div>
     </div>
     <div class="cs-cover pop d2" style="background:<?php echo esc_attr($case['bg']); ?>">
@@ -124,13 +128,23 @@ get_header();
   </div>
 </section>
 
+<?php if ($has_video) get_template_part('template-parts/section', 'testimonials', ['only' => [$case['slug']]]); ?>
+
 <section class="sec sec-tight cs-end">
   <div class="sec-in cs-end-in">
     <div class="cs-fin reveal">
       <p class="cs-fin-mark">The end… <span>for now.</span></p>
+      <?php if ($case['site']) : ?>
       <p class="cs-fin-text">See how <?php echo esc_html($case['name']); ?> looks today, or tell us about your business and we'll start writing your story.</p>
+      <?php else : ?>
+      <p class="cs-fin-text">Tell us about your business and we'll start writing your story.</p>
+      <?php endif; ?>
       <div class="btn-row">
+        <?php if ($case['site']) : ?>
         <a class="btn btn-yellow btn-lg" href="<?php echo esc_url($case['site']); ?>" target="_blank" rel="noopener">Visit their website <span aria-hidden="true">→</span></a>
+        <?php elseif ($has_video) : ?>
+        <a class="btn btn-yellow btn-lg" href="#testimonials">Watch <?php echo esc_html($case['client']['name']); ?>'s video <span aria-hidden="true">↓</span></a>
+        <?php endif; ?>
         <a class="btn btn-outline-white btn-lg" href="#book">Start your story</a>
       </div>
     </div>

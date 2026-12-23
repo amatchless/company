@@ -431,6 +431,10 @@ header.nav.scrolled .nav-pill{box-shadow:5px 5px 0 var(--ink)}
 .tm-grid-many{grid-auto-flow:row dense;grid-template-columns:minmax(0, 1.25fr) repeat(2, minmax(0, 1fr))}
 .tm-grid-many .tm-video-card{grid-row:span 3}
 .tm-grid-video{grid-auto-flow:row dense}
+.tm-solo{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 420px);gap:clamp(32px, 6vw, 96px);align-items:center}
+.tm-solo .sec-aside{margin-top:18px;max-width:420px}
+.tm-grid-solo{grid-template-columns:minmax(0, 1fr)}
+@media (max-width:860px){.tm-solo{grid-template-columns:1fr}.tm-grid-solo{max-width:420px}}
 .tm-grid-video .tm-video-card{grid-row:span 2}
 .tm-grid-video .tm-card:last-child:not(.tm-feature):not(.tm-video-card){grid-column:span 2}
 .tm-video-card:hover{rotate:0deg}

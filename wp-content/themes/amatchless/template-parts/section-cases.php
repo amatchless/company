@@ -27,6 +27,11 @@ $cases = [
         "<strong>Haliburton Forest &amp; Wild Life Reserve</strong> is one of Ontario's largest outdoor adventure destinations — 100,000 acres and 100 lakes. We designed and developed their website and built the booking system that lets visitors reserve stays and activities right through the year.",
         [['Web', 'Full website, designed &amp; built'], ['Booking', 'Custom reservation system'], ['4-season', 'Stays &amp; activities online']],
         'https://www.haliburtonforest.com'],
+    ['golden-months', 'the-golden-months', '#FF4F9A', '#FFFFFF', 'The Golden<br>Months', '<span class="wbadge tilt" style="background:#FFFFFF">AMAZON · FLIPKART · MEESHO</span>',
+        'FOUNDER-LED BRAND · MARKETPLACES', 'The Golden Months — a website, social media and three marketplaces',
+        "For founder Namita Sharma, we designed and built the website for <strong>The Golden Months</strong>, set up seller accounts and listed the products on <strong>Amazon, Flipkart and Meesho</strong>, and we run the brand's social media. In her words, we “have taken my dreams to reality”.",
+        [['3', 'Marketplaces: Amazon, Flipkart &amp; Meesho'], ['Web', 'Website, designed &amp; built'], ['Social', 'Social media management']],
+        ''],  // site: add the brand's web address once confirmed
 ];
 ?>
 <section class="sec" id="cases">
@@ -51,7 +56,7 @@ $cases = [
           <div class="metric"><span class="metric-v"><?php echo esc_html($v); ?></span><span class="metric-l"><?php echo $l; ?></span></div>
           <?php endforeach; ?>
         </div>
-        <div class="btn-row"><a href="<?php echo esc_url(amatchless_case_url($slug)); ?>" class="btn btn-ink">Read the story →</a><a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener" class="btn btn-white">Visit <?php echo esc_html(preg_replace('#^https?://(www\.)?#', '', $site)); ?> ↗</a></div>
+        <div class="btn-row"><a href="<?php echo esc_url(amatchless_case_url($slug)); ?>" class="btn btn-ink">Read the story →</a><?php if ($site) : ?><a href="<?php echo esc_url($site); ?>" target="_blank" rel="noopener" class="btn btn-white">Visit <?php echo esc_html(preg_replace('#^https?://(www\.)?#', '', $site)); ?> ↗</a><?php endif; ?></div>
       </div>
     </article>
     <?php endforeach; ?>
