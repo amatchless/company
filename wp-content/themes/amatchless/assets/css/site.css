@@ -1133,5 +1133,7 @@ textarea.form-ctrl{min-height:120px;resize:vertical}
 .mp-store-what{font-size:15px;font-weight:600;line-height:1.4;color:var(--muted);flex-grow:1}
 .mp-live{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
 .mp-live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+/* the proof strip has no bottom padding, so a bordered (yellow) section straight after it needs a gap */
+.bc-proof + .sec-yellow{margin-top:clamp(48px, 6vw, 80px)}
 @media (max-width:1060px){.mp-spot-in{grid-template-columns:1fr}}
 @media (max-width:640px){.mp-stores{grid-template-columns:1fr}.mp-store{transform:none}}
