@@ -406,6 +406,21 @@
     setTimeout(function() { dataLayer.push({ event: 'time_on_page', seconds_on_page: s }); }, s * 1000);
   });
 
+  /* ── Video testimonials: hide the "Watch" tag while playing, play one at a time, report plays to GA4 ── */
+  document.querySelectorAll('.tm-video video').forEach(function(v) {
+    var box = v.parentNode, started = false;
+    v.addEventListener('play', function() {
+      box.classList.add('is-playing');
+      document.querySelectorAll('.tm-video video').forEach(function(o) { if (o !== v) o.pause(); });
+      if (!started) { started = true; dataLayer.push({ event: 'testimonial_video', video_action: 'play', video_title: v.getAttribute('aria-label') }); }
+    });
+    v.addEventListener('pause', function() { box.classList.remove('is-playing'); });
+    v.addEventListener('ended', function() {
+      box.classList.remove('is-playing');
+      dataLayer.push({ event: 'testimonial_video', video_action: 'complete', video_title: v.getAttribute('aria-label') });
+    });
+  });
+
   /* ── Cookie consent (consent mode defaults are set in header.php) ── */
   var cookie = document.getElementById('cookieBanner');
   if (cookie) {

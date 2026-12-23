@@ -293,7 +293,7 @@ $steps = [
   </div>
 </section>
 
-<?php get_template_part('template-parts/section', 'testimonials', ['only' => ['isola', 'baileys-blossoms']]); ?>
+<?php get_template_part('template-parts/section', 'testimonials', ['only' => ['the-golden-months', 'baileys-blossoms', 'isola']]); ?>
 
 <?php get_template_part('template-parts/section', 'faq', [
   'faqs'  => amatchless_social_faqs(),

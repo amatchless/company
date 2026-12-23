@@ -34,24 +34,40 @@ $star   = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><p
       <p class="sec-aside">Founders and teams we build and grow with, in India, the US and Canada.</p>
     </div>
 
-    <div class="tm-grid">
+    <?php $has_vid = (bool) array_filter(array_column($tms, 'video')); ?>
+    <div class="tm-grid<?php echo $has_vid ? (count($tms) >= 5 ? ' tm-grid-many' : ' tm-grid-video') : ''; ?>">
       <?php foreach ($tms as $i => $t) :
           $who  = $t['name'] !== '' ? $t['name'] : $t['role'] . ', ' . $t['company'];
           $role = $t['name'] !== '' ? $t['role'] . ', ' . $t['company'] : $t['services'];
-          $img  = get_template_directory_uri() . '/assets/img/clients/' . $t['slug'] . '.svg?ver=' . AMATCHLESS_VERSION;
-          $cls  = 'tm-card reveal' . (!empty($t['featured']) ? ' tm-feature' : '') . (empty($t['approved']) ? ' tm-draft' : '');
+          $img  = get_template_directory_uri() . '/assets/img/clients/' . (!empty($t['avatar']) ? $t['avatar'] : $t['slug'] . '.svg') . '?ver=' . AMATCHLESS_VERSION;
+          $url  = !empty($t['link']) ? amatchless_page_url($t['link']) : amatchless_case_url($t['slug']);
+          $vid  = !empty($t['video']) ? get_template_directory_uri() . '/assets/video/' . $t['video'] : '';
+          $cls  = 'tm-card reveal' . (!empty($t['featured']) ? ' tm-feature' : '') . ($vid ? ' tm-video-card' : '') . (empty($t['approved']) ? ' tm-draft' : '');
       ?>
       <figure class="<?php echo esc_attr($cls); ?>" style="--c:<?php echo esc_attr($t['bg']); ?>">
         <?php if (empty($t['approved'])) : ?><span class="tm-draft-tag">DRAFT · NEEDS CLIENT OK</span><?php endif; ?>
+        <?php if ($vid) : ?>
+        <div class="tm-video">
+          <video controls playsinline preload="none" width="720" height="1280" poster="<?php echo esc_url($vid . '.jpg?ver=' . AMATCHLESS_VERSION); ?>" aria-label="<?php echo esc_attr('Video testimonial from ' . $who . ', ' . $t['role'] . ' of ' . $t['company']); ?>">
+            <source src="<?php echo esc_url($vid . '.mp4?ver=' . AMATCHLESS_VERSION); ?>" type="video/mp4">
+          </video>
+          <span class="tm-video-tag" aria-hidden="true">▶ Watch <?php echo esc_html(strtok($who, ' ')); ?>'s story</span>
+        </div>
+        <?php endif; ?>
         <div class="tm-top">
+          <?php if ((int) $t['rating'] > 0) : ?>
           <span class="tm-stars" role="img" aria-label="<?php echo esc_attr((int) $t['rating'] . ' out of 5 stars'); ?>"><?php echo str_repeat($star, max(0, min(5, (int) $t['rating']))); // static SVG ?></span>
+          <?php else : ?><span></span><?php endif; ?>
           <span class="tm-mark" aria-hidden="true">”</span>
         </div>
         <blockquote class="tm-quote"><p><?php echo amatchless_testimonial_quote($t); // escaped in the helper ?></p></blockquote>
+        <?php if ($vid && !empty($t['services'])) : ?>
+        <div class="tm-did"><span class="tm-did-h">What we do for them</span><ul><?php foreach (explode(' · ', $t['services']) as $sv) : ?><li><?php echo esc_html($sv); ?></li><?php endforeach; ?></ul></div>
+        <?php endif; ?>
         <figcaption class="tm-who">
-          <span class="tm-av"><img src="<?php echo esc_url($img); ?>" width="64" height="60" loading="lazy" decoding="async" alt=""></span>
+          <span class="tm-av<?php echo !empty($t['avatar']) ? ' tm-av-photo' : ''; ?>"><img src="<?php echo esc_url($img); ?>" width="64" height="60" loading="lazy" decoding="async" alt=""></span>
           <span class="tm-id"><b><?php echo esc_html($who); ?></b><span><?php echo esc_html($role); ?></span></span>
-          <a class="tm-link" href="<?php echo esc_url(amatchless_case_url($t['slug'])); ?>" aria-label="<?php echo esc_attr('Read the ' . $t['company'] . ' story'); ?>">→</a>
+          <a class="tm-link" href="<?php echo esc_url($url); ?>" aria-label="<?php echo esc_attr(!empty($t['link']) ? 'See what we do for brands like ' . $t['company'] : 'Read the ' . $t['company'] . ' story'); ?>">→</a>
         </figcaption>
       </figure>
       <?php endforeach; ?>
