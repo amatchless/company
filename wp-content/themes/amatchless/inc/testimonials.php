@@ -2,7 +2,8 @@
 /**
  * Client testimonials for template-parts/section-testimonials.php.
  *
- * All five quotes were approved by the clients on 25 Oct 2026 (theme 3.10.0).
+ * The five written quotes were approved by the clients on 25 Oct 2026 (theme 3.10.0); The Golden Months sent their video on 23 Dec 2026.
+ * A card with 'video' shows that clip (assets/video/<video>.mp4, poster <video>.jpg) above its quote.
  * To add a new one, get the client's sign-off first, then add it with 'approved' => true.
  * Fill in 'name' when a client gives the name they want shown; until then the card shows role and company.
  *
@@ -13,6 +14,22 @@ defined('ABSPATH') || exit;
 
 function amatchless_testimonials() {
     return [
+        [
+            // Video testimonial, sent by the client on 23 Dec 2026 (theme 3.38.0). The quote is her own words from the video's captions.
+            'slug'     => 'the-golden-months',
+            'company'  => 'The Golden Months',
+            'name'     => 'Namita Sharma',
+            'role'     => 'Founder',
+            'services' => 'Website · Marketplaces · Social media',
+            'rating'   => 0,                        // no star rating: the video speaks for itself
+            'bg'       => '#FF4F9A',
+            'quote'    => "These guys just don't talk to you with pen and paper, sit with you and understand your emotions.",
+            'mark'     => 'understand your emotions',
+            'video'    => 'golden-months-namita',   // assets/video/<name>.mp4 + .jpg poster
+            'avatar'   => 'the-golden-months.jpg',  // photo instead of an illustrated client SVG
+            'link'     => 'marketplace-listings',   // no case study yet: the arrow goes to this page
+            'approved' => true,
+        ],
         [
             'slug'     => 'baileys-blossoms',
             'company'  => "Bailey's Blossoms",
