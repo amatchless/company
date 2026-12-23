@@ -1,7 +1,6 @@
 <!-- ============ PORTFOLIO / WORK ============ -->
 <?php
-// [case slug, name, services, panel colour, word colour, wordmark HTML, word size, extra classes, badges HTML, link]
-// link (optional): a page slug the card opens instead of the case study, for clients with no case study yet.
+// [case slug, name, services, panel colour, word colour, wordmark HTML, word size, extra classes, badges HTML]
 $work = [
     ['isola', 'Isola by SK', 'WEB DEVELOPMENT · SOCIAL MEDIA', '#FF7A1A', '#0E0B1F', 'Isola', 68, ' italic',
         '<span class="wbadge tilt" style="background:#FFFFFF">575K CREATOR</span>'],
@@ -13,9 +12,8 @@ $work = [
         '<span class="wbadge wiggle" style="background:#FF4F9A">★ SHARK TANK</span>'],
     ['haliburton-forest', 'Haliburton Forest', 'WEB DEVELOPMENT · BOOKING SYSTEM', '#3DEBB0', '#0E0B1F', 'Haliburton<br>Forest', 44, '',
         '<span class="wbadge tilt" style="background:#FFFFFF">BOOKING SYSTEM</span>'],
-    // No case study yet (23 Dec 2026): the card opens the marketplace listings page, like their testimonial does.
     ['the-golden-months', 'The Golden Months', 'WEBSITE · MARKETPLACES · SOCIAL MEDIA', '#FF4F9A', '#FFFFFF', 'The Golden<br>Months', 50, '',
-        '<span class="wbadge tilt" style="background:#FFFFFF">AMAZON · FLIPKART · MEESHO</span>', 'marketplace-listings'],
+        '<span class="wbadge tilt" style="background:#FFFFFF">AMAZON · FLIPKART · MEESHO</span>'],
 ];
 ?>
 <section class="sec" id="work">
@@ -31,9 +29,8 @@ $work = [
     </div>
 
     <div class="work-grid">
-      <?php foreach ($work as $row) : [$slug, $name, $svc, $bg, $fg, $word, $size, $cls, $badges] = $row; ?>
-      <?php $href = !empty($row[9]) ? amatchless_page_url($row[9]) : amatchless_case_url($slug); ?>
-      <a class="work reveal" href="<?php echo esc_url($href); ?>"<?php if (!empty($row[9])) : ?> aria-label="<?php echo esc_attr($name . ': see what we do for brands like them'); ?>"<?php endif; ?>>
+      <?php foreach ($work as [$slug, $name, $svc, $bg, $fg, $word, $size, $cls, $badges]) : ?>
+      <a class="work reveal" href="<?php echo esc_url(amatchless_case_url($slug)); ?>">
         <div class="work-panel" style="background:<?php echo esc_attr($bg); ?>">
           <span class="work-word<?php echo esc_attr($cls); ?>" style="color:<?php echo esc_attr($fg); ?>;font-size:<?php echo (int) $size; ?>px"><?php echo wp_kses($word, ['br' => []]); ?></span>
           <?php echo $badges; // static markup above ?>
@@ -46,7 +43,7 @@ $work = [
       <?php endforeach; ?>
     </div>
 
-    <?php $more = array_filter(amatchless_clients(), fn($c) => empty($c['case']) && empty($c['card'])); ?>
+    <?php $more = array_filter(amatchless_clients(), fn($c) => empty($c['case'])); ?>
     <?php if (is_page('work') && $more) : ?>
     <div class="more-clients reveal">
       <span class="label" style="color:#5B2EFF">ALSO WORKING WITH</span>

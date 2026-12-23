@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.39.1');
+define('AMATCHLESS_VERSION', '3.40.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -277,7 +277,7 @@ function amatchless_img($file) {
 
 // The one client list: the home page ticker, the blog "Trusted by" line and the ad landing page brand strip
 // all read it. [name, what we do, link]. Clients with a case study have 'case' => slug (shown in Selected Work);
-// the rest appear under "Also working with" on /work/, unless 'card' => true (a Selected Work card with no case study yet). Add a new client here and it shows everywhere.
+// the rest appear under "Also working with" on /work/. Add a new client here and it shows everywhere.
 function amatchless_clients() {
     return [
         ['name' => 'Isola',             'case' => 'isola'],
@@ -285,7 +285,7 @@ function amatchless_clients() {
         ['name' => "Bailey's Blossoms", 'case' => 'baileys-blossoms'],
         ['name' => 'Moment',            'case' => 'moment'],
         ['name' => 'Haliburton Forest', 'case' => 'haliburton-forest'],
-        ['name' => 'The Golden Months', 'card' => true, 'svc' => 'WEBSITE · MARKETPLACES · SOCIAL MEDIA'],
+        ['name' => 'The Golden Months', 'case' => 'the-golden-months'],
         ['name' => 'Khilonaa',    'svc' => 'SOCIAL MEDIA · META ADS', 'url' => 'https://khilonaa.com/'],
         ['name' => 'Suman Didi',  'svc' => 'SOCIAL MEDIA',            'url' => 'https://www.instagram.com/dydsumandidi/'],
         ['name' => 'Vihan Sales', 'svc' => 'META ADS',                'url' => 'https://www.facebook.com/profile.php?id=100070857775705'],

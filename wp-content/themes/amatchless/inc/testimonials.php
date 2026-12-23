@@ -27,7 +27,6 @@ function amatchless_testimonials() {
             'mark'     => 'understand your emotions',
             'video'    => 'golden-months-namita',   // assets/video/<name>.mp4 + .jpg poster
             'avatar'   => 'the-golden-months.jpg',  // photo instead of an illustrated client SVG
-            'link'     => 'marketplace-listings',   // no case study yet: the arrow goes to this page
             'approved' => true,
         ],
         [
