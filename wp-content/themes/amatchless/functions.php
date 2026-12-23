@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.36.0');
+define('AMATCHLESS_VERSION', '3.37.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -35,6 +35,7 @@ function amatchless_section_pages() {
         'social-media-management' => ['Social Media Management', 'services'],
         'custom-software-web' => ['Custom Software & Web', 'services'],
         'influencer-marketing' => ['Influencer Marketing', 'services'],
+        'marketplace-listings' => ['Marketplace Listings', 'services'],
         'work'          => ['Work',          'work'],
         'about'         => ['About',         'about'],
         'ai-automation' => ['AI Automation', 'automation'],
@@ -75,6 +76,7 @@ function amatchless_nav_services() {
             'seo-aeo-geo'                 => ['SEO, AEO &amp; GEO', 'Rank on Google and in AI answers', 'seo'],
             'social-media-management'     => ['Social Media Management', 'Content, posting and community', 'content'],
             'influencer-marketing'        => ['Influencer Marketing', 'Creator campaigns tracked to sales', 'influencer'],
+            'marketplace-listings'        => ['Marketplace Listings', 'Sell on Amazon, Flipkart and Meesho', 'marketplace'],
         ]],
     ];
 }
@@ -89,6 +91,7 @@ function amatchless_nav_icon($icon) {
         'seo'         => '<path d="M8 40 V30 M18 40 V24 M28 40 V18"/><path d="M6 14 L18 10 L26 12 L40 4"/><path d="M33 4 H40 V11"/><circle cx="37" cy="33" r="6"/><path d="M41.5 37.5 L45 41"/>',
         'content'     => '<path d="M30 6 L42 18 L22 38 L8 42 L12 28 Z"/><path d="M26 10 L38 22"/><path d="M12 28 L22 38"/><circle cx="19" cy="31" r="2.5"/>',
         'influencer'  => '<circle cx="18" cy="15" r="7"/><path d="M5 40 C5 30, 31 30, 31 40"/><path d="M38 28 C33 23, 33 18, 37 17 C39 16.5, 40 18, 40 18 C40 18, 41 16.5, 43 17 C47 18, 47 23, 40 28"/>',
+        'marketplace' => '<path d="M6 18 L10 6 H38 L42 18"/><path d="M6 18 C6 22, 14 22, 14 18 C14 22, 24 22, 24 18 C24 22, 34 22, 34 18 C34 22, 42 22, 42 18"/><path d="M9 22 V42 H39 V22"/><path d="M20 42 V31 H28 V42"/>',
     ];
     return '<svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($ic[$icon] ?? '') . '</svg>';
 }
@@ -112,6 +115,7 @@ function amatchless_create_section_pages() {
         'social-media-management' => 'Social media management for brands, founders and creators: strategy, content, community, paid social, influencers and reporting on Instagram, LinkedIn, Facebook and YouTube.',
         'custom-software-web' => 'Custom web development: WordPress websites, web apps, WooCommerce and Shopify stores, landing pages, Core Web Vitals and maintenance. Get a free web audit.',
         'influencer-marketing' => 'Influencer marketing for brands in India: Instagram, YouTube and LinkedIn creators found, vetted, briefed and managed, with campaigns measured on sales. Free strategy call.',
+        'marketplace-listings' => 'Marketplace listing services for brands in India: Amazon, Flipkart and Meesho seller accounts, product listings, images, listing SEO, stock and ads. Free marketplace audit.',
         'work'          => 'Selected projects and case studies for Isola, AleuCo, Bailey\'s Blossoms, Moment, and Haliburton Forest.',
         'about'         => 'Amatchless is one partner for the whole business: we understand it first, then build what makes it efficient and market it to grow.',
         'ai-automation' => 'AI automation for growing businesses: marketing, sales and CRM, reporting, chatbots and custom workflows. Book a free automation audit.',
@@ -238,6 +242,19 @@ function amatchless_influencer_faqs() {
         ['How do you measure the ROI of an influencer campaign?', 'Every creator gets their own tracked link and discount code, so clicks, sign-ups and sales trace back to them. We report those alongside reach and engagement, work out the cost per result for each creator, and tell you who to rebook and which posts are worth running as ads.'],
         ['Which platforms do you run influencer campaigns on?', 'Instagram and YouTube for most consumer brands, and LinkedIn for B2B and founder-led brands. We also test newer platforms and regional-language creators on a small budget when your buyers are already there.'],
         ['Do influencers have to disclose paid posts in India?', 'Yes. ASCI guidelines require creators to clearly label paid partnerships and gifted products, for example with #ad or the platform\'s paid partnership tag. We write disclosure into every contract and brief and check each post before and after it goes live.'],
+    ];
+}
+
+// Questions on /marketplace-listings/: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
+function amatchless_marketplace_faqs() {
+    return [
+        ['What does a marketplace listing service do?', 'We set up your seller accounts on Amazon, Flipkart, Meesho and other marketplaces, get the brand and category approvals, list every product with the right titles, keywords, images and details, keep prices and stock in step, and run marketplace ads. Every month you get a report on what sold, where, and what we will change next.'],
+        ['Which marketplace should my brand sell on first?', 'It depends on what you sell, your price point and your margins. Amazon suits search-led buying and brands that want trust, Flipkart brings reach across India, and Meesho reaches value shoppers in smaller cities. On the free audit we look at your products and fees and recommend where to start.'],
+        ['What do I need to start selling on Amazon, Flipkart or Meesho?', 'Usually a GST number (or the marketplace\'s exemption for some categories), a business bank account, PAN, a pickup address and product details with photos. Some categories need extra documents or brand approval. We tell you exactly what each marketplace needs and handle the paperwork with you.'],
+        ['Can you list products in bulk?', 'Yes. For larger ranges we prepare bulk catalogue files with every variant, size and attribute filled in, and upload them in batches, then fix anything a marketplace rejects.'],
+        ['How do you get our products found in marketplace search?', 'Marketplace search works on the words shoppers type. We research those words for your products, then write titles, bullet points, descriptions, attributes and back-end search terms around them, and add the images, A+ content and reviews that help shoppers choose you.'],
+        ['Do you manage stock, prices and orders as well?', 'Yes. We keep prices and stock in step across marketplaces so you do not oversell, watch returns, ratings and customer questions, and keep the account in good standing. You stay in control of pricing and approve any change.'],
+        ['How much does marketplace listing cost?', 'It depends on how many products and marketplaces you want, and whether ads and ongoing management are included. Marketplace fees are separate and differ by category and price. We quote after the free audit, so you see the plan and the price before you commit.'],
     ];
 }
 

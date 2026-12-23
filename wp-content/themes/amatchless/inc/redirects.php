@@ -69,6 +69,14 @@ function amatchless_service_redirects() {
         // Influencer marketing
         'influencer'  => 'influencer-marketing',
         'influencers' => 'influencer-marketing',
+        // Marketplace listings
+        'marketplace'          => 'marketplace-listings',
+        'marketplaces'         => 'marketplace-listings',
+        'marketplace-listing'  => 'marketplace-listings',
+        'amazon-listing'       => 'marketplace-listings',
+        'flipkart-listing'     => 'marketplace-listings',
+        'meesho-listing'       => 'marketplace-listings',
+        'ecommerce-listing'    => 'marketplace-listings',
     ];
 }
 

@@ -46,6 +46,10 @@ function amatchless_seo_map() {
             'title' => 'Influencer Marketing Agency in India | Amatchless',
             'desc'  => 'Influencer marketing company in India: Instagram and YouTube creators vetted, briefed and managed, with campaigns measured on sales. Free strategy call.',
         ],
+        'marketplace-listings' => [
+            'title' => 'Amazon, Flipkart & Meesho Listing Services | Amatchless',
+            'desc'  => 'Marketplace listing services in India: Amazon, Flipkart and Meesho seller setup, product listings, images, listing SEO, stock and ads. Free audit.',
+        ],
         'work' => [
             'title' => 'Digital Marketing Case Studies & Results | Amatchless',
             'desc'  => "Digital marketing case studies from Isola, AleuCo, Bailey's Blossoms, Moment and Haliburton Forest: software, automation and marketing in practice.",
@@ -280,6 +284,14 @@ function amatchless_service_page_schema() {
             'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and consumer brands, B2B companies, founders and creators'],
         ], ['Influencer discovery and vetting', 'Influencer campaign strategy', 'Content briefing and creator coordination', 'Instagram influencer marketing', 'YouTube influencer marketing', 'LinkedIn creator marketing', 'Micro and macro influencer strategy', 'Influencer performance reporting'],
         amatchless_influencer_faqs());
+    } elseif ($key === 'marketplace-listings') {
+        amatchless_service_schema($key, [
+            'name'          => 'Marketplace Listings',
+            'alternateName' => ['Marketplace listing services', 'Amazon listing services', 'Flipkart listing services', 'Meesho listing services', 'E-commerce marketplace management'],
+            'serviceType'   => 'E-commerce marketplace listing and management',
+            'audience'      => ['@type' => 'BusinessAudience', 'audienceType' => 'D2C and consumer brands, manufacturers and sellers'],
+        ], ['Marketplace seller account setup', 'Product catalogue and bulk listing', 'Product images and A+ content', 'Listing SEO and keywords', 'Pricing, stock and order management', 'Marketplace advertising', 'Amazon listing', 'Flipkart listing', 'Meesho listing'],
+        amatchless_marketplace_faqs());
     } elseif ($key === 'ai-automation') {
         amatchless_service_schema($key, [
             'name'          => 'AI Automation',
