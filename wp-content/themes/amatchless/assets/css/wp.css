@@ -1,0 +1,50 @@
+/* Amatchless theme 4.0.0: styles the design files don't cover, for parts WordPress adds.
+   site.css is the design's own file and stays as delivered. */
+
+/* Long-form text from WordPress (blog posts, Privacy Policy, Terms): matches the article design. */
+.amx-prose > :first-child{margin-top:0}
+.amx-prose p{margin:0 0 22px}
+.amx-prose h2{margin:64px 0 18px;scroll-margin-top:100px;font-size:clamp(30px,3.2vw,46px);line-height:1.06;font-weight:500;letter-spacing:-.045em;text-wrap:balance}
+.amx-prose h3{margin:44px 0 14px;scroll-margin-top:100px;font-size:clamp(23px,2vw,28px);line-height:1.15;font-weight:500;letter-spacing:-.03em}
+.amx-prose h4{margin:32px 0 10px;font-size:1em;font-weight:600}
+.amx-prose ul,.amx-prose ol{margin:0 0 24px;padding:0 0 0 1.1em}
+.amx-prose li{padding:5px 0}
+.amx-prose strong,.amx-prose b{font-weight:600}
+.amx-prose a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.amx-prose a:hover{text-decoration-thickness:2px}
+.amx-prose img,.amx-prose video,.amx-prose iframe{max-width:100%;height:auto}
+.amx-prose figure{margin:32px 0}
+.amx-prose figcaption{margin-top:10px;font-size:16px;color:#434343}
+.amx-prose blockquote{margin:32px 0;padding:4px 0 4px 24px;border-left:2px solid #000;font-size:1.1em}
+.amx-prose blockquote p:last-child{margin-bottom:0}
+.amx-prose hr{border:0;border-top:1px solid #000;margin:48px 0}
+.amx-prose table{width:100%;border-collapse:collapse;margin:0 0 28px;font-size:17px;line-height:1.45;display:block;overflow-x:auto}
+.amx-prose th,.amx-prose td{border-bottom:1px solid #c8c8c8;padding:12px 16px 12px 0;text-align:left;vertical-align:top}
+.amx-prose th{font-weight:600;border-bottom-color:#000}
+.amx-prose code{font-size:.9em;background:#f0f0f0;padding:2px 5px}
+.amx-prose details{border-top:1px solid #000;padding:14px 0}
+.amx-prose summary{cursor:pointer;font-weight:500}
+
+/* Older / newer links under a blog list. */
+.amx-pages{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.amx-pages a{display:inline-block;padding:17px 28px;font-size:17px;line-height:1.3;font-weight:500;box-shadow:inset 0 0 0 1px currentColor}
+.amx-pages a:hover{background:#000;color:#fff}
+
+/* Skip link: hidden until focused with the keyboard. */
+.skip-link{position:absolute;left:12px;top:-100px;z-index:100;padding:12px 18px;background:#fff;color:#000;font:500 17px/1.3 Geist,Inter,Arial,sans-serif}
+.skip-link:focus{top:12px}
+
+/* Cookie banner (consent mode, see track.js). */
+.cookie{position:fixed;z-index:90;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);max-width:440px;box-sizing:border-box;padding:24px;background:#000;color:#fff;border:1px solid #3d3d3d;font:400 16px/1.5 Geist,Inter,Arial,sans-serif}
+.cookie[hidden]{display:none}
+.cookie-title{margin:0 0 8px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.cookie-text{margin:0 0 18px;color:#c8c8c8}
+.cookie-text a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.cookie-btns{display:flex;flex-wrap:wrap;gap:10px}
+.cookie-btns button{border:0;border-radius:0;padding:13px 22px;font-size:16px;font-weight:500}
+.cookie-yes{background:#fff;color:#000}
+.cookie-no{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px currentColor}
+@media (max-width:520px){.cookie{left:0;right:0;bottom:0;max-width:none;border-width:1px 0 0}}
+
+/* Calendly popup above the design's sticky header. */
+.calendly-overlay{z-index:200!important}

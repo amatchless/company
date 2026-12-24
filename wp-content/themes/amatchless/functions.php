@@ -1,7 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 
-define('AMATCHLESS_VERSION', '3.40.0');
+define('AMATCHLESS_VERSION', '4.0.0');
 define('AMATCHLESS_EMAIL', 'info@amatchless.com');
 // The company's only phone number (also the WhatsApp number). Shown on the ad landing pages and /thank-you/ (display text and the tel: number).
 define('AMATCHLESS_PHONE', '+91 92667 36111');
@@ -145,12 +145,12 @@ function amatchless_blog_url() {
 // The FAQ questions and answers: shown by template-parts/section-faq.php and marked up as FAQPage schema in inc/seo.php.
 function amatchless_faqs() {
     return [
-        ['What does it cost?', 'We scope every engagement after the discovery call, so you see the plan and the price before you commit to anything.'],
-        ['Do you build software, or only do marketing?', 'Both. We build custom software, AI tools and automations around how your business works, and we run SEO, digital, influencer and content marketing to bring in customers. One team plans and delivers all of it.'],
-        ['Can you work with the tools we already use?', 'Where it makes sense, yes. We start from how you work today and connect, replace or build only what will save time or win business.'],
-        ['How soon will we see results?', "It depends on the work. On the discovery call we'll tell you what to expect for your plan and how we'll measure it."],
+        ['How much does it cost?', 'It depends on what you need, so we scope every engagement after a free 30-minute discovery call. You see the plan and the price before you commit to anything.'],
+        ['Do you only do marketing, or do you build software too?', 'Both. We build custom software, websites, AI tools and automations, and we run SEO, ads, social, influencer and content marketing. One team does all of it, so nothing falls between two agencies.'],
+        ['Will you work with the tools we already use?', 'Yes, wherever it makes sense. We connect what you already pay for first, and only suggest something new when it saves you more than it costs.'],
+        ['How soon will we see results?', 'That depends on the work. An automation can save hours in its first week, ads need a few weeks of testing, and SEO takes months. On the discovery call we tell you what to expect and how we\'ll measure it.'],
         ['Who owns the software and the data?', 'We agree ownership, access and data handling in writing before any work starts.'],
-        ['What happens after I send the form?', 'We reply within 24 hours, set up a 30-minute discovery call, and then send you a clear plan: what to build, automate and market, in order of impact.'],
+        ['What happens after I send the form?', 'We reply within 24 hours and set up a 30-minute call. After that you get a plan that ranks what to build, automate and market first, with a price.'],
     ];
 }
 
@@ -162,7 +162,7 @@ function amatchless_consultancy_faqs() {
         ['How long does a consulting engagement take?', 'It depends on what we are solving. On the discovery call we agree the scope, the timeline and the KPIs we will measure, so you know what to expect from day one.'],
         ['Do you only advise, or do you also implement?', 'Both. Most consultancies stop at the recommendation. Our team builds the custom software, AI, automations and marketing campaigns the plan calls for, so nothing is lost between strategy and execution.'],
         ['Do you work with small businesses and startups?', 'Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.'],
-        ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the US and Canada. Calls and workshops run online, so distance is never a problem.'],
+        ['Can you work with us if we are not in Delhi?', 'Yes. We are based in Delhi and work with businesses across India, the UK, the US, Canada and Australia. Calls and workshops run online, so distance is never a problem.'],
         ['Is what we share with you kept confidential?', 'Yes. We agree confidentiality, ownership and data handling in writing before any work starts.'],
     ];
 }
@@ -176,7 +176,7 @@ function amatchless_discovery_faqs() {
         ['How much does business strategy consulting cost?', 'The discovery call is free. After it we send a proposal with the scope, timeline and price for the parts you need, so you know the cost before you commit to anything.'],
         ['What do we need to provide?', 'Some time with the founders and key people for interviews, access to your numbers (sales, website analytics, ad accounts) and, where possible, a few customers we can speak to. Confidentiality and data handling are agreed in writing before any work starts.'],
         ['Can you also help us carry out the roadmap?', 'Yes. The same team builds software, AI and automation and runs SEO, ads, social and influencer marketing, so nothing is lost between the plan and the work. The roadmap is yours to keep, though, and you are free to run it in-house or with anyone you choose.'],
-        ['Do you build go-to-market strategies for launches in India?', 'Yes. We work with founders, startups, SMEs and D2C brands in India, the US and Canada, including go-to-market strategy for launching a product, entering a new city or market in India, or taking an Indian brand abroad.'],
+        ['Do you build go-to-market strategies for launches in India?', 'Yes. We work with founders, startups, SMEs and D2C brands in India, the UK, the US, Canada and Australia, including go-to-market strategy for launching a product, entering a new city or market in India, or taking an Indian brand abroad.'],
     ];
 }
 
@@ -202,7 +202,7 @@ function amatchless_seo_faqs() {
         ['How long does SEO take to show results?', 'Technical and local fixes can show movement sooner, while competitive keywords and AI visibility take longer to build. Your free audit tells you where the quick wins are and what to expect for each goal, so you know the timeline before you start.'],
         ['Can you guarantee a #1 ranking or a mention in ChatGPT?', 'No, and you should be wary of anyone who does. Google and AI assistants decide what they show. What we can promise is the work that makes you the strongest answer: a technically sound site, content that answers your buyers\' questions, and a reputation those systems can verify.'],
         ['How much do your SEO services cost?', 'It depends on your site, your market and your goals. Every engagement starts with a free SEO audit, so you see the plan and the price before you commit to anything.'],
-        ['Do you work with businesses outside India?', 'Yes. We are an SEO agency based in Delhi and work with businesses across India, the US and Canada, including local SEO for businesses that serve a city or region.'],
+        ['Do you work with businesses outside India?', 'Yes. We are an SEO agency based in Delhi and work with businesses across India, the UK, the US, Canada and Australia, including local SEO for businesses that serve a city or region.'],
     ];
 }
 
@@ -306,22 +306,76 @@ function amatchless_setup() {
 }
 add_action('after_setup_theme', 'amatchless_setup');
 
+/* ── Links and assets in the page templates ──────────────────── */
+// Echo a link to a path on this site, such as amx_link('/services/').
+function amx_link($path) {
+    echo esc_url(home_url($path));
+}
+// Echo the URL of a file in assets/, such as amx_asset('images/isola-resort-look.jpg').
+function amx_asset($file) {
+    echo esc_url(get_template_directory_uri() . '/assets/' . $file);
+}
+
+// The main-menu section the current page belongs to (its header link is marked as the current page).
+function amx_section() {
+    if (is_front_page()) return 'home';
+    if (is_home() || is_category() || is_tag()) return 'blog';
+    if (amatchless_current_case()) return 'work';
+    if (is_page()) {
+        $slug = get_post_field('post_name', get_queried_object_id());
+        if ($slug === 'services' || isset(amatchless_section_pages()[$slug])) return 'services';
+        if (in_array($slug, ['work', 'about', 'careers', 'contact'], true)) return $slug;
+    }
+    return '';
+}
+function amx_current($section) {
+    if (amx_section() === $section) echo ' aria-current="page"';
+}
+
+// A heading split into one span per word: the design's scripts animate [data-lock] headings word by word.
+function amx_words($text) {
+    $words = preg_split('/\s+/u', trim(wp_strip_all_tags($text)));
+    return implode(' ', array_map(fn($w) => '<span style="display: inline-block">' . esc_html($w) . '</span>', $words));
+}
+
 /* ── Enqueue Styles & Scripts ────────────────────────────────── */
+// Main site: the 4.0.0 design (site.css, 3d.js, site.js and one page script) plus track.js (lead form, GA4 events,
+// Calendly popup, cookie banner). Ad landing pages and /thank-you/ keep the 3.x look: legacy.css and legacy.js,
+// plus landing.css/js from inc/landing.php.
 function amatchless_assets() {
-    wp_enqueue_style('amatchless-site', get_template_directory_uri() . '/assets/css/site.css', [], AMATCHLESS_VERSION);
-    wp_enqueue_script('amatchless-site', get_template_directory_uri() . '/assets/js/site.js', [], AMATCHLESS_VERSION, true);
-    wp_localize_script('amatchless-site', 'amatchlessAjax', [
+    $uri  = get_template_directory_uri();
+    $ajax = [
         'url'   => admin_url('admin-ajax.php'),
         'nonce' => wp_create_nonce('amatchless_contact_nonce'),
         'email' => AMATCHLESS_EMAIL,
-    ]);
+    ];
+    if (amatchless_is_ad_page()) {
+        wp_enqueue_style('amatchless-site', $uri . '/assets/css/legacy.css', [], AMATCHLESS_VERSION);
+        wp_enqueue_script('amatchless-legacy', $uri . '/assets/js/legacy.js', [], AMATCHLESS_VERSION, true);
+        wp_localize_script('amatchless-legacy', 'amatchlessAjax', $ajax);
+        return;
+    }
+    $defer = ['strategy' => 'defer', 'in_footer' => true];
+    wp_enqueue_style('amatchless-site', $uri . '/assets/css/site.css', [], AMATCHLESS_VERSION);
+    wp_enqueue_style('amatchless-wp', $uri . '/assets/css/wp.css', ['amatchless-site'], AMATCHLESS_VERSION);
+    wp_enqueue_script('amatchless-3d', $uri . '/assets/js/3d.js', [], AMATCHLESS_VERSION, $defer);
+    wp_enqueue_script('amatchless-site', $uri . '/assets/js/site.js', ['amatchless-3d'], AMATCHLESS_VERSION, $defer);
+    $page = is_front_page() ? 'home' : (is_page('services') ? 'services' : (is_home() ? 'blog' : ''));
+    if ($page) wp_enqueue_script('amatchless-' . $page, $uri . '/assets/js/' . $page . '.js', ['amatchless-site'], AMATCHLESS_VERSION, $defer);
+    wp_enqueue_script('amatchless-track', $uri . '/assets/js/track.js', [], AMATCHLESS_VERSION, $defer);
+    wp_localize_script('amatchless-track', 'amatchlessAjax', $ajax);
 }
 add_action('wp_enqueue_scripts', 'amatchless_assets');
 
-/* ── Fonts: self-hosted and inlined (no Google Fonts request chain) ── */
+/* ── Fonts: self-hosted ──────────────────────────────────────── */
+// Main site: Geist (its @font-face rules are in site.css). Ad pages: Bricolage Grotesque and DM Sans, inlined from fonts.css.
 function amatchless_fonts() {
     $dir = get_template_directory();
     $uri = get_template_directory_uri();
+    if (!amatchless_is_ad_page()) {
+        echo '<link rel="preload" href="' . esc_url($uri . '/assets/fonts/geist-latin.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
+        return;
+    }
     foreach (['BricolageGrotesque-latin', 'DMSans-latin'] as $f) {
         echo '<link rel="preload" href="' . esc_url($uri . '/assets/fonts/' . $f . '.woff2') . '" as="font" type="font/woff2" crossorigin>' . "\n";
     }
@@ -401,6 +455,12 @@ require_once get_template_directory() . '/inc/llms.php';
 
 /* ── 301s from old and short service URLs to the service pages live in inc/redirects.php ── */
 require_once get_template_directory() . '/inc/redirects.php';
+
+/* ── Blog posts and legal pages: heading ids and the contents list (inc/prose.php) ── */
+require_once get_template_directory() . '/inc/prose.php';
+
+/* ── Careers: open roles and their job listing schema (inc/careers.php) ── */
+require_once get_template_directory() . '/inc/careers.php';
 
 function amatchless_contact_submit() {
     check_ajax_referer('amatchless_contact_nonce', 'nonce');
@@ -569,6 +629,7 @@ remove_action('wp_head', 'wp_site_icon', 99);
 function amatchless_favicon_tags() {
     $dir = get_template_directory_uri() . '/assets/icons/';
     echo '<link rel="icon" href="' . esc_url($dir . 'favicon.ico') . '" sizes="48x48">' . "\n";
+    echo '<link rel="icon" href="' . esc_url($dir . 'favicon.svg') . '" type="image/svg+xml">' . "\n";
     echo '<link rel="icon" type="image/png" href="' . esc_url($dir . 'favicon-32.png') . '" sizes="32x32">' . "\n";
     echo '<link rel="icon" type="image/png" href="' . esc_url($dir . 'icon-192.png') . '" sizes="192x192">' . "\n";
     echo '<link rel="apple-touch-icon" href="' . esc_url($dir . 'apple-touch-icon.png') . '">' . "\n";
