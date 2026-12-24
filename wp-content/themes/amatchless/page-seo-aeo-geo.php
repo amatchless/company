@@ -1,336 +1,49 @@
-<?php
-/**
- * /seo-aeo-geo/: the SEO, AEO and GEO service page.
- * Built from what the leading search agencies do well (an outcome-led headline, named sub-services, a plain
- * explanation of answer and generative engine optimisation, a clear method, client proof), with the conversion
- * basics many skip: one action repeated everywhere (get a free SEO audit), a form preset to this service,
- * objections answered in an FAQ, and only facts the owner has confirmed. Market figures carry their source.
- * FAQ and Service schema for this page are in inc/seo.php; the FAQ copy is amatchless_seo_faqs().
- */
-get_header();
-
-$team = get_template_directory_uri() . '/assets/img/team/';
-$ver  = '?ver=' . AMATCHLESS_VERSION;
-$cta  = 'Get a free SEO audit';
-
-// What the free audit covers (hero card).
-$audit = [
-  'Where you rank on Google and Maps against your top competitors',
-  'Whether ChatGPT, Gemini and AI Overviews mention you',
-  'The technical issues holding your pages back',
-  'The first fixes to make, ranked by impact',
-];
-
-// Confirmed proof points only (same facts as the rest of the site).
-$proof = [
-  ['2',       'Shark Tank–featured brands we work with',  '#5B2EFF'],
-  ['₹100 Cr', 'Company among our clients',                '#0E9F6E'],
-  ['3',       'Countries served: India, US &amp; Canada', '#FF7A1A'],
-  ['5★',      'Rating in every client testimonial',       '#FF4F9A'],
-];
-
-// Pain → fix cards: [pain, fix, tone]
-$pains = [
-  ['Competitors outrank you for the searches you should own', 'A keyword and competitor gap plan',              'yellow'],
-  ['Traffic is falling even though rankings look the same',   'AEO for AI Overviews and zero-click searches',   'mint'],
-  ['ChatGPT and Gemini recommend your competitors, not you',  'GEO: get your brand named and cited by AI',      'pink'],
-  ['You don\'t show up for "near me" searches on Maps',       'Local SEO and your Google Business Profile',     'mint'],
-  ['Pages are slow, or Google isn\'t indexing them',          'A technical SEO audit and fixes',                'pink'],
-  ['You publish blog posts that nobody finds',                'Content mapped to the questions buyers ask',     'yellow'],
-];
-
-// Line icons on a 48×48 grid (same style as the services page).
-$ic = [
-  'technical' => '<rect x="5" y="8" width="38" height="32" rx="5"/><path d="M5 16 H43"/><path d="M19 23 L14 28 L19 33 M29 23 L34 28 L29 33"/>',
-  'onpage'    => '<path d="M12 4 H30 L38 12 V44 H12 Z"/><path d="M30 4 V12 H38"/><path d="M18 22 H32 M18 29 H32 M18 36 H26"/>',
-  'local'     => '<path d="M24 44 C24 44 10 30 10 19 A14 14 0 0 1 38 19 C38 30 24 44 24 44 Z"/><circle cx="24" cy="19" r="5"/>',
-  'aeo'       => '<path d="M6 10 H42 V32 H26 L16 40 V32 H6 Z"/><path d="M19 18 A5 5 0 1 1 25 23 V25"/><circle cx="25" cy="28.5" r=".8"/>',
-  'geo'       => '<path d="M20 6 L23 17 L34 20 L23 23 L20 34 L17 23 L6 20 L17 17 Z"/><path d="M37 30 L38.5 35.5 L44 37 L38.5 38.5 L37 44 L35.5 38.5 L30 37 L35.5 35.5 Z"/>',
-  'links'     => '<path d="M20 28 L28 20"/><path d="M22 14 L27 9 A8 8 0 0 1 39 21 L34 26"/><path d="M26 34 L21 39 A8 8 0 0 1 9 27 L14 22"/>',
-];
-
-// SEO services: [group, icon, title, text]
-$services = [
-  ['build',      'technical', 'Technical SEO',                          'Site speed, Core Web Vitals, crawling, indexing and structured data, so search engines and AI tools can read every page that matters.'],
-  ['build',      'onpage',    'On-page SEO &amp; Content',              'Titles, headings, internal links and content written around what your buyers actually search for, and the questions they ask.'],
-  ['build',      'local',     'Local SEO',                              'Google Business Profile, Maps, reviews and local listings, so you show up when people nearby search for what you do.'],
-  ['grow',       'aeo',       'Answer Engine Optimisation (AEO)',       'Clear, direct answers and FAQ markup that win featured snippets, People Also Ask, AI Overviews and voice search results.'],
-  ['grow',       'geo',       'Generative Engine Optimisation (GEO)',   'Make your brand the one ChatGPT, Gemini, Perplexity and Claude name and cite, with consistent facts and mentions they trust.'],
-  ['understand', 'links',     'Link Building &amp; Digital PR',         'Mentions and links from sites your customers already read, earned with stories and data, never bought in bulk.'],
-];
-$groups = ['build' => 'SEO', 'grow' => 'AI SEARCH', 'understand' => 'AUTHORITY'];
-
-// Why AEO and GEO matter now: [figure, what, source]. Public figures, each with its source.
-$shift = [
-  ['2.5B+', 'people a month see Google\'s AI Overviews', 'Google, I/O 2026'],
-  ['1B+',   'people a week use ChatGPT',                 'OpenAI, 2026'],
-  ['1B+',   'people a month use the Gemini app',         'Google, Aug 2026'],
-];
-
-// SEO vs AEO vs GEO: [key, colour, question, answer, where, win]
-$engines = [
-  ['SEO', '#3DEBB0', 'What is SEO?', 'Search engine optimisation gets your pages to rank in Google\'s results, so people click through to your site.', 'Google and Bing results, Google Maps', 'A ranking and a click'],
-  ['AEO', '#FFE14D', 'What is AEO?', 'Answer engine optimisation makes your content the direct answer a search engine or assistant shows or reads out, without the searcher scrolling.', 'Featured snippets, People Also Ask, AI Overviews, voice assistants', 'Being the answer'],
-  ['GEO', '#FF4F9A', 'What is GEO?', 'Generative engine optimisation makes your brand one that AI assistants name, recommend and cite when someone asks who to buy from.', 'ChatGPT, Gemini, Perplexity, Claude, Google AI Mode', 'A mention and a citation'],
-];
-
-// Typical SEO agency vs Amatchless
-$them = [
-  'Reports rankings for keywords nobody buys from',
-  'Ignores AI Overviews, ChatGPT and Gemini',
-  'The same monthly blog-post package for every client',
-  'Bulk links from sites nobody reads',
-  'Long reports full of jargon',
-];
-$us = [
-  'Tracks enquiries and sales, not just rankings',
-  'One plan for Google, Maps and AI answers',
-  'Technical fixes first, then content for the questions your buyers ask',
-  'Mentions on sites your customers actually read',
-  'A plain update: what we did, what moved, what\'s next',
-];
-
-// How it works: [num, colour, tag, title, text]
-$steps = [
-  ['01', '#5B2EFF', 'AUDIT',   'Free SEO audit',      'We search like your customers do, on Google, Maps and AI assistants, and check the technical health of your site.'],
-  ['02', '#E0307F', 'PLAN',    'Map the opportunity', 'The keywords, questions and AI prompts worth winning, ranked by how close they are to a sale and how fast we can win them.'],
-  ['03', '#0E9F6E', 'BUILD',   'Fix, write, earn',    'Technical fixes, on-page work, answer-ready content, structured data, local listings and mentions on trusted sites.'],
-  ['04', '#FF7A1A', 'MEASURE', 'Track and refine',    'Rankings, AI mentions, traffic and enquiries, reviewed with you so we double down on what brings in business.'],
-];
-
-// Case studies with SEO, AEO or GEO work: [case slug, client, services, line]
-$cases = [
-  ['aleuco', 'AleuCo',  'SEO · AEO/GEO · Branding', 'A luxury mobile hair and makeup studio in the US with no shopfront. We mapped where competitors showed up on Google, Maps and in AI answers, and closed the gaps.'],
-  ['moment', 'Moment',  'Branding · SEO · Ads',     'A Shark Tank–featured functional drinks brand. We built the search foundations and content so people looking for wellness drinks find it.'],
-];
-?>
-
-<!-- ============ HERO ============ -->
-<section class="page-head ct-head bc-head sg-head">
-  <div class="blob page-blob" aria-hidden="true"></div>
-  <svg class="float2 hide-sm ct-spark" aria-hidden="true" width="64" height="64" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
-  <div class="sec-in ct-head-in">
-    <div class="ct-head-copy">
-      <span class="pill-dark pop"><span class="pulse-dot" aria-hidden="true"></span>SEO · AEO · GEO AGENCY</span>
-      <h1 class="h1 rise d1 bc-h1">Get found on Google, in AI answers and in <span class="hl-purple">ChatGPT.</span></h1>
-      <p class="hero-lede rise d2">We're an SEO agency in India for businesses that want more customers from search. Technical, on-page and local SEO to rank on Google, plus answer engine optimisation (AEO) and generative engine optimisation (GEO), so AI Overviews, ChatGPT and Gemini recommend you too.</p>
-      <div class="btn-row rise d3">
-        <a class="btn btn-pink btn-lg" href="#contact" data-cta="seo-hero"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="bc-micro rise d4"><span>Google, Maps &amp; AI answers</span><span>No commitment</span><span>Reply within 24 hours</span></p>
-      <?php get_template_part('template-parts/blog-trustline'); ?>
-    </div>
-
-    <figure class="ct-hotline bc-plan sg-audit pop d4">
-      <figcaption class="ch-caption">What your free audit covers</figcaption>
-      <svg class="ch-sfx" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,4 71,32 101,19 88,48 116,60 88,72 101,101 71,88 60,116 49,88 19,101 32,72 4,60 32,48 19,19 49,32" fill="#3DEBB0" stroke="#0E0B1F" stroke-width="3" stroke-linejoin="round"/><text x="60" y="66" text-anchor="middle">FOUND!</text></svg>
-      <img class="ct-kim" src="<?php echo esc_url($team . 'dexter.svg' . $ver); ?>" width="320" height="300" decoding="async" alt="Cartoon of Dexter, our Director of Technology, who leads our search work">
-      <ul class="ch-built bc-deliver">
-        <?php foreach ($audit as $d) : ?><li><?php echo esc_html($d); ?></li><?php endforeach; ?>
-      </ul>
-    </figure>
-  </div>
+<?php get_header(); ?>
+<section data-hero="" class="hero" style="position: sticky; top: 0; min-height: clamp(620px, 100vh, 900px); display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: 120px clamp(20px, 2.8vw, 40px) 40px; background: #000000; color: #ffffff; overflow: hidden; isolation: isolate">
+<div class="hv" style="position: absolute; inset: 0"><img width="1600" height="1000" data-still="" src="<?php amx_asset('images/lens-3d.jpg'); ?>" alt="A magnifying glass over the Amatchless mark" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%"><canvas data-obj="lens" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas></div>
+<div class="hx" style="position: relative;  mix-blend-mode: difference;">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 17px; font-weight: 500; margin-bottom: 14px"><a href="<?php amx_link('/'); ?>" style="padding: 8px 0">Home</a> <span aria-hidden="true">/</span> <a href="<?php amx_link('/services/'); ?>" style="padding: 8px 0">Services</a> <span aria-hidden="true">/</span> <span aria-current="page" style="padding: 8px 0">SEO, AEO and GEO agency</span></nav>
+<h1 style="margin: 0; max-width: 9.2em; font-size: clamp(44px, min(6.5vw, 12.4vh), 104px); line-height: 0.95; font-weight: 500; letter-spacing: -0.058em">Get found on Google, in AI answers and in ChatGPT.</h1>
+<p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45">We're an SEO agency in India for businesses that want more customers from search. Technical, on-page and local SEO to rank on Google, plus answer engine optimisation (AEO) and generative engine optimisation (GEO), so AI Overviews, ChatGPT and Gemini recommend you too.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 28px"><a class="bt" href="#contact" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Get a free SEO audit</a><span style="font-size: 17px">Google, Maps &amp; AI answers, no commitment, reply within 24 hours</span></div>
 </section>
-
-<!-- ============ PROOF ============ -->
-<section class="bc-proof" aria-label="Results and reach">
-  <ul class="bc-proof-in">
-    <?php foreach ($proof as [$v, $l, $c]) : ?>
-    <li class="proof-stat reveal"><span class="stat-v" style="color:<?php echo esc_attr($c); ?>"><?php echo esc_html($v); ?></span><span><?php echo $l; // static, contains &amp; ?></span></li>
-    <?php endforeach; ?>
-  </ul>
+<div style="position: relative; z-index: 1">
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 data-lock="" style="margin: 0 0 56px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">What</span> <span style="display: inline-block">your</span> <span style="display: inline-block">free</span> <span style="display: inline-block">audit</span> <span style="display: inline-block">covers</span></h2><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 36px 32px"><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">Where you rank on Google and Maps against your top competitors</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">Whether ChatGPT, Gemini and AI Overviews mention you</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">The technical issues holding your pages back</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">The first fixes to make, ranked by impact</li></ul>
 </section>
-
-<!-- ============ PAIN → FIX ============ -->
-<section class="sec pain-sec" id="signs">
-  <div class="blob pain-blob" aria-hidden="true"></div>
-  <svg class="spin hide-sm pain-star" aria-hidden="true" width="96" height="96" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#FF4F9A">SOUND FAMILIAR?</span>
-        <h2 class="h2">Six signs you need an <span class="mark-yellow">SEO, AEO and GEO</span> partner.</h2>
-      </div>
-      <p class="sec-aside">Search has changed faster in the last two years than in the ten before. These are the gaps we see most often, and what we do about each one.</p>
-    </div>
-    <div class="pain-grid">
-      <?php foreach ($pains as $i => [$pain, $fix, $tone]) : ?>
-      <div class="pain pain-<?php echo esc_attr($tone); ?> reveal">
-        <div class="pain-top">
-          <span class="pain-label">SIGN <?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
-          <p class="pain-text"><?php echo esc_html($pain); ?></p>
-        </div>
-        <div class="pain-fix">
-          <span class="pain-fix-label">WHAT WE DO</span>
-          <p><?php echo esc_html($fix); ?></p>
-          <span class="pain-arrow" aria-hidden="true">→</span>
-        </div>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
+<div style="background: #ffffff; color: #000000; border-top: 1px solid #000000; border-bottom: 1px solid #000000; overflow: hidden; padding: 26px 0"><p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0">Trusted by Isola, AleuCo, Bailey's Blossoms, Moment, Haliburton Forest, The Golden Months, Cheesecake &amp; Co., AURRA London, Laptop Experts, Khilonaa, Suman Didi, Vihan Sales</p><div data-marq="" aria-hidden="true" style="display: flex; width: max-content; white-space: nowrap; font-size: clamp(34px, 4.6vw, 66px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em"><span style="padding-right: 0.55em">Isola</span><span style="padding-right: 0.55em">AleuCo</span><span style="padding-right: 0.55em">Bailey's Blossoms</span><span style="padding-right: 0.55em">Moment</span><span style="padding-right: 0.55em">Haliburton Forest</span><span style="padding-right: 0.55em">The Golden Months</span><span style="padding-right: 0.55em">Cheesecake &amp; Co.</span><span style="padding-right: 0.55em">AURRA London</span><span style="padding-right: 0.55em">Laptop Experts</span><span style="padding-right: 0.55em">Khilonaa</span><span style="padding-right: 0.55em">Suman Didi</span><span style="padding-right: 0.55em">Vihan Sales</span><span style="padding-right: 0.55em">Isola</span><span style="padding-right: 0.55em">AleuCo</span><span style="padding-right: 0.55em">Bailey's Blossoms</span><span style="padding-right: 0.55em">Moment</span><span style="padding-right: 0.55em">Haliburton Forest</span><span style="padding-right: 0.55em">The Golden Months</span><span style="padding-right: 0.55em">Cheesecake &amp; Co.</span><span style="padding-right: 0.55em">AURRA London</span><span style="padding-right: 0.55em">Laptop Experts</span><span style="padding-right: 0.55em">Khilonaa</span><span style="padding-right: 0.55em">Suman Didi</span><span style="padding-right: 0.55em">Vihan Sales</span></div></div>
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(64px, 7vw, 100px) clamp(20px, 2.8vw, 40px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; margin-bottom: 0px"><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">3</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Shark Tank-featured brands we work with</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">₹100 Cr</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Company among our clients</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">5</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Countries served: India, UK, US, Canada and Australia</p></div></div>
 </section>
-
-<!-- ============ SERVICES ============ -->
-<section class="sec sx" id="seo-services">
-  <div class="blob sx-blob" aria-hidden="true"></div>
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">OUR SEO SERVICES</span>
-        <h2 class="h2">SEO, AEO and GEO services, run as <span class="mark-yellow">one plan.</span></h2>
-      </div>
-      <p class="sec-aside">Classic SEO is still the foundation. AEO and GEO build on it, so we run all six together instead of selling them as separate packages.</p>
-    </div>
-
-    <div class="sx-grid bc-grid">
-      <?php foreach ($services as $i => [$grp, $icon, $title, $text]) : ?>
-      <article class="sx-card sx-<?php echo $grp; ?> reveal">
-        <span class="sx-num" aria-hidden="true"><?php echo sprintf('%02d', $i + 1); ?></span>
-        <span class="sx-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><?php echo $ic[$icon]; ?></svg></span>
-        <div class="sx-body">
-          <span class="sx-tag"><?php echo $groups[$grp]; ?></span>
-          <h3><?php echo $title; ?></h3>
-          <p><?php echo esc_html($text); ?></p>
-        </div>
-      </article>
-      <?php endforeach; ?>
-
-      <aside class="sx-card sx-cta bc-cta-card reveal">
-        <span class="sx-tag">NOT SURE WHERE TO START?</span>
-        <h3>Start with the free audit. We'll show you where you're missing on Google, Maps and AI answers, and what to fix first.</h3>
-        <a class="btn btn-yellow" href="#contact" data-cta="seo-services"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
-      </aside>
-    </div>
-  </div>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Six</span> <span style="display: inline-block">signs</span> <span style="display: inline-block">you</span> <span style="display: inline-block">need</span> <span style="display: inline-block">an</span> <span style="display: inline-block">SEO,</span> <span style="display: inline-block">AEO</span> <span style="display: inline-block">and</span> <span style="display: inline-block">GEO</span> <span style="display: inline-block">partner.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Search has changed faster in the last two years than in the ten before. These are the gaps we see most often, and what we do about each one.</p></div><div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Competitors outrank you for the searches you should own</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>A keyword and competitor gap plan</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Traffic is falling even though rankings look the same</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>AEO for AI Overviews and zero-click searches</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>ChatGPT and Gemini recommend your competitors, not you</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>GEO: get your brand named and cited by AI</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>You don't show up for "near me" searches on Maps</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Local SEO and your Google Business Profile</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Pages are slow, or Google isn't indexing them</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>A technical SEO audit and fixes</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>You publish blog posts that nobody finds</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Content mapped to the questions buyers ask</div></div></div>
 </section>
-
-<!-- ============ WHY AEO AND GEO MATTER NOW ============ -->
-<section class="sec sec-ink sg-shift" id="aeo-geo">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#3DEBB0">WHY AEO AND GEO MATTER NOW</span>
-        <h2 class="h2">Search didn't go away. It <span style="color:#FF4F9A">split into three.</span></h2>
-      </div>
-      <p class="sec-aside">People still Google. But more and more of them read the AI answer at the top, or ask ChatGPT or Gemini who to buy from, and never see the list of links. If you're not in those answers, you're not in the running.</p>
-    </div>
-
-    <ul class="sg-stats reveal" aria-label="How people search now">
-      <?php foreach ($shift as [$v, $l, $src]) : ?>
-      <li class="sg-stat"><span class="sg-stat-v"><?php echo esc_html($v); ?></span><span class="sg-stat-l"><?php echo esc_html($l); ?></span><span class="sg-src">Source: <?php echo esc_html($src); ?></span></li>
-      <?php endforeach; ?>
-    </ul>
-
-    <div class="sg-engines">
-      <?php foreach ($engines as [$key, $c, $q, $a, $where, $win]) : ?>
-      <article class="sg-engine reveal" style="--c:<?php echo esc_attr($c); ?>">
-        <span class="sg-key"><?php echo esc_html($key); ?></span>
-        <h3><?php echo esc_html($q); ?></h3>
-        <p><?php echo esc_html($a); ?></p>
-        <dl class="sg-dl">
-          <dt>Where it shows</dt><dd><?php echo esc_html($where); ?></dd>
-          <dt>What you win</dt><dd><?php echo esc_html($win); ?></dd>
-        </dl>
-      </article>
-      <?php endforeach; ?>
-    </div>
-
-    <p class="sg-note reveal">Most agencies still only sell the first one. We plan all three together, because the same work (fast pages, clear answers, consistent facts and trusted mentions) helps you rank on Google and get quoted by AI.</p>
-    <div class="btn-row reveal">
-      <a class="btn btn-yellow btn-lg" href="#contact" data-cta="seo-aeo-geo"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+<section data-pin="" class="pin" style="position: relative; background: #ffffff; color: #000000"><div class="pb" style="box-sizing: border-box; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 64px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">SEO,</span> <span style="display: inline-block">AEO</span> <span style="display: inline-block">and</span> <span style="display: inline-block">GEO</span> <span style="display: inline-block">services,</span> <span style="display: inline-block">run</span> <span style="display: inline-block">as</span> <span style="display: inline-block">one</span> <span style="display: inline-block">plan.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Classic SEO is still the foundation. AEO and GEO build on it, so we run all six together instead of selling them as separate packages.</p></div>
+<div class="pw"><div data-track="" class="pt" style="display: flex; flex-wrap: wrap; gap: 44px 0; align-items: stretch"><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Technical SEO</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Site speed, Core Web Vitals, crawling, indexing and structured data, so search engines and AI tools can read every page that matters.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">On-page SEO &amp; Content</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Titles, headings, internal links and content written around what your buyers actually search for, and the questions they ask.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Local SEO</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Google Business Profile, Maps, reviews and local listings, so you show up when people nearby search for what you do.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Answer Engine Optimisation (AEO)</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Clear, direct answers and FAQ markup that win featured snippets, People Also Ask, AI Overviews and voice search results.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Generative Engine Optimisation (GEO)</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Make your brand the one ChatGPT, Gemini, Perplexity and Claude name and cite, with consistent facts and mentions they trust.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Link Building &amp; Digital PR</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Mentions and links from sites your customers already read, earned with stories and data, never bought in bulk.</p></article><div class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; background: #000000; color: #ffffff; padding: 28px"><p style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.025em">Start with the free audit. We'll show you where you're missing on Google, Maps and AI answers, and what to fix first.</p><a class="bt" href="#contact" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Get a free SEO audit</a></div></div></div>
+</div></section>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Search</span> <span style="display: inline-block">didn't</span> <span style="display: inline-block">go</span> <span style="display: inline-block">away.</span> <span style="display: inline-block">It</span> <span style="display: inline-block">split</span> <span style="display: inline-block">into</span> <span style="display: inline-block">three.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">People still Google. But more and more of them read the AI answer at the top, or ask ChatGPT or Gemini who to buy from, and never see the list of links. If you're not in those answers, you're not in the running.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; margin-bottom: 110px"><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">2.5B+</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">people a month see Google's AI Overviews</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: #a3a3a3">Source: Google, I/O 2026</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">1B+</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">people a week use ChatGPT</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: #a3a3a3">Source: OpenAI, 2026</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">1B+</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">people a month use the Gemini app</p><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: #a3a3a3">Source: Google, Aug 2026</p></div></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 56px 36px"><article data-k="" style="border-top: 1px solid #3d3d3d; padding-top: 22px"><p aria-hidden="true" style="margin: 0 0 40px; font-size: clamp(48px, 5.4vw, 80px); line-height: 0.95; font-weight: 500; letter-spacing: -0.06em">SEO</p><h3 style="margin: 0 0 12px; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em">What is SEO?</h3><p style="margin: 0 0 24px">Search engine optimisation gets your pages to rank in Google's results, so people click through to your site.</p><dl style="margin: 0"><dt style="font-weight: 500">Where it shows</dt><dd style="margin: 2px 0 16px">Google and Bing results, Google Maps</dd><dt style="font-weight: 500">What you win</dt><dd style="margin: 2px 0 16px">A ranking and a click</dd></dl></article><article data-k="" style="border-top: 1px solid #3d3d3d; padding-top: 22px"><p aria-hidden="true" style="margin: 0 0 40px; font-size: clamp(48px, 5.4vw, 80px); line-height: 0.95; font-weight: 500; letter-spacing: -0.06em">AEO</p><h3 style="margin: 0 0 12px; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em">What is AEO?</h3><p style="margin: 0 0 24px">Answer engine optimisation makes your content the direct answer a search engine or assistant shows or reads out, without the searcher scrolling.</p><dl style="margin: 0"><dt style="font-weight: 500">Where it shows</dt><dd style="margin: 2px 0 16px">Featured snippets, People Also Ask, AI Overviews, voice assistants</dd><dt style="font-weight: 500">What you win</dt><dd style="margin: 2px 0 16px">Being the answer</dd></dl></article><article data-k="" style="border-top: 1px solid #3d3d3d; padding-top: 22px"><p aria-hidden="true" style="margin: 0 0 40px; font-size: clamp(48px, 5.4vw, 80px); line-height: 0.95; font-weight: 500; letter-spacing: -0.06em">GEO</p><h3 style="margin: 0 0 12px; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.025em">What is GEO?</h3><p style="margin: 0 0 24px">Generative engine optimisation makes your brand one that AI assistants name, recommend and cite when someone asks who to buy from.</p><dl style="margin: 0"><dt style="font-weight: 500">Where it shows</dt><dd style="margin: 2px 0 16px">ChatGPT, Gemini, Perplexity, Claude, Google AI Mode</dd><dt style="font-weight: 500">What you win</dt><dd style="margin: 2px 0 16px">A mention and a citation</dd></dl></article></div><p style="margin: 72px 0 0; max-width: 900px; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.32; font-weight: 500; letter-spacing: -0.025em">Most agencies still only sell the first one. We plan all three together, because the same work (fast pages, clear answers, consistent facts and trusted mentions) helps you rank on Google and get quoted by AI.</p>
 </section>
-
-<!-- ============ WHY US ============ -->
-<section class="sec sec-tight bc-why" id="why">
-  <div class="sec-in">
-    <div class="sec-head reveal">
-      <span class="label" style="color:#5B2EFF">WHY AMATCHLESS</span>
-      <h2 class="h2">Most SEO agencies sell rankings. We work for <span class="hl-purple">enquiries.</span></h2>
-    </div>
-    <div class="bc-compare reveal">
-      <div class="bc-col bc-them">
-        <p class="bc-col-title">A typical SEO agency</p>
-        <ul><?php foreach ($them as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
-      </div>
-      <div class="bc-col bc-us">
-        <p class="bc-col-title">Amatchless</p>
-        <ul><?php foreach ($us as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
-      </div>
-    </div>
-  </div>
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 data-lock="" style="margin: 0 0 72px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Most</span> <span style="display: inline-block">SEO</span> <span style="display: inline-block">agencies</span> <span style="display: inline-block">sell</span> <span style="display: inline-block">rankings.</span> <span style="display: inline-block">We</span> <span style="display: inline-block">work</span> <span style="display: inline-block">for</span> <span style="display: inline-block">enquiries.</span></h2><div data-join="" class="jn cm" style="display: flex"><div class="ja" style="flex: 1 1 50%; min-width: 0; box-sizing: border-box; background: #e8e8e8; color: #000000; padding: 40px 110px 40px 32px; clip-path: polygon(0 0, 100% 0, calc(100% - 84px) 100%, 0 100%)"><h3 style="margin: 0 0 48px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.05; font-weight: 500; letter-spacing: -0.04em">A typical SEO agency</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.4"><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Reports rankings for keywords nobody buys from</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Ignores AI Overviews, ChatGPT and Gemini</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">The same monthly blog-post package for every client</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Bulk links from sites nobody reads</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Long reports full of jargon</li></ul></div><div class="jb" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; margin-left: -76px; background: #000000; color: #ffffff; padding: 40px 32px 40px 116px; clip-path: polygon(84px 0, 100% 0, 100% 100%, 0 100%)"><h3 style="margin: 0 0 48px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.05; font-weight: 500; letter-spacing: -0.04em">Amatchless</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.4; font-weight: 500"><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Tracks enquiries and sales, not just rankings</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">One plan for Google, Maps and AI answers</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Technical fixes first, then content for the questions your buyers ask</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Mentions on sites your customers actually read</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">A plain update: what we did, what moved, what's next</li></ul></div></div>
 </section>
-
-<!-- ============ PROCESS ============ -->
-<section class="sec sec-ink" id="process">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#3DEBB0">HOW OUR SEO WORKS</span>
-        <h2 class="h2">Four steps from <span style="color:#FF4F9A">invisible</span> to recommended.</h2>
-      </div>
-      <p class="sec-aside">It starts with a free audit, so you see where you stand and what we'd do before you commit to anything.</p>
-    </div>
-    <div class="step-grid">
-      <?php foreach ($steps as [$n, $c, $tag, $title, $text]) : ?>
-      <div class="step reveal">
-        <span class="step-num" style="color:<?php echo esc_attr($c); ?>"><?php echo esc_html($n); ?></span>
-        <span class="step-tag"><?php echo esc_html($tag); ?></span>
-        <h3><?php echo esc_html($title); ?></h3>
-        <p><?php echo esc_html($text); ?></p>
-      </div>
-      <?php endforeach; ?>
-    </div>
-    <div class="btn-row reveal">
-      <a class="btn btn-yellow btn-lg" href="#contact" data-cta="seo-process"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+<section id="process" style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 56px clamp(40px, 6vw, 96px); align-items: flex-start"><div class="sk" style="flex: 1 1 360px; min-width: 0; position: sticky; top: 110px"><h2 data-lock="" style="margin: 0 0 0px; max-width: 520px; font-size: clamp(36px, 4.3vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Four</span> <span style="display: inline-block">steps</span> <span style="display: inline-block">from</span> <span style="display: inline-block">invisible</span> <span style="display: inline-block">to</span> <span style="display: inline-block">recommended.</span></h2><p style="margin: 28px 0 0; max-width: 430px; font-size: 19px; line-height: 1.45">It starts with a free audit, so you see where you stand and what we'd do before you commit to anything.</p></div><div style="flex: 1.5 1 440px; min-width: 0; position: relative; padding-left: clamp(24px, 3vw, 48px)"><div aria-hidden="true" data-line="y" style="position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: currentColor; transform-origin: top"></div><ol style="list-style: none; margin: 0; padding: 0"><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">1</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Free SEO audit</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">We search like your customers do, on Google, Maps and AI assistants, and check the technical health of your site.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">2</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Map the opportunity</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">The keywords, questions and AI prompts worth winning, ranked by how close they are to a sale and how fast we can win them.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">3</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Fix, write, earn</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Technical fixes, on-page work, answer-ready content, structured data, local listings and mentions on trusted sites.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">4</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Track and refine</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Rankings, AI mentions, traffic and enquiries, reviewed with you so we double down on what brings in business.</p></div></li></ol></div></div>
 </section>
-
-<!-- ============ CASE STUDIES ============ -->
-<section class="sec sec-yellow" id="seo-work">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">SEO IN PRACTICE</span>
-        <h2 class="h2">Brands we help get found.</h2>
-      </div>
-      <p class="sec-aside">Search work for clients in India, the US and Canada, from local service businesses to Shark Tank–featured brands.</p>
-    </div>
-    <div class="bc-aud">
-      <?php foreach ($cases as [$slug, $name, $svc, $line]) : $url = amatchless_case_url($slug); ?>
-      <article class="aud reveal">
-        <h3><?php echo esc_html($name); ?></h3>
-        <p><?php echo esc_html($line); ?></p>
-        <div class="chips"><?php foreach (explode(' · ', $svc) as $ch) : ?><span><?php echo esc_html($ch); ?></span><?php endforeach; ?></div>
-        <?php if ($url) : ?><a class="sx-more" href="<?php echo esc_url($url); ?>">Read the <?php echo esc_html($name); ?> case study <span aria-hidden="true">→</span></a><?php endif; ?>
-      </article>
-      <?php endforeach; ?>
-    </div>
-  </div>
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Brands</span> <span style="display: inline-block">we</span> <span style="display: inline-block">help</span> <span style="display: inline-block">get</span> <span style="display: inline-block">found.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Search work for clients in India, the UK, the US, Canada and Australia, from local service businesses to Shark Tank-featured brands.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 56px 36px"><article><div style="height: clamp(240px, 26vw, 380px); overflow: hidden; clip-path: polygon(0 0, 100% 0, calc(100% - 60px) 100%, 0 100%)"><img width="1440" height="714" data-par="" src="<?php amx_asset('images/aleuco-makeup.jpg'); ?>" alt="Hair and makeup by AleuCo" style="width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; transform: scale(1.18)"></div><h3 style="margin: 26px 0 10px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">AleuCo</h3><p style="margin: 0 0 8px; max-width: 520px">A luxury mobile hair and makeup studio in the US with no shopfront. We mapped where competitors showed up on Google, Maps and in AI answers, and closed the gaps.</p><a href="<?php amx_link('/work/aleuco/'); ?>" style="display: inline-block; padding: 9px 0; font-size: 18px; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Read the case study</a></article><article><div style="height: clamp(240px, 26vw, 380px); overflow: hidden; clip-path: polygon(0 0, 100% 0, calc(100% - 60px) 100%, 0 100%)"><img width="1280" height="1276" data-par="" src="<?php amx_asset('images/moment-three-drinks.jpg'); ?>" alt="Moment drinks" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; transform: scale(1.18)"></div><h3 style="margin: 26px 0 10px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Moment</h3><p style="margin: 0 0 8px; max-width: 520px">A Shark Tank-featured functional drinks brand. We built the search foundations and content so people looking for wellness drinks find it.</p><a href="<?php amx_link('/work/moment/'); ?>" style="display: inline-block; padding: 9px 0; font-size: 18px; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Read the case study</a></article></div>
 </section>
-
-<?php get_template_part('template-parts/section', 'testimonials', ['feature' => 'aleuco', 'first' => ['moment']]); ?>
-
-<?php get_template_part('template-parts/section', 'faq', [
-  'faqs'  => amatchless_seo_faqs(),
-  'title' => 'SEO, AEO and GEO questions, answered.',
-]); ?>
-
-<?php get_template_part('template-parts/section', 'contact', [
-  'service' => 'SEO / AEO / GEO',
-  'title'   => 'Get your free <span style="color:#FFE14D">SEO audit.</span>',
-  'lede'    => 'Tell us your website and the searches you want to win. We\'ll check where you show up on Google, Maps and AI answers, and reply within 24 hours to walk you through what we find.',
-  'book'    => false,
-  'form'    => [
-    'title'           => 'Request your free SEO audit',
-    'msg_label'       => 'Your website, and the searches you want to win *',
-    'msg_placeholder' => 'Your website address, the products or services you want to be found for, and the cities or countries you sell in.',
-    'submit'          => 'Get my free SEO audit',
-    'note'            => 'Confidential. No spam. No commitment.',
-  ],
-]); ?>
-
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 style="margin: 0 0 44px; font-size: 20px; line-height: 1.4; font-weight: 500">Don't take our word for it. Take theirs.</h2><blockquote data-words="" style="margin: 0; max-width: 1240px; font-size: clamp(29px, 3.9vw, 58px); line-height: 1.12; font-weight: 500; letter-spacing: -0.04em"><span>“We</span> <span>don't</span> <span>have</span> <span>a</span> <span>salon</span> <span>window</span> <span>anyone</span> <span>walks</span> <span>past.</span> <span>Every</span> <span>booking</span> <span>starts</span> <span>with</span> <span>a</span> <span>search.</span> <span>Amatchless</span> <span>showed</span> <span>us</span> <span>exactly</span> <span>where</span> <span>competitors</span> <span>appeared</span> <span>and</span> <span>we</span> <span>didn't,</span> <span>on</span> <span>Google,</span> <span>on</span> <span>Maps</span> <span>and</span> <span>in</span> <span>AI</span> <span>answers,</span> <span>and</span> <span>they've</span> <span>been</span> <span>closing</span> <span>those</span> <span>gaps</span> <span>month</span> <span>by</span> <span>month.</span> <span>Our</span> <span>brand</span> <span>finally</span> <span>looks</span> <span>as</span> <span>polished</span> <span>as</span> <span>our</span> <span>artists'</span> <span>work.”</span></blockquote><p style="margin: 36px 0 0; font-size: 19px">Founder, AleuCo<br><a href="<?php amx_link('/work/aleuco/'); ?>" style="display: inline-block; padding: 9px 0; font-size: 18px; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Read the case study</a></p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 36px 40px; margin-top: clamp(64px, 8vw, 110px)"><figure style="margin: 0; border-top: 1px solid #3d3d3d; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“A drink built around calm can't win by shouting, and Amatchless got that on the first call. They sharpened our branding, grew our organic search and run our paid ads as one plan, so the people looking for a better kind of drink actually find us.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, Moment</figcaption></figure><figure style="margin: 0; border-top: 1px solid #3d3d3d; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“These guys just don't talk to you with pen and paper, sit with you and understand your emotions.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Namita Sharma, founder of The Golden Months</figcaption></figure><figure style="margin: 0; border-top: 1px solid #3d3d3d; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“Shark Tank got people to know our name. Amatchless made our ads pay for themselves. They test creative properly, track every dollar, and our Meta campaigns now return four times what we put in, so we scale spend with confidence instead of crossing our fingers.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, Bailey's Blossoms</figcaption></figure><figure style="margin: 0; border-top: 1px solid #3d3d3d; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“For years my DMs were full of “where can I buy this?” and all I could say was “coming soon”. Amatchless built Isola around how my followers actually shop, on their phones and straight from Instagram, and they run our social every day. The feed and the store finally feel like one brand.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Saanya Khatter, creator and founder of Isola</figcaption></figure><figure style="margin: 0; border-top: 1px solid #3d3d3d; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“We're 100,000 acres and 100 lakes, open all year, and our old website didn't do any of it justice. Amatchless designed a site that feels like the forest and built a booking system our visitors use to reserve stays and activities in every season.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Marketing lead, Haliburton Forest</figcaption></figure></div>
+</section>
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div class="sk" style="flex: 1 1 340px; min-width: 0; position: sticky; top: 110px"><h2 data-lock="" style="margin: 0 0 0px; max-width: 520px; font-size: clamp(36px, 4.3vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">SEO,</span> <span style="display: inline-block">AEO</span> <span style="display: inline-block">and</span> <span style="display: inline-block">GEO</span> <span style="display: inline-block">questions,</span> <span style="display: inline-block">answered.</span></h2><p style="margin: 28px 0 0; max-width: 400px; font-size: 19px; line-height: 1.45">Still unsure? Send us a note and we'll answer it on the call.</p></div><div style="flex: 1.7 1 440px; min-width: 0; border-bottom: 1px solid #000000"><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>What is the difference between SEO, AEO and GEO?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">SEO (search engine optimisation) gets your pages ranked in Google's results so people click through. AEO (answer engine optimisation) makes your content the direct answer shown in featured snippets, AI Overviews and voice assistants. GEO (generative engine optimisation) makes your brand one that ChatGPT, Gemini and other AI assistants name and cite when someone asks for a recommendation. They build on each other, so we run them as one plan.</p></details><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>What is answer engine optimisation (AEO)?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">AEO is the work of making your content the answer a search engine or assistant gives directly, without the searcher scrolling. It means clear question-and-answer content, well-structured pages and FAQ and other structured data, so you win featured snippets, People Also Ask boxes, AI Overviews and voice search answers.</p></details><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>What is generative engine optimisation (GEO)?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">GEO is the work of getting your brand mentioned and cited in answers from AI assistants like ChatGPT, Gemini, Perplexity and Claude. AI tools recommend brands they can verify, so GEO focuses on consistent facts about your business across the web, content worth quoting, and mentions on sites those tools trust.</p></details><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How long does SEO take to show results?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Technical and local fixes can show movement sooner, while competitive keywords and AI visibility take longer to build. Your free audit tells you where the quick wins are and what to expect for each goal, so you know the timeline before you start.</p></details><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Can you guarantee a #1 ranking or a mention in ChatGPT?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">No, and you should be wary of anyone who does. Google and AI assistants decide what they show. What we can promise is the work that makes you the strongest answer: a technically sound site, content that answers your buyers' questions, and a reputation those systems can verify.</p></details><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How much do your SEO services cost?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">It depends on your site, your market and your goals. Every engagement starts with a free SEO audit, so you see the plan and the price before you commit to anything.</p></details><details class="fq" style="border-top: 1px solid #000000"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Do you work with businesses outside India?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Yes. We are an SEO agency based in Delhi and work with businesses across India, the UK, the US, Canada and Australia, including local SEO for businesses that serve a city or region.</p></details></div></div>
+</section>
+<section id="contact" style="position: relative; background: #000000; color: #ffffff; border-top: 1px solid #3d3d3d; padding: clamp(96px, 11vw, 160px) clamp(20px, 2.8vw, 40px) clamp(84px, 9vw, 120px)">
+<h2 data-lock="" style="margin: 0 0 clamp(48px, 6vw, 88px); max-width: 1240px; font-size: clamp(50px, 9.6vw, 146px); line-height: 0.92; font-weight: 500; letter-spacing: -0.062em; text-wrap: balance"><span style="display: inline-block">Get</span> <span style="display: inline-block">your</span> <span style="display: inline-block">free</span> <span style="display: inline-block">SEO</span> <span style="display: inline-block">audit.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div style="flex: 1 1 340px; min-width: 0"><p style="margin: 0 0 32px; max-width: 470px; font-size: 20px; line-height: 1.48">Tell us your website and the searches you want to win. We'll check where you show up on Google, Maps and AI answers, and reply within 24 hours to walk you through what we find.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="https://calendly.com/amatchless" data-calendly target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">Pick a time for your call</a><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">WhatsApp us</a></div></div><div style="flex: 1.5 1 440px; min-width: 0"><form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px 28px" data-bind-style="display: {{ fd }}" data-on="submit:send"><label style="display: block; font-size: 16px">Your name<input name="name" type="text" autocomplete="name" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Business name, if you have one<input name="company" type="text" autocomplete="organization" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Email<input name="email" type="email" autocomplete="email" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Phone or WhatsApp, optional<input name="phone" type="tel" autocomplete="tel" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Service<select name="service" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; background: #000000"><option>Business discovery and strategy</option><option>Business consultancy</option><option>Custom software and web</option><option>AI automation</option><option selected="">SEO, AEO and GEO</option><option>Google and Meta ads</option><option>Social media management</option><option>Influencer marketing</option><option>Marketplace listings</option><option>Careers, joining the team</option><option>Not sure yet</option></select></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Your website, and the searches you want to win<textarea name="message" rows="3" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; resize: vertical"></textarea></label><div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center"><button class="bt" type="submit" style="border: 0; border-radius: 0; padding: 18px 30px; background: #ffffff; color: #000000; font-size: 17px; font-weight: 500">Get my free SEO audit</button><span style="font-size: 16px; line-height: 1.5">We reply within 24 hours. What you send stays private: <a href="<?php amx_link('/privacy-policy/'); ?>" style="display: inline-block; padding: 7px 0; text-decoration: underline; text-underline-offset: 4px">Privacy policy</a>.</span></div></form>
+<div role="status" aria-live="polite" style="display: none" data-bind-style="display: {{ sd }}"><h3 style="margin: 0 0 18px; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; font-weight: 500; letter-spacing: -0.05em">You're all set.</h3><p style="margin: 0 0 28px; font-size: 20px; line-height: 1.5">We've got your details. Expect to hear from the Amatchless team within 24 hours. In a hurry? Message us on WhatsApp.</p><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Message us on WhatsApp</a></div></div></div>
+</section>
 <?php get_footer(); ?>

@@ -1,271 +1,46 @@
-<?php
-/**
- * /business-consultancy/: the business consultancy service page.
- * Structure follows what the big strategy firms do well (outcome-led headline, named sub-services, a clear method,
- * client proof), with the conversion basics they skip: one primary action repeated (book a call), a form preset to
- * this service, objections answered in an FAQ, and only facts the owner has confirmed.
- * FAQ, Service and Breadcrumb schema for this page are in inc/seo.php; the FAQ copy is amatchless_consultancy_faqs().
- */
-get_header();
-
-$team = get_template_directory_uri() . '/assets/img/team/';
-$ver  = '?ver=' . AMATCHLESS_VERSION;
-
-// What the client walks away with (hero card).
-$deliverables = [
-  'A health check of operations, sales, marketing and tech',
-  'Your biggest bottlenecks and where money leaks',
-  'A 12-month plan ranked by impact, with owners',
-  'The KPIs we agree to measure it by',
-];
-
-// Confirmed proof points only (same facts as the home page).
-$proof = [
-  ['4×',    'Return on ad spend delivered for a client', '#FF4F9A'],
-  ['2',     'Shark Tank–featured brands we work with',   '#5B2EFF'],
-  ['₹100 Cr', 'Company among our clients',               '#0E9F6E'],
-  ['3',     'Countries served: India, US &amp; Canada',  '#FF7A1A'],
-];
-
-// Pain → fix cards: [pain, fix, tone]
-$pains = [
-  ['Growth has stalled and nobody can say why',      'A full business diagnostic',                 'yellow'],
-  ['Every decision still runs through the founder',   'Clear roles, processes and delegation',      'mint'],
-  ['Costs keep rising faster than revenue',           'Cost and process optimisation',              'pink'],
-  ['The plan lives in your head, not on paper',       'A written 12-month strategy with owners',    'mint'],
-  ['Marketing spend with no clear return',            'A go-to-market and channel strategy',        'pink'],
-  ['Too many tools, vendors and spreadsheets',        'A technology roadmap that joins it up',      'yellow'],
-];
-
-// Line icons on a 48×48 grid (same style as the services page).
-$ic = [
-  'strategy'   => '<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5"/><path d="M24 24 L40 8 M34 8 H40 V14"/>',
-  'diagnostic' => '<circle cx="20" cy="20" r="12"/><path d="M29 29 L42 42"/><path d="M14 22 L18 17 L22 20 L27 14"/>',
-  'process'    => '<path d="M38 18 A15 15 0 0 0 10 16"/><path d="M10 8 V16 H18"/><path d="M10 30 A15 15 0 0 0 38 32"/><path d="M38 40 V32 H30"/><path d="M26 15 L20 25 H28 L22 34"/>',
-  'tech'       => '<rect x="5" y="8" width="38" height="32" rx="5"/><path d="M5 16 H43"/><path d="M19 23 L14 28 L19 33 M29 23 L34 28 L29 33"/>',
-  'growth'     => '<path d="M8 40 V30 M18 40 V24 M28 40 V18 M38 40 V12"/><path d="M6 20 L18 12 L26 15 L40 4"/><path d="M33 4 H40 V11"/>',
-  'gtm'        => '<path d="M6 19 V29 H13 L30 38 V10 L13 19 Z"/><path d="M13 29 L16 41 H21 L19 30"/><path d="M36 17 Q40 24 36 31 M41 13 Q47 24 41 35"/>',
-];
-
-// Consulting services: [group, icon, title, text]
-$services = [
-  ['understand', 'strategy',   'Strategic Planning',                    'Where you are, where you want to be in one to three years, and the priorities, budgets and owners to get there.'],
-  ['understand', 'diagnostic', 'Business Diagnostic &amp; Audit',       'A close look at operations, finance, sales and marketing to find where time and money leak, before anything is recommended.'],
-  ['build',      'process',    'Process Optimisation',                  'We map how work really flows, remove bottlenecks and standardise what should run the same way every time.'],
-  ['build',      'tech',       'Digital Transformation Roadmap',        'Which software, AI and automation to adopt, in what order, and what each one should pay back.'],
-  ['grow',       'growth',     'Growth Advisory',                       'New markets, products, pricing and sales strategy, tested against your numbers before you commit money to them.'],
-  ['grow',       'gtm',        'Go-to-Market &amp; Marketing Strategy', 'Positioning, channels and budgets for a launch or the next stage of growth, so every rupee of spend has a job and a target.'],
-];
-$groups = ['understand' => 'STRATEGY', 'build' => 'OPERATIONS', 'grow' => 'GROWTH'];
-
-// Typical consultancy vs Amatchless
-$them = [
-  'Weeks of interviews before you hear anything useful',
-  'A long slide deck, then they leave',
-  'Frameworks built for corporations',
-  'You hire other vendors to carry out the plan',
-  'Success is the report being delivered',
-];
-$us = [
-  'Sharp questions and first ideas on the very first call',
-  'A short plan ranked by impact on revenue and efficiency',
-  'Advice sized for founders and growing companies',
-  'One team that builds the software, automation and marketing',
-  'Success is the KPIs we agree with you up front',
-];
-
-// How an engagement runs: [num, colour, tag, title, text]
-$steps = [
-  ['01', '#5B2EFF', 'DIAGNOSE', 'Listen and audit', 'Interviews, numbers and a look at how work really gets done. We find the pain points before suggesting anything.'],
-  ['02', '#E0307F', 'PLAN',     'Prioritise',       'A clear strategy and roadmap: what to fix, build and market first, ranked by its impact on revenue and efficiency.'],
-  ['03', '#0E9F6E', 'EXECUTE',  'Build it with you', 'Our team implements alongside yours: processes, software, AI, automation and campaigns, all to one plan.'],
-  ['04', '#FF7A1A', 'MEASURE',  'Review and refine', 'We track the KPIs agreed at the start, review progress with you and double down on what works.'],
-];
-
-// Who it's for: [title, text, chips]
-$who = [
-  ['Founders &amp; owner-led businesses', 'You built it on instinct and hard work. Now you need systems, a team that runs without you, and a plan everyone can follow.', ['Delegation', 'Systems', 'Strategy']],
-  ['Growing SMEs', 'Revenue is up but so are costs, tools and confusion. We find the leaks and set up the processes that let you scale profitably.', ['Efficiency', 'Cost control', 'Scale']],
-  ['D2C brands &amp; startups', 'Launching, raising or entering a new market. Get go-to-market, pricing and growth plans tested against real numbers.', ['Go-to-market', 'Pricing', 'Growth']],
-];
-?>
-
-<!-- ============ HERO ============ -->
-<section class="page-head ct-head bc-head">
-  <div class="blob page-blob" aria-hidden="true"></div>
-  <svg class="float2 hide-sm ct-spark" aria-hidden="true" width="64" height="64" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
-  <div class="sec-in ct-head-in">
-    <div class="ct-head-copy">
-      <span class="pill-dark pop"><span class="pulse-dot" aria-hidden="true"></span>BUSINESS CONSULTANCY</span>
-      <h1 class="h1 rise d1 bc-h1">Business consultancy that doesn't stop at <span class="hl-purple">advice.</span></h1>
-      <p class="hero-lede rise d2">Business consultants for founders and growing companies: strategic planning, process optimisation and growth advisory. We find what's holding your business back, give you a clear plan, then help you build it with one team for software, AI and marketing.</p>
-      <div class="btn-row rise d3">
-        <a class="btn btn-pink btn-lg" <?php echo amatchless_calendly_attrs(); ?> data-cta="consultancy-hero">Book a free strategy call <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-white btn-lg" href="#contact">Get a written plan →</a>
-      </div>
-      <p class="bc-micro rise d4"><span>30 minutes</span><span>Zero commitment</span><span>Reply within 24 hours</span></p>
-      <?php get_template_part('template-parts/blog-trustline'); ?>
-    </div>
-
-    <figure class="ct-hotline bc-plan pop d4">
-      <figcaption class="ch-caption">What you walk away with</figcaption>
-      <svg class="ch-sfx" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,4 71,32 101,19 88,48 116,60 88,72 101,101 71,88 60,116 49,88 19,101 32,72 4,60 32,48 19,19 49,32" fill="#FF4F9A" stroke="#0E0B1F" stroke-width="3" stroke-linejoin="round"/><text x="60" y="66" text-anchor="middle">PLAN!</text></svg>
-      <img class="ct-kim bc-bravo" src="<?php echo esc_url($team . 'bravo.svg' . $ver); ?>" width="320" height="300" decoding="async" alt="Cartoon of Bravo, our Sales Director, holding out a plan">
-      <ul class="ch-built bc-deliver">
-        <?php foreach ($deliverables as $d) : ?><li><?php echo esc_html($d); ?></li><?php endforeach; ?>
-      </ul>
-    </figure>
-  </div>
+<?php get_header(); ?>
+<section data-hero="" class="hero" style="position: sticky; top: 0; min-height: clamp(620px, 100vh, 900px); display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: 120px clamp(20px, 2.8vw, 40px) 40px; background: #000000; color: #ffffff; overflow: hidden; isolation: isolate">
+<div class="hv" style="position: absolute; inset: 0"><img width="1600" height="1000" data-still="" src="<?php amx_asset('images/links-3d.jpg'); ?>" alt="Three interlocked metal rings" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%"><canvas data-obj="links" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas></div>
+<div class="hx" style="position: relative;  mix-blend-mode: difference;">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 17px; font-weight: 500; margin-bottom: 14px"><a href="<?php amx_link('/'); ?>" style="padding: 8px 0">Home</a> <span aria-hidden="true">/</span> <a href="<?php amx_link('/services/'); ?>" style="padding: 8px 0">Services</a> <span aria-hidden="true">/</span> <span aria-current="page" style="padding: 8px 0">Business consultancy</span></nav>
+<h1 style="margin: 0; max-width: 9.2em; font-size: clamp(44px, min(6.5vw, 12.4vh), 104px); line-height: 0.95; font-weight: 500; letter-spacing: -0.058em">Business consultancy that doesn't stop at advice.</h1>
+<p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45">Business consultants for founders and growing companies: strategic planning, process optimisation and growth advisory. We find what's holding your business back, give you a clear plan, then help you build it with one team for software, AI and marketing.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 28px"><a class="bt" href="#contact" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Book a free strategy call</a><span style="font-size: 17px">30 minutes, zero commitment, reply within 24 hours</span></div>
 </section>
-
-<!-- ============ PROOF ============ -->
-<section class="bc-proof" aria-label="Results and reach">
-  <ul class="bc-proof-in">
-    <?php foreach ($proof as [$v, $l, $c]) : ?>
-    <li class="proof-stat reveal"><span class="stat-v" style="color:<?php echo esc_attr($c); ?>"><?php echo esc_html($v); ?></span><span><?php echo $l; // static, contains &amp; ?></span></li>
-    <?php endforeach; ?>
-  </ul>
+<div style="position: relative; z-index: 1">
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 data-lock="" style="margin: 0 0 56px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">What</span> <span style="display: inline-block">you</span> <span style="display: inline-block">walk</span> <span style="display: inline-block">away</span> <span style="display: inline-block">with</span></h2><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 36px 32px"><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">A health check of operations, sales, marketing and tech</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">Your biggest bottlenecks and where money leaks</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">A 12-month plan ranked by impact, with owners</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">The KPIs we agree to measure it by</li></ul>
 </section>
-
-<!-- ============ PAIN → FIX ============ -->
-<section class="sec pain-sec" id="signs">
-  <div class="blob pain-blob" aria-hidden="true"></div>
-  <svg class="spin hide-sm pain-star" aria-hidden="true" width="96" height="96" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#FF4F9A">SOUND FAMILIAR?</span>
-        <h2 class="h2">Six signs your business needs a <span class="mark-yellow">business consultant.</span></h2>
-      </div>
-      <p class="sec-aside">Most growing companies hit the same walls. A good consultant spots them early, puts a number on what they cost you and shows the way through.</p>
-    </div>
-    <div class="pain-grid">
-      <?php foreach ($pains as $i => [$pain, $fix, $tone]) : ?>
-      <div class="pain pain-<?php echo esc_attr($tone); ?> reveal">
-        <div class="pain-top">
-          <span class="pain-label">SIGN <?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
-          <p class="pain-text"><?php echo esc_html($pain); ?></p>
-        </div>
-        <div class="pain-fix">
-          <span class="pain-fix-label">WHAT WE DO</span>
-          <p><?php echo esc_html($fix); ?></p>
-          <span class="pain-arrow" aria-hidden="true">→</span>
-        </div>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
+<div style="background: #ffffff; color: #000000; border-top: 1px solid #000000; border-bottom: 1px solid #000000; overflow: hidden; padding: 26px 0"><p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0">Trusted by Isola, AleuCo, Bailey's Blossoms, Moment, Haliburton Forest, The Golden Months, Cheesecake &amp; Co., AURRA London, Laptop Experts, Khilonaa, Suman Didi, Vihan Sales</p><div data-marq="" aria-hidden="true" style="display: flex; width: max-content; white-space: nowrap; font-size: clamp(34px, 4.6vw, 66px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em"><span style="padding-right: 0.55em">Isola</span><span style="padding-right: 0.55em">AleuCo</span><span style="padding-right: 0.55em">Bailey's Blossoms</span><span style="padding-right: 0.55em">Moment</span><span style="padding-right: 0.55em">Haliburton Forest</span><span style="padding-right: 0.55em">The Golden Months</span><span style="padding-right: 0.55em">Cheesecake &amp; Co.</span><span style="padding-right: 0.55em">AURRA London</span><span style="padding-right: 0.55em">Laptop Experts</span><span style="padding-right: 0.55em">Khilonaa</span><span style="padding-right: 0.55em">Suman Didi</span><span style="padding-right: 0.55em">Vihan Sales</span><span style="padding-right: 0.55em">Isola</span><span style="padding-right: 0.55em">AleuCo</span><span style="padding-right: 0.55em">Bailey's Blossoms</span><span style="padding-right: 0.55em">Moment</span><span style="padding-right: 0.55em">Haliburton Forest</span><span style="padding-right: 0.55em">The Golden Months</span><span style="padding-right: 0.55em">Cheesecake &amp; Co.</span><span style="padding-right: 0.55em">AURRA London</span><span style="padding-right: 0.55em">Laptop Experts</span><span style="padding-right: 0.55em">Khilonaa</span><span style="padding-right: 0.55em">Suman Didi</span><span style="padding-right: 0.55em">Vihan Sales</span></div></div>
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(64px, 7vw, 100px) clamp(20px, 2.8vw, 40px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; margin-bottom: 0px"><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">4×</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Return on ad spend delivered for a client</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">3</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Shark Tank-featured brands we work with</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">₹100 Cr</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Company among our clients</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">5</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Countries served: India, UK, US, Canada and Australia</p></div></div>
 </section>
-
-<!-- ============ CONSULTING SERVICES ============ -->
-<section class="sec sx" id="consulting-services">
-  <div class="blob sx-blob" aria-hidden="true"></div>
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">OUR CONSULTING SERVICES</span>
-        <h2 class="h2">Business consulting services, from <span class="mark-yellow">strategy</span> to execution.</h2>
-      </div>
-      <p class="sec-aside">Pick one area or bring us the whole business. Every engagement starts with understanding how you work today.</p>
-    </div>
-
-    <div class="sx-grid bc-grid">
-      <?php foreach ($services as $i => [$grp, $icon, $title, $text]) : ?>
-      <article class="sx-card sx-<?php echo $grp; ?> reveal">
-        <span class="sx-num" aria-hidden="true"><?php echo sprintf('%02d', $i + 1); ?></span>
-        <span class="sx-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><?php echo $ic[$icon]; ?></svg></span>
-        <div class="sx-body">
-          <span class="sx-tag"><?php echo $groups[$grp]; ?></span>
-          <h3><?php echo $title; ?></h3>
-          <p><?php echo esc_html($text); ?></p>
-        </div>
-      </article>
-      <?php endforeach; ?>
-
-      <aside class="sx-card sx-cta bc-cta-card reveal">
-        <span class="sx-tag">NOT SURE WHERE TO START?</span>
-        <h3>Most clients start with a business diagnostic. Tell us what's slowing you down and we'll point to the first move.</h3>
-        <a class="btn btn-yellow" <?php echo amatchless_calendly_attrs(); ?> data-cta="consultancy-services">Book a free strategy call <span aria-hidden="true">↗</span></a>
-      </aside>
-    </div>
-  </div>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Six</span> <span style="display: inline-block">signs</span> <span style="display: inline-block">your</span> <span style="display: inline-block">business</span> <span style="display: inline-block">needs</span> <span style="display: inline-block">a</span> <span style="display: inline-block">business</span> <span style="display: inline-block">consultant.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Most growing companies hit the same walls. A good consultant spots them early, puts a number on what they cost you and shows the way through.</p></div><div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Growth has stalled and nobody can say why</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>A full business diagnostic</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Every decision still runs through the founder</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Clear roles, processes and delegation</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Costs keep rising faster than revenue</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Cost and process optimisation</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>The plan lives in your head, not on paper</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>A written 12-month strategy with owners</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Marketing spend with no clear return</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>A go-to-market and channel strategy</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Too many tools, vendors and spreadsheets</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>A technology roadmap that joins it up</div></div></div>
 </section>
-
-<!-- ============ WHY US ============ -->
-<section class="sec sec-tight bc-why" id="why">
-  <div class="sec-in">
-    <div class="sec-head reveal">
-      <span class="label" style="color:#5B2EFF">WHY AMATCHLESS</span>
-      <h2 class="h2">Most consultants hand you a report. We help you <span class="hl-purple">build it.</span></h2>
-    </div>
-    <div class="bc-compare reveal">
-      <div class="bc-col bc-them">
-        <p class="bc-col-title">A typical consultancy</p>
-        <ul><?php foreach ($them as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
-      </div>
-      <div class="bc-col bc-us">
-        <p class="bc-col-title">Amatchless</p>
-        <ul><?php foreach ($us as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
-      </div>
-    </div>
-  </div>
+<section data-pin="" class="pin" style="position: relative; background: #ffffff; color: #000000"><div class="pb" style="box-sizing: border-box; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 64px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Business</span> <span style="display: inline-block">consulting</span> <span style="display: inline-block">services,</span> <span style="display: inline-block">from</span> <span style="display: inline-block">strategy</span> <span style="display: inline-block">to</span> <span style="display: inline-block">execution.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Pick one area or bring us the whole business. Every engagement starts with understanding how you work today.</p></div>
+<div class="pw"><div data-track="" class="pt" style="display: flex; flex-wrap: wrap; gap: 44px 0; align-items: stretch"><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Strategic Planning</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Where you are, where you want to be in one to three years, and the priorities, budgets and owners to get there.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Business Diagnostic &amp; Audit</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">A close look at operations, finance, sales and marketing to find where time and money leak, before anything is recommended.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Process Optimisation</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">We map how work really flows, remove bottlenecks and standardise what should run the same way every time.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Digital Transformation Roadmap</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Which software, AI and automation to adopt, in what order, and what each one should pay back.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Growth Advisory</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">New markets, products, pricing and sales strategy, tested against your numbers before you commit money to them.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Go-to-Market &amp; Marketing Strategy</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Positioning, channels and budgets for a launch or the next stage of growth, so every rupee of spend has a job and a target.</p></article><div class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; background: #000000; color: #ffffff; padding: 28px"><p style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.025em">Most clients start with a business diagnostic. Tell us what's slowing you down and we'll point to the first move.</p><a class="bt" href="#contact" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Book a free strategy call</a></div></div></div>
+</div></section>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 data-lock="" style="margin: 0 0 72px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Most</span> <span style="display: inline-block">consultants</span> <span style="display: inline-block">hand</span> <span style="display: inline-block">you</span> <span style="display: inline-block">a</span> <span style="display: inline-block">report.</span> <span style="display: inline-block">We</span> <span style="display: inline-block">help</span> <span style="display: inline-block">you</span> <span style="display: inline-block">build</span> <span style="display: inline-block">it.</span></h2><div data-join="" class="jn cm" style="display: flex"><div class="ja" style="flex: 1 1 50%; min-width: 0; box-sizing: border-box; background: #262626; color: #ffffff; padding: 40px 110px 40px 32px; clip-path: polygon(0 0, 100% 0, calc(100% - 84px) 100%, 0 100%)"><h3 style="margin: 0 0 48px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.05; font-weight: 500; letter-spacing: -0.04em">A typical consultancy</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.4"><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Weeks of interviews before you hear anything useful</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">A long slide deck, then they leave</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Frameworks built for corporations</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">You hire other vendors to carry out the plan</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Success is the report being delivered</li></ul></div><div class="jb" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; margin-left: -76px; background: #ffffff; color: #000000; padding: 40px 32px 40px 116px; clip-path: polygon(84px 0, 100% 0, 100% 100%, 0 100%)"><h3 style="margin: 0 0 48px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.05; font-weight: 500; letter-spacing: -0.04em">Amatchless</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.4; font-weight: 500"><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Sharp questions and first ideas on the very first call</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">A short plan ranked by impact on revenue and efficiency</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Advice sized for founders and growing companies</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">One team that builds the software, automation and marketing</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Success is the KPIs we agree with you up front</li></ul></div></div>
 </section>
-
-<!-- ============ PROCESS ============ -->
-<section class="sec sec-ink" id="process">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#3DEBB0">HOW BUSINESS CONSULTING WORKS WITH US</span>
-        <h2 class="h2">Four steps from <span style="color:#FF4F9A">pain points</span> to measurable results.</h2>
-      </div>
-      <p class="sec-aside">You see the plan and the price before you commit to anything. After that, one team owns the result with you.</p>
-    </div>
-    <div class="step-grid">
-      <?php foreach ($steps as [$n, $c, $tag, $title, $text]) : ?>
-      <div class="step reveal">
-        <span class="step-num" style="color:<?php echo esc_attr($c); ?>"><?php echo esc_html($n); ?></span>
-        <span class="step-tag"><?php echo esc_html($tag); ?></span>
-        <h3><?php echo esc_html($title); ?></h3>
-        <p><?php echo esc_html($text); ?></p>
-      </div>
-      <?php endforeach; ?>
-    </div>
-    <div class="btn-row reveal">
-      <a class="btn btn-yellow btn-lg" <?php echo amatchless_calendly_attrs(); ?> data-cta="consultancy-process">Start with a free strategy call <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
+<section id="process" style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 56px clamp(40px, 6vw, 96px); align-items: flex-start"><div class="sk" style="flex: 1 1 360px; min-width: 0; position: sticky; top: 110px"><h2 data-lock="" style="margin: 0 0 0px; max-width: 520px; font-size: clamp(36px, 4.3vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Four</span> <span style="display: inline-block">steps</span> <span style="display: inline-block">from</span> <span style="display: inline-block">pain</span> <span style="display: inline-block">points</span> <span style="display: inline-block">to</span> <span style="display: inline-block">measurable</span> <span style="display: inline-block">results.</span></h2><p style="margin: 28px 0 0; max-width: 430px; font-size: 19px; line-height: 1.45">You see the plan and the price before you commit to anything. After that, one team owns the result with you.</p></div><div style="flex: 1.5 1 440px; min-width: 0; position: relative; padding-left: clamp(24px, 3vw, 48px)"><div aria-hidden="true" data-line="y" style="position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: currentColor; transform-origin: top"></div><ol style="list-style: none; margin: 0; padding: 0"><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">1</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Listen and audit</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Interviews, numbers and a look at how work really gets done. We find the pain points before suggesting anything.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">2</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Prioritise</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">A clear strategy and roadmap: what to fix, build and market first, ranked by its impact on revenue and efficiency.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">3</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Build it with you</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Our team implements alongside yours: processes, software, AI, automation and campaigns, all to one plan.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">4</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Review and refine</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">We track the KPIs agreed at the start, review progress with you and double down on what works.</p></div></li></ol></div></div>
 </section>
-
-<!-- ============ WHO IT'S FOR ============ -->
-<section class="sec sec-yellow" id="who">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">WHO WE ADVISE</span>
-        <h2 class="h2">Consulting for founders and growing businesses, not just corporations.</h2>
-      </div>
-      <p class="sec-aside">Big-firm thinking without the big-firm overhead. You work directly with senior people, in India, the US and Canada.</p>
-    </div>
-    <div class="bc-aud">
-      <?php foreach ($who as [$title, $text, $chips]) : ?>
-      <article class="aud reveal">
-        <h3><?php echo $title; // static, contains &amp; ?></h3>
-        <p><?php echo esc_html($text); ?></p>
-        <div class="chips"><?php foreach ($chips as $ch) : ?><span><?php echo esc_html($ch); ?></span><?php endforeach; ?></div>
-      </article>
-      <?php endforeach; ?>
-    </div>
-  </div>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Consulting</span> <span style="display: inline-block">for</span> <span style="display: inline-block">founders</span> <span style="display: inline-block">and</span> <span style="display: inline-block">growing</span> <span style="display: inline-block">businesses,</span> <span style="display: inline-block">not</span> <span style="display: inline-block">just</span> <span style="display: inline-block">corporations.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Big-firm thinking without the big-firm overhead. You work directly with senior people, in India, the UK, the US, Canada and Australia.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 56px 36px"><article style="border-top: 1px solid #3d3d3d; padding-top: 24px"><h3 style="margin: 0 0 56px; font-size: clamp(32px, 3.3vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Founders &amp; owner-led businesses</h3><p style="margin: 0 0 18px; font-size: 19px">You built it on instinct and hard work. Now you need systems, a team that runs without you, and a plan everyone can follow.</p><p style="margin: 0; font-weight: 500">Delegation, Systems, Strategy</p></article><article style="border-top: 1px solid #3d3d3d; padding-top: 24px"><h3 style="margin: 0 0 56px; font-size: clamp(32px, 3.3vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Growing SMEs</h3><p style="margin: 0 0 18px; font-size: 19px">Revenue is up but so are costs, tools and confusion. We find the leaks and set up the processes that let you scale profitably.</p><p style="margin: 0; font-weight: 500">Efficiency, Cost control, Scale</p></article><article style="border-top: 1px solid #3d3d3d; padding-top: 24px"><h3 style="margin: 0 0 56px; font-size: clamp(32px, 3.3vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">D2C brands &amp; startups</h3><p style="margin: 0 0 18px; font-size: 19px">Launching, raising or entering a new market. Get go-to-market, pricing and growth plans tested against real numbers.</p><p style="margin: 0; font-weight: 500">Go-to-market, Pricing, Growth</p></article></div>
 </section>
-
-<?php get_template_part('template-parts/section', 'testimonials'); ?>
-
-<?php get_template_part('template-parts/section', 'faq', [
-  'faqs'  => amatchless_consultancy_faqs(),
-  'title' => 'Business consultancy questions, answered.',
-]); ?>
-
-<?php get_template_part('template-parts/section', 'contact', ['service' => 'Business consultancy']); ?>
-
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 style="margin: 0 0 44px; font-size: 20px; line-height: 1.4; font-weight: 500">Don't take our word for it. Take theirs.</h2><blockquote data-words="" style="margin: 0; max-width: 1240px; font-size: clamp(34px, 6vw, 88px); line-height: 1.12; font-weight: 500; letter-spacing: -0.04em"><span>“These</span> <span>guys</span> <span>just</span> <span>don't</span> <span>talk</span> <span>to</span> <span>you</span> <span>with</span> <span>pen</span> <span>and</span> <span>paper,</span> <span>sit</span> <span>with</span> <span>you</span> <span>and</span> <span>understand</span> <span>your</span> <span>emotions.”</span></blockquote><p style="margin: 36px 0 0; font-size: 19px">Namita Sharma, founder of The Golden Months<br><a href="<?php amx_link('/work/the-golden-months/'); ?>" style="display: inline-block; padding: 9px 0; font-size: 18px; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Read the case study</a></p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 36px 40px; margin-top: clamp(64px, 8vw, 110px)"><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“Shark Tank got people to know our name. Amatchless made our ads pay for themselves. They test creative properly, track every dollar, and our Meta campaigns now return four times what we put in, so we scale spend with confidence instead of crossing our fingers.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, Bailey's Blossoms</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“For years my DMs were full of “where can I buy this?” and all I could say was “coming soon”. Amatchless built Isola around how my followers actually shop, on their phones and straight from Instagram, and they run our social every day. The feed and the store finally feel like one brand.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Saanya Khatter, creator and founder of Isola</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“A drink built around calm can't win by shouting, and Amatchless got that on the first call. They sharpened our branding, grew our organic search and run our paid ads as one plan, so the people looking for a better kind of drink actually find us.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, Moment</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“We don't have a salon window anyone walks past. Every booking starts with a search. Amatchless showed us exactly where competitors appeared and we didn't, on Google, on Maps and in AI answers, and they've been closing those gaps month by month. Our brand finally looks as polished as our artists' work.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, AleuCo</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“We're 100,000 acres and 100 lakes, open all year, and our old website didn't do any of it justice. Amatchless designed a site that feels like the forest and built a booking system our visitors use to reserve stays and activities in every season.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Marketing lead, Haliburton Forest</figcaption></figure></div>
+</section>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div class="sk" style="flex: 1 1 340px; min-width: 0; position: sticky; top: 110px"><h2 data-lock="" style="margin: 0 0 0px; max-width: 520px; font-size: clamp(36px, 4.3vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Business</span> <span style="display: inline-block">consultancy</span> <span style="display: inline-block">questions,</span> <span style="display: inline-block">answered.</span></h2><p style="margin: 28px 0 0; max-width: 400px; font-size: 19px; line-height: 1.45">Still unsure? Send us a note and we'll answer it on the call.</p></div><div style="flex: 1.7 1 440px; min-width: 0; border-bottom: 1px solid #3d3d3d"><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>What does a business consultant do?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">A business consultant looks at how your company runs today, finds what is holding back growth or wasting time and money, and gives you a clear plan to fix it. At Amatchless we also help carry out that plan, from new processes and software to automation and marketing.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How much does business consultancy cost?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">It depends on the scope. We scope every engagement after a free 30-minute discovery call, so you see the plan and the price before you commit to anything.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How long does a consulting engagement take?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">It depends on what we are solving. On the discovery call we agree the scope, the timeline and the KPIs we will measure, so you know what to expect from day one.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Do you only advise, or do you also implement?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Both. Most consultancies stop at the recommendation. Our team builds the custom software, AI, automations and marketing campaigns the plan calls for, so nothing is lost between strategy and execution.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Do you work with small businesses and startups?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Yes. We work with founders, creators, D2C brands and established companies, including a ₹100 Cr business. The advice is sized for where your business is today.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Can you work with us if we are not in Delhi?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Yes. We are based in Delhi and work with businesses across India, the UK, the US, Canada and Australia. Calls and workshops run online, so distance is never a problem.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Is what we share with you kept confidential?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Yes. We agree confidentiality, ownership and data handling in writing before any work starts.</p></details></div></div>
+</section>
+<section id="contact" style="position: relative; background: #000000; color: #ffffff; border-top: 1px solid #3d3d3d; padding: clamp(96px, 11vw, 160px) clamp(20px, 2.8vw, 40px) clamp(84px, 9vw, 120px)">
+<h2 data-lock="" style="margin: 0 0 clamp(48px, 6vw, 88px); max-width: 1240px; font-size: clamp(50px, 9.6vw, 146px); line-height: 0.92; font-weight: 500; letter-spacing: -0.062em; text-wrap: balance"><span style="display: inline-block">Let's</span> <span style="display: inline-block">make</span> <span style="display: inline-block">your</span> <span style="display: inline-block">business</span> <span style="display: inline-block">matchless.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div style="flex: 1 1 340px; min-width: 0"><p style="margin: 0 0 32px; max-width: 470px; font-size: 20px; line-height: 1.48">Tell us what's slowing you down and where you want to be in twelve months. Pick a 30-minute slot on our calendar, or send us a message and we'll reply within 24 hours.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="https://calendly.com/amatchless" data-calendly target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">Pick a time for your call</a><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">WhatsApp us</a></div></div><div style="flex: 1.5 1 440px; min-width: 0"><form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px 28px" data-bind-style="display: {{ fd }}" data-on="submit:send"><label style="display: block; font-size: 16px">Your name<input name="name" type="text" autocomplete="name" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Business name, if you have one<input name="company" type="text" autocomplete="organization" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Email<input name="email" type="email" autocomplete="email" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Phone or WhatsApp, optional<input name="phone" type="tel" autocomplete="tel" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Service<select name="service" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; background: #000000"><option>Business discovery and strategy</option><option selected="">Business consultancy</option><option>Custom software and web</option><option>AI automation</option><option>SEO, AEO and GEO</option><option>Google and Meta ads</option><option>Social media management</option><option>Influencer marketing</option><option>Marketplace listings</option><option>Careers, joining the team</option><option>Not sure yet</option></select></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">What's slowing your business down?<textarea name="message" rows="3" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; resize: vertical"></textarea></label><div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center"><button class="bt" type="submit" style="border: 0; border-radius: 0; padding: 18px 30px; background: #ffffff; color: #000000; font-size: 17px; font-weight: 500">Send my message</button><span style="font-size: 16px; line-height: 1.5">We reply within 24 hours. What you send stays private: <a href="<?php amx_link('/privacy-policy/'); ?>" style="display: inline-block; padding: 7px 0; text-decoration: underline; text-underline-offset: 4px">Privacy policy</a>.</span></div></form>
+<div role="status" aria-live="polite" style="display: none" data-bind-style="display: {{ sd }}"><h3 style="margin: 0 0 18px; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; font-weight: 500; letter-spacing: -0.05em">You're all set.</h3><p style="margin: 0 0 28px; font-size: 20px; line-height: 1.5">We've got your details. Expect to hear from the Amatchless team within 24 hours. In a hurry? Message us on WhatsApp.</p><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Message us on WhatsApp</a></div></div></div>
+</section>
 <?php get_footer(); ?>

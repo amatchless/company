@@ -72,35 +72,38 @@ function amatchless_hidden_post_ids() {
     return $hello ? [$hello->ID] : [];
 }
 
-// Blog and archive lists: 10 per page (a wide lead card plus a 3 × 3 grid).
+// Blog and archive lists. /blog/ lists every post (the design filters them by category on the page);
+// category, tag, author and date lists show 20 per page.
 function amatchless_blog_query($q) {
     if (is_admin() || !$q->is_main_query()) return;
     if ($q->is_home() || $q->is_category() || $q->is_tag() || $q->is_author() || $q->is_date()) {
-        $q->set('posts_per_page', 10);
+        $q->set('posts_per_page', $q->is_home() ? -1 : 20);
         $q->set('post__not_in', amatchless_hidden_post_ids());
     }
 }
 add_action('pre_get_posts', 'amatchless_blog_query');
 
+// The /blog/ filter button a category belongs to (blog.js: 1 SEO, 2 Paid ads, 3 Content marketing,
+// 4 Automation, 5 Branding). Posts in any other category show under "All articles" only.
+function amx_blog_filter($slug) {
+    return ['seo' => 1, 'paid-ads' => 2, 'content-marketing' => 3, 'automation' => 4, 'branding' => 5][$slug] ?? 0;
+}
+
+// Older / newer links under a list, in the design's button style.
+function amx_pagination() {
+    $prev = get_previous_posts_link('Newer articles');
+    $next = get_next_posts_link('Older articles');
+    if (!$prev && !$next) return;
+    echo '<nav class="amx-pages" aria-label="More articles">' . $prev . $next . '</nav>';
+}
+
+// Archive headings without the "Category:" / "Tag:" prefix.
+add_filter('get_the_archive_title_prefix', '__return_empty_string');
+
 // Reading time for the current post.
 function amatchless_read_time() {
     $words = str_word_count(wp_strip_all_tags(get_the_content()));
     return max(1, (int) ceil($words / 220)) . ' min read';
-}
-
-// Category chips for the blog list: All plus every category with posts.
-function amatchless_category_chips() {
-    $cats = get_categories(['hide_empty' => true]);
-    if (count($cats) < 2) return;
-    $current = is_category() ? get_queried_object_id() : 0;
-    $all     = amatchless_blog_url() ?: home_url('/');
-    echo '<nav class="chips" aria-label="Categories">';
-    echo '<a class="chip' . ($current ? '' : ' is-on') . '" href="' . esc_url($all) . '"' . ($current ? '' : ' aria-current="page"') . '>All</a>';
-    foreach ($cats as $c) {
-        $on = $c->term_id === $current;
-        echo '<a class="chip' . ($on ? ' is-on' : '') . '" href="' . esc_url(get_category_link($c)) . '"' . ($on ? ' aria-current="page"' : '') . '>' . esc_html($c->name) . '</a>';
-    }
-    echo '</nav>';
 }
 
 /* ── Editor: brand fonts and colours inside the post editor ─── */

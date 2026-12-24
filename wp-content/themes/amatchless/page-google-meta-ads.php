@@ -1,304 +1,46 @@
-<?php
-/**
- * /google-meta-ads/: the Google Ads and Meta Ads (PPC) service page.
- * Structure follows what the leading PPC agencies do well (KlientBoost, Disruptive Advertising, Single Grain, Tinuiti,
- * WordStream): an outcome-led headline about return, not clicks; proof up front; named campaign types; a clear
- * "why us" comparison; and one free, low-risk offer (the ads audit) repeated as the only call to action.
- * Every CTA scrolls to the enquiry form, which is preset to "Ads management (Google & Meta)".
- * Only facts the owner has confirmed are used as proof (4× ROAS is Bailey's Blossoms on Meta ads).
- * FAQ and Service schema for this page are in inc/seo.php (amatchless_service_page_schema); the FAQ copy is amatchless_ads_faqs() in functions.php.
- */
-get_header();
-
-$team = get_template_directory_uri() . '/assets/img/team/';
-$ver  = '?ver=' . AMATCHLESS_VERSION;
-$cta  = 'Get a free ads audit';
-
-// What the free audit covers (hero card).
-$audit = [
-  'Where your budget is wasted: search terms, placements, audiences',
-  'Whether your tracking counts real sales and leads',
-  'Your ads and landing pages, scored for conversion',
-  'A ranked fix list and a realistic ROAS target',
-];
-
-// Confirmed proof points only (same facts as the home page).
-$proof = [
-  ['4×',      'Return on ad spend from Meta ads for a client', '#FF4F9A'],
-  ['2',       'Shark Tank–featured brands we work with',       '#5B2EFF'],
-  ['₹100 Cr', 'Company among our clients',                     '#0E9F6E'],
-  ['3',       'Countries served: India, US &amp; Canada',      '#FF7A1A'],
-];
-
-// Signs you're wasting ad spend → what we do: [sign, fix, tone]
-$pains = [
-  ["You can't say what a sale or lead costs you",  'Conversion tracking that counts real revenue',    'yellow'],
-  ["Clicks keep rising but sales don't",           'Search terms, audiences and placements cleaned up', 'mint'],
-  ['Boosting posts and hoping for the best',       'Full-funnel Meta campaigns with a clear goal',     'pink'],
-  ['The same ad creative has run for months',      'New creative tested every month',                  'mint'],
-  ['Every ad sends people to your home page',      'Landing pages built for each campaign',            'pink'],
-  ['Reports full of impressions and CTR',          'Reporting on ROAS, cost per lead and revenue',     'yellow'],
-];
-
-// Line icons on a 48×48 grid (same style as the services page).
-$ic = [
-  'search'   => '<circle cx="20" cy="20" r="12"/><path d="M29 29 L42 42"/><path d="M14 20 H26"/>',
-  'shopping' => '<path d="M6 8 H12 L17 32 H38 L42 15 H14"/><circle cx="19" cy="40" r="3"/><circle cx="35" cy="40" r="3"/>',
-  'display'  => '<rect x="5" y="8" width="38" height="28" rx="5"/><path d="M17 42 H31 M24 36 V42"/><path d="M12 28 L19 20 L25 25 L36 15"/>',
-  'youtube'  => '<rect x="4" y="10" width="40" height="28" rx="9"/><path d="M20 17 L31 24 L20 31 Z"/>',
-  'meta'     => '<path d="M6 30 C6 18, 12 12, 17 12 C24 12, 28 34, 34 34 C39 34, 42 30, 42 24 C42 17, 38 12, 33 12 C26 12, 22 34, 14 34 C9 34, 6 32, 6 30 Z"/>',
-  'retarget' => '<path d="M38 18 A15 15 0 0 0 10 16"/><path d="M10 8 V16 H18"/><path d="M10 30 A15 15 0 0 0 38 32"/><path d="M38 40 V32 H30"/><circle cx="24" cy="24" r="4"/>',
-  'landing'  => '<rect x="6" y="6" width="36" height="36" rx="5"/><path d="M6 15 H42"/><path d="M13 23 H35 M13 29 H27"/><rect x="13" y="33" width="12" height="4" rx="2"/>',
-];
-
-// Campaign types: [group, icon, title, text]
-$services = [
-  ['google',  'search',   'Google Search Ads',                      'Show up the moment buyers search for what you sell. Tight keyword themes, negative keywords and ad copy written for intent, so you pay for buyers, not browsers.'],
-  ['google',  'shopping', 'Google Shopping &amp; Performance Max',   'Your products with price and photo at the top of Google. Clean product feeds and campaigns split by margin, so the best sellers get the budget.'],
-  ['google',  'display',  'Google Display Ads',                      'Banner and responsive ads across millions of sites and apps, aimed at audiences that match your customers, to build demand you can capture later.'],
-  ['google',  'youtube',  'YouTube Ads',                             'Short video ads that introduce the brand and drive action, targeted by interest, search history and your own customer lists.'],
-  ['meta',    'meta',     'Meta Ads (Facebook &amp; Instagram)',     'Feed, Reels and Stories campaigns built for sales and leads, with Pixel and Conversions API tracking and new creative tested every month.'],
-  ['meta',    'retarget', 'Remarketing',                             'Bring back visitors, cart abandoners and past buyers on Google and Meta with the right message for where they stopped.'],
-  ['convert', 'landing',  'Landing Page Optimisation',               'Fast, focused pages built for each campaign, then A/B tested, so more of the clicks you pay for turn into customers.'],
-];
-$groups = ['google' => 'GOOGLE ADS', 'meta' => 'META ADS', 'convert' => 'CONVERSION'];
-$card   = ['google' => 'build', 'meta' => 'grow', 'convert' => 'understand']; // card colours: mint, pink, yellow
-
-// The full funnel we own: [step, text]
-$funnel = [
-  ['Ads',          'Google and Meta campaigns aimed at buyers'],
-  ['Landing page', 'Built for the ad, tested to convert'],
-  ['Tracking',     'Pixel, Conversions API and Google tag'],
-  ['Revenue',      'ROAS and cost per lead, reported monthly'],
-];
-
-// Typical ads agency vs Amatchless
-$them = [
-  'Manages the ad account and nothing else',
-  'Sends your paid clicks to the home page',
-  'Trusts whatever the platform reports',
-  'Runs the same creative until it dies',
-  'Reports clicks, impressions and CTR',
-];
-$us = [
-  'Runs ads, landing pages and tracking as one system',
-  'Builds a landing page for every campaign',
-  'Checks conversions against your real sales and leads',
-  'Tests new creative every month and scales the winners',
-  'Reports ROAS, cost per lead and revenue in plain language',
-];
-
-// How we work: [num, colour, tag, title, text]
-$steps = [
-  ['01', '#5B2EFF', 'AUDIT',   'Free ads audit',      'We go through your accounts, tracking, creative and landing pages and show you where spend is leaking. No cost, no commitment.'],
-  ['02', '#E0307F', 'BUILD',   'Fix the foundations', 'Tracking you can trust, a clean campaign structure, fresh creative and landing pages that match each ad.'],
-  ['03', '#0E9F6E', 'LAUNCH',  'Launch and test',     'Campaigns go live on Google and Meta with clear tests on audiences, offers and creative, watched every week.'],
-  ['04', '#FF7A1A', 'SCALE',   'Scale what pays back', 'Budget moves to the campaigns with the best return. You get a monthly report on ROAS, cost per lead and revenue.'],
-];
-
-// Who it's for: [title, text, chips]
-$who = [
-  ['D2C &amp; e-commerce brands', 'Sell more online at a profit. Shopping, Performance Max and Meta catalogue campaigns, tracked to the order.', ['ROAS', 'Shopping', 'Meta catalogue']],
-  ['Local &amp; service businesses', 'Fill the calendar with real enquiries. Search ads for buying-intent keywords, lead forms and calls, tracked to the lead.', ['Leads', 'Search', 'Cost per lead']],
-  ['Founders &amp; creators launching', 'Launch a product or brand with paid reach behind it. YouTube and Meta to build an audience, remarketing to convert it.', ['Launch', 'Video', 'Remarketing']],
-];
-?>
-
-<!-- ============ HERO ============ -->
-<section class="page-head ct-head bc-head">
-  <div class="blob page-blob" aria-hidden="true"></div>
-  <svg class="float2 hide-sm ct-spark" aria-hidden="true" width="64" height="64" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
-  <div class="sec-in ct-head-in">
-    <div class="ct-head-copy">
-      <span class="pill-dark pop"><span class="pulse-dot" aria-hidden="true"></span>PERFORMANCE MARKETING AGENCY</span>
-      <h1 class="h1 rise d1 bc-h1 ads-h1">Google &amp; Meta ads that <span class="hl-purple">pay for themselves.</span></h1>
-      <p class="hero-lede rise d2">We're a performance marketing agency: we plan, run and optimise Google Ads and Meta Ads for growing brands in India, the US and Canada, and we build the landing pages and tracking behind them. Every rupee is measured against sales and leads, not clicks. For one Shark Tank–featured brand, our Meta ads return 4× what they cost.</p>
-      <div class="btn-row rise d3">
-        <a class="btn btn-pink btn-lg" href="#contact" data-cta="ads-hero"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="bc-micro rise d4"><span>Free, no commitment</span><span>Google &amp; Meta</span><span>Reply within 24 hours</span></p>
-      <?php get_template_part('template-parts/blog-trustline'); ?>
-    </div>
-
-    <figure class="ct-hotline bc-plan ads-audit pop d4">
-      <figcaption class="ch-caption">Your free ads audit covers</figcaption>
-      <svg class="ch-sfx" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,4 71,32 101,19 88,48 116,60 88,72 101,101 71,88 60,116 49,88 19,101 32,72 4,60 32,48 19,19 49,32" fill="#FF4F9A" stroke="#0E0B1F" stroke-width="3" stroke-linejoin="round"/><text x="60" y="66" text-anchor="middle">4× ROAS</text></svg>
-      <img class="ct-kim" src="<?php echo esc_url($team . 'dexter.svg' . $ver); ?>" width="320" height="300" decoding="async" alt="Cartoon of Dexter, our Director of Technology, who sets up the tracking">
-      <ul class="ch-built bc-deliver">
-        <?php foreach ($audit as $d) : ?><li><?php echo esc_html($d); ?></li><?php endforeach; ?>
-      </ul>
-    </figure>
-  </div>
+<?php get_header(); ?>
+<section data-hero="" class="hero" style="position: sticky; top: 0; min-height: clamp(620px, 100vh, 900px); display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: 120px clamp(20px, 2.8vw, 40px) 40px; background: #000000; color: #ffffff; overflow: hidden; isolation: isolate">
+<div class="hv" style="position: absolute; inset: 0"><img width="1600" height="1000" data-still="" src="<?php amx_asset('images/target-3d.jpg'); ?>" alt="A metal target with an arrow in the centre" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%"><canvas data-obj="target" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas></div>
+<div class="hx" style="position: relative;  mix-blend-mode: difference;">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 17px; font-weight: 500; margin-bottom: 14px"><a href="<?php amx_link('/'); ?>" style="padding: 8px 0">Home</a> <span aria-hidden="true">/</span> <a href="<?php amx_link('/services/'); ?>" style="padding: 8px 0">Services</a> <span aria-hidden="true">/</span> <span aria-current="page" style="padding: 8px 0">Performance marketing agency</span></nav>
+<h1 style="margin: 0; max-width: 9.2em; font-size: clamp(44px, min(6.5vw, 12.4vh), 104px); line-height: 0.95; font-weight: 500; letter-spacing: -0.058em">Google &amp; Meta ads that pay for themselves.</h1>
+<p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45">We're a performance marketing agency: we plan, run and optimise Google Ads and Meta Ads for growing brands in India, the UK, the US and Canada, and we build the landing pages and tracking behind them. Every rupee is measured against sales and leads, not clicks. For one Shark Tank-featured brand, our Meta ads return 4× what they cost.</p>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 28px"><a class="bt" href="#contact" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Get a free ads audit</a><span style="font-size: 17px">Free, no commitment, Google &amp; Meta, reply within 24 hours</span></div>
 </section>
-
-<!-- ============ PROOF ============ -->
-<section class="bc-proof" aria-label="Results and reach">
-  <ul class="bc-proof-in">
-    <?php foreach ($proof as [$v, $l, $c]) : ?>
-    <li class="proof-stat reveal"><span class="stat-v" style="color:<?php echo esc_attr($c); ?>"><?php echo esc_html($v); ?></span><span><?php echo $l; // static, contains &amp; ?></span></li>
-    <?php endforeach; ?>
-  </ul>
+<div style="position: relative; z-index: 1">
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 data-lock="" style="margin: 0 0 56px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Your</span> <span style="display: inline-block">free</span> <span style="display: inline-block">ads</span> <span style="display: inline-block">audit</span> <span style="display: inline-block">covers</span></h2><ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 36px 32px"><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">Where your budget is wasted: search terms, placements, audiences</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">Whether your tracking counts real sales and leads</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">Your ads and landing pages, scored for conversion</li><li style="border-top: 1px solid #000000; padding-top: 20px; font-size: clamp(22px, 1.9vw, 27px); line-height: 1.22; font-weight: 500; letter-spacing: -0.025em">A ranked fix list and a realistic ROAS target</li></ul>
 </section>
-
-<!-- ============ SIGNS YOU'RE WASTING SPEND ============ -->
-<section class="sec pain-sec" id="signs">
-  <div class="blob pain-blob" aria-hidden="true"></div>
-  <svg class="spin hide-sm pain-star" aria-hidden="true" width="96" height="96" viewBox="0 0 40 40"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#FF4F9A"/></svg>
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#FF4F9A">SOUND FAMILIAR?</span>
-        <h2 class="h2">Six signs you're <span class="mark-yellow">wasting ad spend.</span></h2>
-      </div>
-      <p class="sec-aside">Most ad accounts we audit leak money in the same places. Each one is fixable, and the free audit shows which ones apply to you.</p>
-    </div>
-    <div class="pain-grid">
-      <?php foreach ($pains as $i => [$pain, $fix, $tone]) : ?>
-      <div class="pain pain-<?php echo esc_attr($tone); ?> reveal">
-        <div class="pain-top">
-          <span class="pain-label">SIGN <?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
-          <p class="pain-text"><?php echo esc_html($pain); ?></p>
-        </div>
-        <div class="pain-fix">
-          <span class="pain-fix-label">WHAT WE DO</span>
-          <p><?php echo esc_html($fix); ?></p>
-          <span class="pain-arrow" aria-hidden="true">→</span>
-        </div>
-      </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
+<div style="background: #ffffff; color: #000000; border-top: 1px solid #000000; border-bottom: 1px solid #000000; overflow: hidden; padding: 26px 0"><p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0">Trusted by Isola, AleuCo, Bailey's Blossoms, Moment, Haliburton Forest, The Golden Months, Cheesecake &amp; Co., AURRA London, Laptop Experts, Khilonaa, Suman Didi, Vihan Sales</p><div data-marq="" aria-hidden="true" style="display: flex; width: max-content; white-space: nowrap; font-size: clamp(34px, 4.6vw, 66px); line-height: 1.1; font-weight: 500; letter-spacing: -0.045em"><span style="padding-right: 0.55em">Isola</span><span style="padding-right: 0.55em">AleuCo</span><span style="padding-right: 0.55em">Bailey's Blossoms</span><span style="padding-right: 0.55em">Moment</span><span style="padding-right: 0.55em">Haliburton Forest</span><span style="padding-right: 0.55em">The Golden Months</span><span style="padding-right: 0.55em">Cheesecake &amp; Co.</span><span style="padding-right: 0.55em">AURRA London</span><span style="padding-right: 0.55em">Laptop Experts</span><span style="padding-right: 0.55em">Khilonaa</span><span style="padding-right: 0.55em">Suman Didi</span><span style="padding-right: 0.55em">Vihan Sales</span><span style="padding-right: 0.55em">Isola</span><span style="padding-right: 0.55em">AleuCo</span><span style="padding-right: 0.55em">Bailey's Blossoms</span><span style="padding-right: 0.55em">Moment</span><span style="padding-right: 0.55em">Haliburton Forest</span><span style="padding-right: 0.55em">The Golden Months</span><span style="padding-right: 0.55em">Cheesecake &amp; Co.</span><span style="padding-right: 0.55em">AURRA London</span><span style="padding-right: 0.55em">Laptop Experts</span><span style="padding-right: 0.55em">Khilonaa</span><span style="padding-right: 0.55em">Suman Didi</span><span style="padding-right: 0.55em">Vihan Sales</span></div></div>
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(64px, 7vw, 100px) clamp(20px, 2.8vw, 40px)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; margin-bottom: 0px"><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">4×</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Return on ad spend from Meta ads for a client</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">3</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Shark Tank-featured brands we work with</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">₹100 Cr</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Company among our clients</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 6.3vw, 96px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">5</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Countries served: India, UK, US, Canada and Australia</p></div></div>
 </section>
-
-<!-- ============ CAMPAIGN TYPES ============ -->
-<section class="sec sx" id="ads-services">
-  <div class="blob sx-blob" aria-hidden="true"></div>
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">WHAT WE MANAGE</span>
-        <h2 class="h2">PPC management across <span class="mark-yellow">Google and Meta.</span></h2>
-      </div>
-      <p class="sec-aside">One channel or all of them. We put budget where your buyers are and move it to whatever returns the most.</p>
-    </div>
-
-    <div class="sx-grid bc-grid ads-grid">
-      <?php foreach ($services as $i => [$grp, $icon, $title, $text]) : ?>
-      <article class="sx-card sx-<?php echo $card[$grp]; ?> reveal">
-        <span class="sx-num" aria-hidden="true"><?php echo sprintf('%02d', $i + 1); ?></span>
-        <span class="sx-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><?php echo $ic[$icon]; ?></svg></span>
-        <div class="sx-body">
-          <span class="sx-tag"><?php echo $groups[$grp]; ?></span>
-          <h3><?php echo $title; ?></h3>
-          <p><?php echo esc_html($text); ?></p>
-        </div>
-      </article>
-      <?php endforeach; ?>
-
-      <aside class="sx-card sx-cta reveal">
-        <span class="sx-tag">NOT SURE WHERE TO START?</span>
-        <h3>Send us your current ad accounts and we'll show you where the budget leaks and which channel to grow first.</h3>
-        <a class="btn btn-yellow" href="#contact" data-cta="ads-services"><?php echo esc_html($cta); ?> <span aria-hidden="true">→</span></a>
-      </aside>
-    </div>
-  </div>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Six</span> <span style="display: inline-block">signs</span> <span style="display: inline-block">you're</span> <span style="display: inline-block">wasting</span> <span style="display: inline-block">ad</span> <span style="display: inline-block">spend.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Most ad accounts we audit leak money in the same places. Each one is fixable, and the free audit shows which ones apply to you.</p></div><div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>You can't say what a sale or lead costs you</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Conversion tracking that counts real revenue</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Clicks keep rising but sales don't</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Search terms, audiences and placements cleaned up</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Boosting posts and hoping for the best</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Full-funnel Meta campaigns with a clear goal</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>The same ad creative has run for months</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>New creative tested every month</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Every ad sends people to your home page</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Landing pages built for each campaign</div></div><div data-join="" class="jn" style="display: flex; margin-bottom: 6px"><div class="ja" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; background: #ffffff; color: #000000; padding: 30px 64px 32px 28px; clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); font-size: clamp(22px, 1.95vw, 28px); line-height: 1.22; font-weight: 500; letter-spacing: -0.02em"><span style="display: block; margin-bottom: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0">The sign</span>Reports full of impressions and CTR</div><div class="jb" style="flex: 1 1 46%; min-width: 0; box-sizing: border-box; margin-left: -32px; background: #262626; color: #ffffff; padding: 30px 28px 32px 62px; clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); font-size: 20px; line-height: 1.4"><span style="display: block; margin-bottom: 8px; font-size: 16px">What we do</span>Reporting on ROAS, cost per lead and revenue</div></div></div>
 </section>
-
-<!-- ============ HOW WE'RE DIFFERENT ============ -->
-<section class="sec sec-tight bc-why" id="why">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">HOW WE'RE DIFFERENT</span>
-        <h2 class="h2">Most agencies manage ads. We manage the <span class="hl-purple">whole path to the sale.</span></h2>
-      </div>
-      <p class="sec-aside">Great ads can't fix a slow landing page or broken tracking. We own all of it, so nothing falls between agencies.</p>
-    </div>
-    <ol class="ads-funnel reveal" aria-label="What we run for you">
-      <?php foreach ($funnel as $i => [$t, $d]) : ?>
-      <li><span class="ads-funnel-n"><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span><b><?php echo esc_html($t); ?></b><span><?php echo esc_html($d); ?></span></li>
-      <?php endforeach; ?>
-    </ol>
-    <div class="bc-compare reveal">
-      <div class="bc-col bc-them">
-        <p class="bc-col-title">A typical ads agency</p>
-        <ul><?php foreach ($them as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
-      </div>
-      <div class="bc-col bc-us">
-        <p class="bc-col-title">Amatchless</p>
-        <ul><?php foreach ($us as $t) : ?><li><?php echo esc_html($t); ?></li><?php endforeach; ?></ul>
-      </div>
-    </div>
-  </div>
+<section data-pin="" class="pin" style="position: relative; background: #ffffff; color: #000000"><div class="pb" style="box-sizing: border-box; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 64px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">PPC</span> <span style="display: inline-block">management</span> <span style="display: inline-block">across</span> <span style="display: inline-block">Google</span> <span style="display: inline-block">and</span> <span style="display: inline-block">Meta.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">One channel or all of them. We put budget where your buyers are and move it to whatever returns the most.</p></div>
+<div class="pw"><div data-track="" class="pt" style="display: flex; flex-wrap: wrap; gap: 44px 0; align-items: stretch"><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Google Search Ads</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Show up the moment buyers search for what you sell. Tight keyword themes, negative keywords and ad copy written for intent, so you pay for buyers, not browsers.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Google Shopping &amp; Performance Max</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Your products with price and photo at the top of Google. Clean product feeds and campaigns split by margin, so the best sellers get the budget.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Google Display Ads</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Banner and responsive ads across millions of sites and apps, aimed at audiences that match your customers, to build demand you can capture later.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">YouTube Ads</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Short video ads that introduce the brand and drive action, targeted by interest, search history and your own customer lists.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Meta Ads (Facebook &amp; Instagram)</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Feed, Reels and Stories campaigns built for sales and leads, with Pixel and Conversions API tracking and new creative tested every month.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Remarketing</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Bring back visitors, cart abandoners and past buyers on Google and Meta with the right message for where they stopped.</p></article><article class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; border-left: 1px solid #000000; padding: 4px 34px 10px 24px"><h3 style="margin: 0 0 22px; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Landing Page Optimisation</h3><p style="margin: 0; max-width: 440px; font-size: 19px; line-height: 1.48">Fast, focused pages built for each campaign, then A/B tested, so more of the clicks you pay for turn into customers.</p></article><div class="pc" style="flex: 1 1 400px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; background: #000000; color: #ffffff; padding: 28px"><p style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.025em">Send us your current ad accounts and we'll show you where the budget leaks and which channel to grow first.</p><a class="bt" href="#contact" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Get a free ads audit</a></div></div></div>
+</div></section>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Most</span> <span style="display: inline-block">agencies</span> <span style="display: inline-block">manage</span> <span style="display: inline-block">ads.</span> <span style="display: inline-block">We</span> <span style="display: inline-block">manage</span> <span style="display: inline-block">the</span> <span style="display: inline-block">whole</span> <span style="display: inline-block">path</span> <span style="display: inline-block">to</span> <span style="display: inline-block">the</span> <span style="display: inline-block">sale.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Great ads can't fix a slow landing page or broken tracking. We own all of it, so nothing falls between agencies.</p></div><ol style="list-style: none; margin: 0 0 84px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 32px 0"><li style="padding-right: 24px"><div aria-hidden="true" data-line="x" style="height: 3px; background: currentColor; transform-origin: left; margin-bottom: 20px"></div><h3 style="margin: 0 0 8px; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Ads</h3><p style="margin: 0">Google and Meta campaigns aimed at buyers</p></li><li style="padding-right: 24px"><div aria-hidden="true" data-line="x" style="height: 3px; background: currentColor; transform-origin: left; margin-bottom: 20px"></div><h3 style="margin: 0 0 8px; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Landing page</h3><p style="margin: 0">Built for the ad, tested to convert</p></li><li style="padding-right: 24px"><div aria-hidden="true" data-line="x" style="height: 3px; background: currentColor; transform-origin: left; margin-bottom: 20px"></div><h3 style="margin: 0 0 8px; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Tracking</h3><p style="margin: 0">Pixel, Conversions API and Google tag</p></li><li style="padding-right: 24px"><div aria-hidden="true" data-line="x" style="height: 3px; background: currentColor; transform-origin: left; margin-bottom: 20px"></div><h3 style="margin: 0 0 8px; font-size: clamp(30px, 3.4vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em">Revenue</h3><p style="margin: 0">ROAS and cost per lead, reported monthly</p></li></ol><div data-join="" class="jn cm" style="display: flex"><div class="ja" style="flex: 1 1 50%; min-width: 0; box-sizing: border-box; background: #262626; color: #ffffff; padding: 40px 110px 40px 32px; clip-path: polygon(0 0, 100% 0, calc(100% - 84px) 100%, 0 100%)"><h3 style="margin: 0 0 48px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.05; font-weight: 500; letter-spacing: -0.04em">A typical ads agency</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.4"><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Manages the ad account and nothing else</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Sends your paid clicks to the home page</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Trusts whatever the platform reports</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Runs the same creative until it dies</li><li style="border-top: 1px solid #4a4a4a; padding: 17px 0">Reports clicks, impressions and CTR</li></ul></div><div class="jb" style="flex: 1 1 54%; min-width: 0; box-sizing: border-box; margin-left: -76px; background: #ffffff; color: #000000; padding: 40px 32px 40px 116px; clip-path: polygon(84px 0, 100% 0, 100% 100%, 0 100%)"><h3 style="margin: 0 0 48px; font-size: clamp(28px, 2.9vw, 42px); line-height: 1.05; font-weight: 500; letter-spacing: -0.04em">Amatchless</h3><ul style="list-style: none; margin: 0; padding: 0; font-size: 19px; line-height: 1.4; font-weight: 500"><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Runs ads, landing pages and tracking as one system</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Builds a landing page for every campaign</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Checks conversions against your real sales and leads</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Tests new creative every month and scales the winners</li><li style="border-top: 1px solid #a8a8a8; padding: 17px 0">Reports ROAS, cost per lead and revenue in plain language</li></ul></div></div>
 </section>
-
-<!-- ============ PROCESS ============ -->
-<section class="sec sec-ink" id="process">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#3DEBB0">HOW WE WORK</span>
-        <h2 class="h2">Four steps from <span style="color:#FF4F9A">wasted spend</span> to profitable growth.</h2>
-      </div>
-      <p class="sec-aside">You see the audit, the plan and the price before you commit to anything. After that, the same senior team runs your account.</p>
-    </div>
-    <div class="step-grid">
-      <?php foreach ($steps as [$n, $c, $tag, $title, $text]) : ?>
-      <div class="step reveal">
-        <span class="step-num" style="color:<?php echo esc_attr($c); ?>"><?php echo esc_html($n); ?></span>
-        <span class="step-tag"><?php echo esc_html($tag); ?></span>
-        <h3><?php echo esc_html($title); ?></h3>
-        <p><?php echo esc_html($text); ?></p>
-      </div>
-      <?php endforeach; ?>
-    </div>
-    <div class="btn-row reveal">
-      <a class="btn btn-yellow btn-lg" href="#contact" data-cta="ads-process">Start with a free ads audit <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+<section id="process" style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 56px clamp(40px, 6vw, 96px); align-items: flex-start"><div class="sk" style="flex: 1 1 360px; min-width: 0; position: sticky; top: 110px"><h2 data-lock="" style="margin: 0 0 0px; max-width: 520px; font-size: clamp(36px, 4.3vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Four</span> <span style="display: inline-block">steps</span> <span style="display: inline-block">from</span> <span style="display: inline-block">wasted</span> <span style="display: inline-block">spend</span> <span style="display: inline-block">to</span> <span style="display: inline-block">profitable</span> <span style="display: inline-block">growth.</span></h2><p style="margin: 28px 0 0; max-width: 430px; font-size: 19px; line-height: 1.45">You see the audit, the plan and the price before you commit to anything. After that, the same senior team runs your account.</p></div><div style="flex: 1.5 1 440px; min-width: 0; position: relative; padding-left: clamp(24px, 3vw, 48px)"><div aria-hidden="true" data-line="y" style="position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: currentColor; transform-origin: top"></div><ol style="list-style: none; margin: 0; padding: 0"><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">1</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Free ads audit</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">We go through your accounts, tracking, creative and landing pages and show you where spend is leaking. No cost, no commitment.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">2</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Fix the foundations</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Tracking you can trust, a clean campaign structure, fresh creative and landing pages that match each ad.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">3</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Launch and test</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Campaigns go live on Google and Meta with clear tests on audiences, offers and creative, watched every week.</p></div></li><li style="display: flex; gap: clamp(18px, 3vw, 48px); padding: 0 0 clamp(48px, 6vw, 84px)"><span aria-hidden="true" style="flex: 0 0 auto; width: clamp(44px, 7.4vw, 112px); font-size: clamp(56px, 8.6vw, 128px); line-height: 0.8; font-weight: 500; letter-spacing: -0.06em">4</span><div style="padding-top: 2px"><h3 style="margin: 0 0 14px; font-size: clamp(28px, 3vw, 44px); line-height: 1.04; font-weight: 500; letter-spacing: -0.04em">Scale what pays back</h3><p style="margin: 0; max-width: 520px; font-size: 19px; line-height: 1.5">Budget moves to the campaigns with the best return. You get a monthly report on ROAS, cost per lead and revenue.</p></div></li></ol></div></div>
 </section>
-
-<!-- ============ WHO IT'S FOR ============ -->
-<section class="sec sec-yellow" id="who">
-  <div class="sec-in">
-    <div class="sec-split reveal">
-      <div class="sec-head">
-        <span class="label" style="color:#5B2EFF">WHO WE RUN ADS FOR</span>
-        <h2 class="h2">Paid advertising for brands that need ads to make money, not noise.</h2>
-      </div>
-      <p class="sec-aside">Whether you sell online, take bookings or are launching something new, the goal is the same: more revenue for every rupee spent.</p>
-    </div>
-    <div class="bc-aud">
-      <?php foreach ($who as [$title, $text, $chips]) : ?>
-      <article class="aud reveal">
-        <h3><?php echo $title; // static, contains &amp; ?></h3>
-        <p><?php echo esc_html($text); ?></p>
-        <div class="chips"><?php foreach ($chips as $ch) : ?><span><?php echo esc_html($ch); ?></span><?php endforeach; ?></div>
-      </article>
-      <?php endforeach; ?>
-    </div>
-  </div>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Paid</span> <span style="display: inline-block">advertising</span> <span style="display: inline-block">for</span> <span style="display: inline-block">brands</span> <span style="display: inline-block">that</span> <span style="display: inline-block">need</span> <span style="display: inline-block">ads</span> <span style="display: inline-block">to</span> <span style="display: inline-block">make</span> <span style="display: inline-block">money,</span> <span style="display: inline-block">not</span> <span style="display: inline-block">noise.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">Whether you sell online, take bookings or are launching something new, the goal is the same: more revenue for every rupee spent.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 56px 36px"><article style="border-top: 1px solid #3d3d3d; padding-top: 24px"><h3 style="margin: 0 0 56px; font-size: clamp(32px, 3.3vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">D2C &amp; e-commerce brands</h3><p style="margin: 0 0 18px; font-size: 19px">Sell more online at a profit. Shopping, Performance Max and Meta catalogue campaigns, tracked to the order.</p><p style="margin: 0; font-weight: 500">ROAS, Shopping, Meta catalogue</p></article><article style="border-top: 1px solid #3d3d3d; padding-top: 24px"><h3 style="margin: 0 0 56px; font-size: clamp(32px, 3.3vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Local &amp; service businesses</h3><p style="margin: 0 0 18px; font-size: 19px">Fill the calendar with real enquiries. Search ads for buying-intent keywords, lead forms and calls, tracked to the lead.</p><p style="margin: 0; font-weight: 500">Leads, Search, Cost per lead</p></article><article style="border-top: 1px solid #3d3d3d; padding-top: 24px"><h3 style="margin: 0 0 56px; font-size: clamp(32px, 3.3vw, 48px); line-height: 1; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance">Founders &amp; creators launching</h3><p style="margin: 0 0 18px; font-size: 19px">Launch a product or brand with paid reach behind it. YouTube and Meta to build an audience, remarketing to convert it.</p><p style="margin: 0; font-weight: 500">Launch, Video, Remarketing</p></article></div>
 </section>
-
-<?php get_template_part('template-parts/section', 'testimonials', ['feature' => 'baileys-blossoms', 'first' => ['moment']]); ?>
-
-<?php get_template_part('template-parts/section', 'faq', [
-  'faqs'  => amatchless_ads_faqs(),
-  'title' => 'Google Ads and Meta Ads questions, answered.',
-]); ?>
-
-<?php get_template_part('template-parts/section', 'contact', [
-  'service' => 'Ads management (Google & Meta)',
-  'title'   => 'Get your free <span style="color:#FFE14D">ads audit.</span>',
-  'lede'    => "Tell us your website, which platforms you advertise on and roughly what you spend each month. We'll review your accounts, tracking and landing pages and send back where the budget leaks and what to fix first. We reply within 24 hours.",
-  'book'    => false,
-  'form'    => [
-    'title'           => 'Request your free ads audit',
-    'msg_label'       => 'Where do you advertise today, and what do you spend? *',
-    'msg_placeholder' => 'Your website, Google and/or Meta, rough monthly ad spend, and what you want more of (sales, leads, bookings).',
-    'submit'          => 'Get my free ads audit',
-    'note'            => 'Confidential. No spam. Free audit, no commitment.',
-  ],
-]); ?>
-
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<h2 style="margin: 0 0 44px; font-size: 20px; line-height: 1.4; font-weight: 500">Don't take our word for it. Take theirs.</h2><blockquote data-words="" style="margin: 0; max-width: 1240px; font-size: clamp(29px, 3.9vw, 58px); line-height: 1.12; font-weight: 500; letter-spacing: -0.04em"><span>“Shark</span> <span>Tank</span> <span>got</span> <span>people</span> <span>to</span> <span>know</span> <span>our</span> <span>name.</span> <span>Amatchless</span> <span>made</span> <span>our</span> <span>ads</span> <span>pay</span> <span>for</span> <span>themselves.</span> <span>They</span> <span>test</span> <span>creative</span> <span>properly,</span> <span>track</span> <span>every</span> <span>dollar,</span> <span>and</span> <span>our</span> <span>Meta</span> <span>campaigns</span> <span>now</span> <span>return</span> <span>four</span> <span>times</span> <span>what</span> <span>we</span> <span>put</span> <span>in,</span> <span>so</span> <span>we</span> <span>scale</span> <span>spend</span> <span>with</span> <span>confidence</span> <span>instead</span> <span>of</span> <span>crossing</span> <span>our</span> <span>fingers.”</span></blockquote><p style="margin: 36px 0 0; font-size: 19px">Founder, Bailey's Blossoms<br><a href="<?php amx_link('/work/baileys-blossoms/'); ?>" style="display: inline-block; padding: 9px 0; font-size: 18px; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px">Read the case study</a></p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 36px 40px; margin-top: clamp(64px, 8vw, 110px)"><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“A drink built around calm can't win by shouting, and Amatchless got that on the first call. They sharpened our branding, grew our organic search and run our paid ads as one plan, so the people looking for a better kind of drink actually find us.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, Moment</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“These guys just don't talk to you with pen and paper, sit with you and understand your emotions.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Namita Sharma, founder of The Golden Months</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“For years my DMs were full of “where can I buy this?” and all I could say was “coming soon”. Amatchless built Isola around how my followers actually shop, on their phones and straight from Instagram, and they run our social every day. The feed and the store finally feel like one brand.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Saanya Khatter, creator and founder of Isola</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“We don't have a salon window anyone walks past. Every booking starts with a search. Amatchless showed us exactly where competitors appeared and we didn't, on Google, on Maps and in AI answers, and they've been closing those gaps month by month. Our brand finally looks as polished as our artists' work.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Founder, AleuCo</figcaption></figure><figure style="margin: 0; border-top: 1px solid #000000; padding: 22px 0 12px"><blockquote style="margin: 0 0 18px; font-size: 19px; line-height: 1.5">“We're 100,000 acres and 100 lakes, open all year, and our old website didn't do any of it justice. Amatchless designed a site that feels like the forest and built a booking system our visitors use to reserve stays and activities in every season.”</blockquote><figcaption style="font-size: 17px; font-weight: 500">Marketing lead, Haliburton Forest</figcaption></figure></div>
+</section>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div class="sk" style="flex: 1 1 340px; min-width: 0; position: sticky; top: 110px"><h2 data-lock="" style="margin: 0 0 0px; max-width: 520px; font-size: clamp(36px, 4.3vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Google</span> <span style="display: inline-block">Ads</span> <span style="display: inline-block">and</span> <span style="display: inline-block">Meta</span> <span style="display: inline-block">Ads</span> <span style="display: inline-block">questions,</span> <span style="display: inline-block">answered.</span></h2><p style="margin: 28px 0 0; max-width: 400px; font-size: 19px; line-height: 1.45">Still unsure? Send us a note and we'll answer it on the call.</p></div><div style="flex: 1.7 1 440px; min-width: 0; border-bottom: 1px solid #3d3d3d"><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How much does Google Ads and Meta Ads management cost?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">It depends on how many platforms and campaigns you need and whether we also make the creative and landing pages. We quote after the free ads audit, so you see the plan and the price before you commit to anything. Our fee is separate from your ad spend, which you pay to Google and Meta directly.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How much should I spend on ads?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">We work it out backwards from your goal: how many sales or leads you want each month and what each one can cost you and still be profitable. That gives a starting budget you can test, and we only scale it once the numbers prove it pays back.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Should I advertise on Google or on Meta (Facebook and Instagram)?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Google catches people who are already searching for what you sell. Meta finds people who are not searching yet but match your best customers. Most businesses do best with both, in the right order, and the audit shows which one to start with for your product and budget.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>How soon will we see results?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Search campaigns can bring traffic within days of launch. Google and Meta both need a few weeks of data to learn who converts, so we judge campaigns on the trend over the first two to three months and report ROAS, cost per lead and revenue throughout.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>What is included in the free ads audit?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">We look at your ad accounts, tracking, creative and landing pages, show where spend is being wasted and what is holding back return on ad spend, and give you a prioritised list of fixes. You keep the findings whether or not you work with us.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Do you make the ad creative and landing pages too?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">Yes. Our team writes the ads, makes the static, carousel and video creative, and builds or improves the landing pages the ads send people to, so the whole path from ad to sale is tested together.</p></details><details class="fq" style="border-top: 1px solid #3d3d3d"><summary style="display: flex; gap: 24px; justify-content: space-between; align-items: center; padding: 22px 0; min-height: 28px; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -0.02em; cursor: pointer"><span>Who owns the ad accounts and the data?</span><span class="pl" aria-hidden="true"></span></summary><p style="margin: 0; max-width: 720px; padding: 0 0 30px; font-size: 19px; line-height: 1.55">You do. Campaigns run in ad accounts that belong to your business, and you keep full access to the accounts, the data and the creative at all times.</p></details></div></div>
+</section>
+<section id="contact" style="position: relative; background: #000000; color: #ffffff; border-top: 1px solid #3d3d3d; padding: clamp(96px, 11vw, 160px) clamp(20px, 2.8vw, 40px) clamp(84px, 9vw, 120px)">
+<h2 data-lock="" style="margin: 0 0 clamp(48px, 6vw, 88px); max-width: 1240px; font-size: clamp(50px, 9.6vw, 146px); line-height: 0.92; font-weight: 500; letter-spacing: -0.062em; text-wrap: balance"><span style="display: inline-block">Get</span> <span style="display: inline-block">your</span> <span style="display: inline-block">free</span> <span style="display: inline-block">ads</span> <span style="display: inline-block">audit.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div style="flex: 1 1 340px; min-width: 0"><p style="margin: 0 0 32px; max-width: 470px; font-size: 20px; line-height: 1.48">Tell us your website, which platforms you advertise on and roughly what you spend each month. We'll review your accounts, tracking and landing pages and send back where the budget leaks and what to fix first. We reply within 24 hours.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="https://calendly.com/amatchless" data-calendly target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">Pick a time for your call</a><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">WhatsApp us</a></div></div><div style="flex: 1.5 1 440px; min-width: 0"><form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px 28px" data-bind-style="display: {{ fd }}" data-on="submit:send"><label style="display: block; font-size: 16px">Your name<input name="name" type="text" autocomplete="name" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Business name, if you have one<input name="company" type="text" autocomplete="organization" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Email<input name="email" type="email" autocomplete="email" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Phone or WhatsApp, optional<input name="phone" type="tel" autocomplete="tel" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Service<select name="service" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; background: #000000"><option>Business discovery and strategy</option><option>Business consultancy</option><option>Custom software and web</option><option>AI automation</option><option>SEO, AEO and GEO</option><option selected="">Google and Meta ads</option><option>Social media management</option><option>Influencer marketing</option><option>Marketplace listings</option><option>Careers, joining the team</option><option>Not sure yet</option></select></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Where do you advertise today, and what do you spend?<textarea name="message" rows="3" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; resize: vertical"></textarea></label><div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center"><button class="bt" type="submit" style="border: 0; border-radius: 0; padding: 18px 30px; background: #ffffff; color: #000000; font-size: 17px; font-weight: 500">Get my free ads audit</button><span style="font-size: 16px; line-height: 1.5">We reply within 24 hours. What you send stays private: <a href="<?php amx_link('/privacy-policy/'); ?>" style="display: inline-block; padding: 7px 0; text-decoration: underline; text-underline-offset: 4px">Privacy policy</a>.</span></div></form>
+<div role="status" aria-live="polite" style="display: none" data-bind-style="display: {{ sd }}"><h3 style="margin: 0 0 18px; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; font-weight: 500; letter-spacing: -0.05em">You're all set.</h3><p style="margin: 0 0 28px; font-size: 20px; line-height: 1.5">We've got your details. Expect to hear from the Amatchless team within 24 hours. In a hurry? Message us on WhatsApp.</p><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Message us on WhatsApp</a></div></div></div>
+</section>
 <?php get_footer(); ?>

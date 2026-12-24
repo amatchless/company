@@ -1,51 +1,26 @@
-<?php get_header(); ?>
-
-<?php while (have_posts()) : the_post();
-  $cats     = get_the_category();
-  $blog_url = amatchless_blog_url();
+<?php
+/* A blog post: the 4.0.0 article design (first-profitable-ad), with the post's own text, category,
+   date, author and reading time. The contents list is built from the post's h2 headings. */
+get_header();
+while (have_posts()) : the_post();
+$cats   = get_the_category();
+$cat    = $cats ? $cats[0] : null;
+$author = amatchless_author_name();
+if ($author === 'Amatchless') $author = 'Amatchless Team';
+$prose  = amx_prose(apply_filters('the_content', get_the_content()));
 ?>
-<article>
-  <section class="page-head page-head-sm">
-    <div class="blob page-blob" aria-hidden="true"></div>
-    <div class="sec-in">
-      <?php if ($cats) : ?>
-      <a class="pill-dark pill-link" href="<?php echo esc_url(get_category_link($cats[0])); ?>"><?php echo esc_html($cats[0]->name); ?></a>
-      <?php else : ?>
-      <span class="pill-dark">Blog</span>
-      <?php endif; ?>
-      <h1 class="h1 h1-post"><?php the_title(); ?></h1>
-      <div class="pmeta">
-        <span><?php echo esc_html(get_the_date()); ?></span><span>·</span>
-        <span>By <?php echo esc_html(amatchless_author_name()); ?></span><span>·</span>
-        <span><?php echo esc_html(amatchless_read_time()); ?></span>
-      </div>
-      <?php if (has_post_thumbnail()) : ?>
-      <div class="post-thumb"><?php the_post_thumbnail('large'); ?></div>
-      <?php endif; ?>
-    </div>
-  </section>
-  <div class="sec-in">
-    <div class="prose">
-      <?php the_content(); ?>
-      <?php $tags = get_the_tags(); if ($tags) : ?>
-      <nav class="chips post-tags" aria-label="Topics">
-        <?php foreach ($tags as $tag) : ?><a class="chip" href="<?php echo esc_url(get_tag_link($tag)); ?>">#<?php echo esc_html($tag->name); ?></a><?php endforeach; ?>
-      </nav>
-      <?php endif; ?>
-      <?php get_template_part('template-parts/post-author'); ?>
-      <nav class="post-nav" aria-label="Post">
-        <a class="btn btn-white" href="<?php echo esc_url($blog_url ?: home_url('/')); ?>">← <?php echo $blog_url ? 'All articles' : 'Home'; ?></a>
-        <?php $next = get_next_post(); $prev = get_previous_post(); $other = $next ?: $prev; if ($other) : ?>
-        <a class="btn btn-white" href="<?php echo esc_url(get_permalink($other)); ?>"><?php echo $next ? 'Next' : 'Previous'; ?> article →</a>
-        <?php endif; ?>
-      </nav>
-    </div>
-  </div>
-</article>
+<section data-hero="0" style="background: #000000; color: #ffffff; padding: clamp(130px, 15vw, 210px) clamp(20px, 2.8vw, 40px) clamp(48px, 6vw, 88px)"><nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 17px; font-weight: 500; margin-bottom: 14px"><a href="<?php amx_link('/'); ?>" style="padding: 8px 0">Home</a> <span aria-hidden="true">/</span> <a href="<?php amx_link('/blog/'); ?>" style="padding: 8px 0">Blog</a> <span aria-hidden="true">/</span> <?php if ($cat) : ?><a href="<?php echo esc_url(get_category_link($cat)); ?>" style="padding: 8px 0"><?php echo esc_html($cat->name); ?></a><?php else : ?><span aria-current="page" style="padding: 8px 0">Article</span><?php endif; ?></nav><h1 data-lock="" style="margin: 0; max-width: 1200px; font-size: clamp(46px, 7.4vw, 112px); line-height: 0.96; font-weight: 500; letter-spacing: -0.06em"><?php echo amx_words(get_the_title()); ?></h1><p style="margin: 32px 0 0; font-size: 19px"><?php echo esc_html(get_the_date()); ?>, by <?php echo esc_html($author); ?>, <?php echo esc_html(amatchless_read_time()); ?></p></section>
+<div style="position: relative">
+<section style="position: relative; background: #ffffff; color: #000000; padding: clamp(56px, 7vw, 100px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 40px clamp(40px, 6vw, 96px); align-items: flex-start"><?php if ($prose["toc"]) : ?><nav class="sk" aria-label="On this page" style="flex: 1 1 260px; max-width: 380px; position: sticky; top: 100px; font-size: 17px"><h2 style="margin: 0 0 10px; font-size: 17px; font-weight: 500">On this page</h2><div style="color: #434343"><?php foreach ($prose["toc"] as [$id, $text]) : ?><a href="#<?php echo esc_attr($id); ?>" style="display: block; padding: 8px 0; line-height: 1.35"><?php echo esc_html($text); ?></a><?php endforeach; ?></div></nav><?php endif; ?><article class="amx-prose" style="flex: 2.4 1 460px; min-width: 0; max-width: 740px; font-size: clamp(19px, 1.5vw, 21px); line-height: 1.62"><?php echo $prose["html"]; ?><div style="margin-top: 72px; border-top: 1px solid #000000; padding-top: 24px"><h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 500">Written by <?php echo esc_html($author); ?></h3><p style="margin: 0 0 24px; font-size: 18px">We are the software, AI and marketing team behind brands like Moment, Bailey's Blossoms and Haliburton Forest. Every article is a playbook we use with clients.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="<?php amx_link('/contact/'); ?>" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #000000; color: #ffffff">Talk to us about your business</a><a class="bt" href="<?php amx_link('/work/'); ?>" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">See our work</a></div></div></article></div>
+</section>
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Written</span> <span style="display: inline-block">by</span> <span style="display: inline-block">the</span> <span style="display: inline-block">team</span> <span style="display: inline-block">behind</span> <span style="display: inline-block">real</span> <span style="display: inline-block">results.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">We are the software, AI and marketing team behind brands like Moment, Bailey's Blossoms and Haliburton Forest.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; margin-bottom: 56px"><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">4×</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Return on ad spend delivered</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">5</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Countries served: India, UK, US, Canada and Australia</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">9</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Core services under one roof</p></div></div><a class="bt" href="<?php amx_link('/work/'); ?>" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">See our work</a>
+</section>
+<section id="contact" style="position: relative; background: #000000; color: #ffffff; border-top: 1px solid #3d3d3d; padding: clamp(96px, 11vw, 160px) clamp(20px, 2.8vw, 40px) clamp(84px, 9vw, 120px)">
+<h2 data-lock="" style="margin: 0 0 clamp(48px, 6vw, 88px); max-width: 1240px; font-size: clamp(50px, 9.6vw, 146px); line-height: 0.92; font-weight: 500; letter-spacing: -0.062em; text-wrap: balance"><span style="display: inline-block">Let's</span> <span style="display: inline-block">make</span> <span style="display: inline-block">your</span> <span style="display: inline-block">business</span> <span style="display: inline-block">matchless.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div style="flex: 1 1 340px; min-width: 0"><p style="margin: 0 0 32px; max-width: 470px; font-size: 20px; line-height: 1.48">Tell us what's slowing you down and where you want to be in twelve months. Pick a 30-minute slot on our calendar, or send us a message and we'll reply within 24 hours.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="https://calendly.com/amatchless" data-calendly target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">Pick a time for your call</a><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">WhatsApp us</a></div></div><div style="flex: 1.5 1 440px; min-width: 0"><form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px 28px" data-bind-style="display: {{ fd }}" data-on="submit:send"><label style="display: block; font-size: 16px">Your name<input name="name" type="text" autocomplete="name" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Business name, if you have one<input name="company" type="text" autocomplete="organization" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Email<input name="email" type="email" autocomplete="email" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Phone or WhatsApp, optional<input name="phone" type="tel" autocomplete="tel" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Service<select name="service" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; background: #000000"><option>Business discovery and strategy</option><option>Business consultancy</option><option>Custom software and web</option><option>AI automation</option><option>SEO, AEO and GEO</option><option>Google and Meta ads</option><option>Social media management</option><option>Influencer marketing</option><option>Marketplace listings</option><option>Careers, joining the team</option><option selected="">Not sure yet</option></select></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">What's slowing your business down?<textarea name="message" rows="3" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; resize: vertical"></textarea></label><div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center"><button class="bt" type="submit" style="border: 0; border-radius: 0; padding: 18px 30px; background: #ffffff; color: #000000; font-size: 17px; font-weight: 500">Send my message</button><span style="font-size: 16px; line-height: 1.5">We reply within 24 hours. What you send stays private: <a href="<?php amx_link('/privacy-policy/'); ?>" style="display: inline-block; padding: 7px 0; text-decoration: underline; text-underline-offset: 4px">Privacy policy</a>.</span></div></form>
+<div role="status" aria-live="polite" style="display: none" data-bind-style="display: {{ sd }}"><h3 style="margin: 0 0 18px; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; font-weight: 500; letter-spacing: -0.05em">You're all set.</h3><p style="margin: 0 0 28px; font-size: 20px; line-height: 1.5">We've got your details. Expect to hear from the Amatchless team within 24 hours. In a hurry? Message us on WhatsApp.</p><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Message us on WhatsApp</a></div></div></div>
+</section>
 <?php endwhile; ?>
-
-<?php get_template_part('template-parts/blog-trust'); ?>
-
-<?php get_template_part('template-parts/section', 'contact'); ?>
-
 <?php get_footer(); ?>

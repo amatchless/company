@@ -74,6 +74,17 @@ function amatchless_seo_map() {
             'title' => 'Blog: Ideas on Brand, Growth & Automation | Amatchless',
             'desc'  => 'Practical articles on branding, paid ads and marketing automation for businesses and creators.',
         ],
+        // Descriptions only: these pages keep the title WordPress or Yoast gives them.
+        'privacy-policy' => [
+            'desc'  => 'How Amatchless collects, uses and protects your personal data on amatchless.com, in our forms, ads and messages, and how to ask us to change or delete it.',
+        ],
+        'terms' => [
+            'desc'  => 'The terms for using amatchless.com, run by Amatchless Private Limited: our services, discovery calls, content, liability and governing law.',
+        ],
+        // Blog posts: 'post-' + the post's slug.
+        'post-first-profitable-ad' => [
+            'desc'  => 'Running your first paid ad? Work out your break-even ROAS, make one clear offer, set up tracking and test small. Eight steps for creators and founders.',
+        ],
     ];
 }
 
@@ -84,6 +95,10 @@ function amatchless_seo_key() {
     if (is_page()) {
         $slug = get_post_field('post_name', get_queried_object_id());
         if (isset(amatchless_seo_map()[$slug])) return $slug;
+    }
+    if (is_singular('post')) {
+        $key = 'post-' . get_post_field('post_name', get_queried_object_id());
+        if (isset(amatchless_seo_map()[$key])) return $key;
     }
     return '';
 }
@@ -214,7 +229,7 @@ function amatchless_service_schema($key, array $service, array $subs, array $faq
             'email' => AMATCHLESS_EMAIL,
             'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Delhi', 'addressRegion' => 'Delhi', 'addressCountry' => 'IN'],
         ],
-        'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada']],
+        'areaServed'  => [['@type' => 'Country', 'name' => 'India'], ['@type' => 'Country', 'name' => 'United Kingdom'], ['@type' => 'Country', 'name' => 'United States'], ['@type' => 'Country', 'name' => 'Canada'], ['@type' => 'Country', 'name' => 'Australia']],
     ], $service, [
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',

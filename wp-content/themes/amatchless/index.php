@@ -1,52 +1,44 @@
-<?php get_header(); ?>
-<?php $thumbs = require get_template_directory() . '/inc/blog-thumbs.php'; ?>
-
-<section class="page-head">
-  <div class="blob page-blob" aria-hidden="true"></div>
-  <div class="sec-in">
-    <span class="pill-dark"><?php echo is_search() ? 'Search' : (is_category() ? 'Category' : (is_tag() ? 'Topic' : (is_archive() ? 'Archive' : 'The Amatchless blog'))); ?></span>
-    <h1 class="h1">
-      <?php
-      if (is_search())                       printf('Results for “%s”', esc_html(get_search_query()));
-      elseif (is_category() || is_tag())     echo esc_html(single_term_title('', false));
-      elseif (is_archive())                  echo esc_html(wp_strip_all_tags(get_the_archive_title()));
-      else                                   echo 'Ideas on brand, growth and <span class="hl-purple">automation.</span>';
-      ?>
-    </h1>
-    <?php if ((is_category() || is_tag()) && term_description()) : ?>
-    <p class="hero-lede"><?php echo esc_html(wp_strip_all_tags(term_description())); ?></p>
-    <?php elseif (!is_search() && !is_archive()) : ?>
-    <p class="hero-lede">Practical thinking for creators and founders — the same playbooks we use for clients. New articles every week.</p>
-    <?php endif; ?>
-    <?php if (is_home()) get_template_part('template-parts/blog-trustline'); ?>
-    <?php if (is_home() || is_category()) amatchless_category_chips(); ?>
-  </div>
+<?php
+/* Blog (/blog/), category and tag lists, search and any other archive: the 4.0.0 blog design.
+   On /blog/ every post is listed and blog.js filters them by category (amx_blog_filter()). */
+get_header();
+if (is_home()) {
+    $heading = 'Ideas on brand, growth and automation.';
+    $lede    = 'Practical thinking for creators and founders, and the same playbooks we use for clients. New articles every week.';
+} elseif (is_search()) {
+    $heading = 'Search: ' . get_search_query();
+    $lede    = '';
+} else {
+    $heading = wp_strip_all_tags(get_the_archive_title());
+    $lede    = wp_strip_all_tags(get_the_archive_description());
+}
+?>
+<section data-hero="" class="hero" style="position: sticky; top: 0; min-height: clamp(620px, 100vh, 900px); display: flex; flex-direction: column; justify-content: flex-end; box-sizing: border-box; padding: 120px clamp(20px, 2.8vw, 40px) 40px; background: #000000; color: #ffffff; overflow: hidden; isolation: isolate">
+<div class="hv" style="position: absolute; inset: 0"><img width="1600" height="1000" data-still="" src="<?php amx_asset('images/sheets-3d.jpg'); ?>" alt="A fan of metal pages" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%"><canvas data-obj="sheets" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas></div>
+<div class="hx" style="position: relative;  mix-blend-mode: difference;">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 17px; font-weight: 500; margin-bottom: 14px"><a href="<?php amx_link('/'); ?>" style="padding: 8px 0">Home</a> <span aria-hidden="true">/</span> <?php if (is_home()) : ?><span aria-current="page" style="padding: 8px 0">Blog</span><?php else : ?><a href="<?php echo esc_url(amatchless_blog_url() ?: home_url('/')); ?>" style="padding: 8px 0">Blog</a> <span aria-hidden="true">/</span> <span aria-current="page" style="padding: 8px 0"><?php echo esc_html($heading); ?></span><?php endif; ?></nav>
+<h1 style="margin: 0; max-width: 8em; font-size: clamp(44px, min(6.5vw, 12.4vh), 104px); line-height: 0.95; font-weight: 500; letter-spacing: -0.058em"><?php echo esc_html($heading); ?></h1>
+<?php if ($lede) : ?><p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.35vw, 19px); line-height: 1.45"><?php echo esc_html($lede); ?></p><?php endif; ?>
+</div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 28px"><a class="bt" href="#posts" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Read the latest</a></div>
 </section>
-
-<section class="sec sec-tight post-list">
-  <div class="sec-in">
-    <?php if (have_posts()) : $n = 0; ?>
-    <?php the_post(); get_template_part('template-parts/post-card', null, ['thumb' => $thumbs[$n++ % 3], 'wide' => true]); ?>
-    <?php if (have_posts()) : ?>
-    <div class="posts">
-      <?php while (have_posts()) : the_post(); get_template_part('template-parts/post-card', null, ['thumb' => $thumbs[$n++ % 3]]); endwhile; ?>
-    </div>
-    <?php endif; ?>
-    <?php
-    $links = paginate_links(['type' => 'array', 'prev_text' => '← Newer', 'next_text' => 'Older →', 'mid_size' => 1]);
-    if ($links) : ?>
-    <nav class="pager" aria-label="More articles">
-      <?php foreach ($links as $l) echo $l; ?>
-    </nav>
-    <?php endif; ?>
-    <?php else : ?>
-    <p class="hero-lede">Nothing here yet. New articles are on the way.</p>
-    <?php endif; ?>
-  </div>
+<div style="position: relative; z-index: 1">
+<section id="posts" style="position: relative; background: #ffffff; color: #000000; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<?php if (is_home() && !is_paged()) : ?><div role="group" aria-label="Filter articles" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px"><button class="bt" type="button" aria-pressed="true" style="background: #000000; color: #ffffff; border: 1px solid #000000; border-radius: 0; padding: 11px 20px; min-height: 48px; font-size: 17px; font-weight: 500" data-bind-attr="aria-pressed=fa0" data-bind-style="background: {{ fb0 }}; color: {{ fc0 }}" data-on="click:f0">All articles</button><button class="bt" type="button" aria-pressed="false" style="background: #ffffff; color: #000000; border: 1px solid #000000; border-radius: 0; padding: 11px 20px; min-height: 48px; font-size: 17px; font-weight: 500" data-bind-attr="aria-pressed=fa1" data-bind-style="background: {{ fb1 }}; color: {{ fc1 }}" data-on="click:f1">SEO</button><button class="bt" type="button" aria-pressed="false" style="background: #ffffff; color: #000000; border: 1px solid #000000; border-radius: 0; padding: 11px 20px; min-height: 48px; font-size: 17px; font-weight: 500" data-bind-attr="aria-pressed=fa2" data-bind-style="background: {{ fb2 }}; color: {{ fc2 }}" data-on="click:f2">Paid ads</button><button class="bt" type="button" aria-pressed="false" style="background: #ffffff; color: #000000; border: 1px solid #000000; border-radius: 0; padding: 11px 20px; min-height: 48px; font-size: 17px; font-weight: 500" data-bind-attr="aria-pressed=fa3" data-bind-style="background: {{ fb3 }}; color: {{ fc3 }}" data-on="click:f3">Content marketing</button><button class="bt" type="button" aria-pressed="false" style="background: #ffffff; color: #000000; border: 1px solid #000000; border-radius: 0; padding: 11px 20px; min-height: 48px; font-size: 17px; font-weight: 500" data-bind-attr="aria-pressed=fa4" data-bind-style="background: {{ fb4 }}; color: {{ fc4 }}" data-on="click:f4">Automation</button><button class="bt" type="button" aria-pressed="false" style="background: #ffffff; color: #000000; border: 1px solid #000000; border-radius: 0; padding: 11px 20px; min-height: 48px; font-size: 17px; font-weight: 500" data-bind-attr="aria-pressed=fa5" data-bind-style="background: {{ fb5 }}; color: {{ fc5 }}" data-on="click:f5">Branding</button></div><?php endif; ?><div aria-live="polite" style="border-bottom: 1px solid #000000"><?php
+$n = 0;
+while (have_posts()) : the_post();
+  $cats = get_the_category();
+  $cat  = $cats ? $cats[0] : null;
+  $f    = $cat ? amx_blog_filter($cat->slug) : 0;
+  if ($n++ === 0 && !is_paged()) : ?><article style="display: block" data-bind-style="display: {{ d<?php echo $f; ?> }}"><a class="sv" href="<?php the_permalink(); ?>" style="--h: #000000; --t: #ffffff; position: relative; display: flex; flex-wrap: wrap; gap: 10px 48px; align-items: flex-start; border-top: 1px solid #000000; padding: 28px 0 32px; overflow: hidden"><span class="n" style="position: relative; flex: 2.2 1 480px; min-width: 0"><h2 style="margin: 0; max-width: 900px; font-size: clamp(36px, 5.2vw, 76px); line-height: 1.04; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance"><?php the_title(); ?></h2></span><span class="d" style="position: relative; flex: 1 1 300px; min-width: 0; font-size: 18px"><span style="display: block; font-weight: 500; margin-bottom: 8px"><?php echo esc_html(($cat ? $cat->name . ", " : "") . get_the_date() . ", " . amatchless_read_time()); ?></span><?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?></span></a></article><?php else : ?><article style="display: block" data-bind-style="display: {{ d<?php echo $f; ?> }}"><a class="sv" href="<?php the_permalink(); ?>" style="--h: #000000; --t: #ffffff; position: relative; display: flex; flex-wrap: wrap; gap: 10px 48px; align-items: flex-start; border-top: 1px solid #000000; padding: 28px 0 32px; overflow: hidden"><span class="n" style="position: relative; flex: 2.2 1 480px; min-width: 0"><h3 style="margin: 0; max-width: 900px; font-size: clamp(26px, 2.9vw, 42px); line-height: 1.04; font-weight: 500; letter-spacing: -0.045em; text-wrap: balance"><?php the_title(); ?></h3></span><span class="d" style="position: relative; flex: 1 1 300px; min-width: 0; font-size: 18px"><span style="display: block; font-weight: 500; margin-bottom: 8px"><?php echo esc_html(($cat ? $cat->name . ", " : "") . get_the_date() . ", " . amatchless_read_time()); ?></span><?php echo esc_html(wp_strip_all_tags(get_the_excerpt())); ?></span></a></article><?php endif;
+endwhile; ?></div><?php amx_pagination(); ?>
 </section>
-
-<?php get_template_part('template-parts/blog-trust'); ?>
-
-<?php get_template_part('template-parts/section', 'contact'); ?>
-
+<section style="position: relative; background: #000000; color: #ffffff; padding: clamp(84px, 10vw, 140px) clamp(20px, 2.8vw, 40px)">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 60px; align-items: flex-end; justify-content: space-between; margin-bottom: 72px"><div style="flex: 3 1 520px; min-width: 0"><h2 data-lock="" style="margin: 0 0 0px; max-width: 1080px; font-size: clamp(40px, 5.9vw, 86px); line-height: 1; font-weight: 500; letter-spacing: -0.05em; text-wrap: balance"><span style="display: inline-block">Written</span> <span style="display: inline-block">by</span> <span style="display: inline-block">the</span> <span style="display: inline-block">team</span> <span style="display: inline-block">behind</span> <span style="display: inline-block">real</span> <span style="display: inline-block">results.</span></h2></div><p style="flex: 1 1 300px; margin: 0; max-width: 460px; font-size: 19px; line-height: 1.45">We are the software, AI and marketing team behind brands like Moment, Bailey's Blossoms and Haliburton Forest.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 40px 32px; margin-bottom: 56px"><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">4×</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Return on ad spend delivered</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">5</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Countries served: India, UK, US, Canada and Australia</p></div><div><p style="margin: 0 0 16px; font-size: clamp(64px, 8.6vw, 128px); line-height: 0.85; font-weight: 500; letter-spacing: -0.065em; white-space: nowrap">9</p><p style="margin: 0; max-width: 300px; font-size: 18px; line-height: 1.4">Core services under one roof</p></div></div><a class="bt" href="<?php amx_link('/work/'); ?>" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">See our work</a>
+</section>
+<section id="contact" style="position: relative; background: #000000; color: #ffffff; border-top: 1px solid #3d3d3d; padding: clamp(96px, 11vw, 160px) clamp(20px, 2.8vw, 40px) clamp(84px, 9vw, 120px)">
+<h2 data-lock="" style="margin: 0 0 clamp(48px, 6vw, 88px); max-width: 1240px; font-size: clamp(50px, 9.6vw, 146px); line-height: 0.92; font-weight: 500; letter-spacing: -0.062em; text-wrap: balance"><span style="display: inline-block">Let's</span> <span style="display: inline-block">make</span> <span style="display: inline-block">your</span> <span style="display: inline-block">business</span> <span style="display: inline-block">matchless.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 48px clamp(40px, 6vw, 96px); align-items: flex-start"><div style="flex: 1 1 340px; min-width: 0"><p style="margin: 0 0 32px; max-width: 470px; font-size: 20px; line-height: 1.48">Tell us what's slowing you down and where you want to be in twelve months. Pick a 30-minute slot on our calendar, or send us a message and we'll reply within 24 hours.</p><div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="bt" href="https://calendly.com/amatchless" data-calendly target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">Pick a time for your call</a><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">WhatsApp us</a></div></div><div style="flex: 1.5 1 440px; min-width: 0"><form style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 26px 28px" data-bind-style="display: {{ fd }}" data-on="submit:send"><label style="display: block; font-size: 16px">Your name<input name="name" type="text" autocomplete="name" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Business name, if you have one<input name="company" type="text" autocomplete="organization" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Email<input name="email" type="email" autocomplete="email" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; font-size: 16px">Phone or WhatsApp, optional<input name="phone" type="tel" autocomplete="tel" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px"></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">Service<select name="service" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; background: #000000"><option>Business discovery and strategy</option><option>Business consultancy</option><option>Custom software and web</option><option>AI automation</option><option>SEO, AEO and GEO</option><option>Google and Meta ads</option><option>Social media management</option><option>Influencer marketing</option><option>Marketplace listings</option><option>Careers, joining the team</option><option selected="">Not sure yet</option></select></label><label style="display: block; grid-column: 1 / -1; font-size: 16px">What's slowing your business down?<textarea name="message" rows="3" required="" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 0; background: transparent; color: #ffffff; border: 0; border-bottom: 1px solid #8a8a8a; border-radius: 0; font: inherit; font-size: 19px; resize: vertical"></textarea></label><div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center"><button class="bt" type="submit" style="border: 0; border-radius: 0; padding: 18px 30px; background: #ffffff; color: #000000; font-size: 17px; font-weight: 500">Send my message</button><span style="font-size: 16px; line-height: 1.5">We reply within 24 hours. What you send stays private: <a href="<?php amx_link('/privacy-policy/'); ?>" style="display: inline-block; padding: 7px 0; text-decoration: underline; text-underline-offset: 4px">Privacy policy</a>.</span></div></form>
+<div role="status" aria-live="polite" style="display: none" data-bind-style="display: {{ sd }}"><h3 style="margin: 0 0 18px; font-size: clamp(38px, 4.6vw, 66px); line-height: 1; font-weight: 500; letter-spacing: -0.05em">You're all set.</h3><p style="margin: 0 0 28px; font-size: 20px; line-height: 1.5">We've got your details. Expect to hear from the Amatchless team within 24 hours. In a hurry? Message us on WhatsApp.</p><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Message us on WhatsApp</a></div></div></div>
+</section>
 <?php get_footer(); ?>

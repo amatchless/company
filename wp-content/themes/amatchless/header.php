@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+<?php
+/* Header for the main site (theme 4.0.0 design). The ad landing pages use header-lp.php. */
+?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 <?php get_template_part('template-parts/head-tags'); ?>
@@ -10,75 +12,10 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#top">Skip to content</a>
-<?php $blog_url = amatchless_blog_url(); ?>
-
-<header class="nav" id="nav">
-  <nav class="nav-pill" aria-label="Primary">
-    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="Amatchless home">
-      <svg class="spin" width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="#5B2EFF"/></svg>
-      <span>amatchless</span>
-    </a>
-    <?php
-    $nav_services = amatchless_nav_services();
-    $nav_on_service = is_page('services');
-    foreach ($nav_services as [, $items]) { if (is_page(array_keys($items))) $nav_on_service = true; }
-    $chev = '<svg class="nav-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9 L12 15 L18 9"/></svg>';
-    ?>
-    <div class="navlinks">
-      <div class="nav-dd" id="navDd">
-        <button class="nav-dd-btn<?php echo $nav_on_service ? ' is-current' : ''; ?>" id="navDdBtn" type="button" aria-expanded="false" aria-controls="navDdPanel">Services <?php echo $chev; ?></button>
-        <div class="nav-dd-panel" id="navDdPanel">
-          <div class="nav-dd-cols">
-            <?php foreach ($nav_services as $grp => [$grp_label, $items]) : ?>
-            <div class="nav-dd-col nav-dd-<?php echo $grp; ?>">
-              <p class="nav-dd-label" id="navDd-<?php echo $grp; ?>"><?php echo $grp_label; ?></p>
-              <ul aria-labelledby="navDd-<?php echo $grp; ?>">
-                <?php foreach ($items as $slug => [$label, $desc, $icon]) : ?>
-                <li><a class="nav-dd-link" href="<?php echo esc_url(amatchless_page_url($slug)); ?>" data-nav="<?php echo esc_attr(html_entity_decode($label)); ?>"<?php echo is_page($slug) ? ' aria-current="page"' : ''; ?>>
-                  <span class="nav-dd-ic"><?php echo amatchless_nav_icon($icon); ?></span>
-                  <span class="nav-dd-txt"><b><?php echo $label; ?></b><small><?php echo esc_html($desc); ?></small></span>
-                </a></li>
-                <?php endforeach; ?>
-              </ul>
-            </div>
-            <?php endforeach; ?>
-          </div>
-          <div class="nav-dd-foot">
-            <a class="nav-dd-all" href="<?php echo esc_url(amatchless_page_url('services')); ?>" data-nav="All services"<?php echo is_page('services') ? ' aria-current="page"' : ''; ?>>All services overview <span aria-hidden="true">→</span></a>
-            <span class="nav-dd-help">Not sure where to start? <a <?php echo amatchless_calendly_attrs(); ?>>Book a free call</a></span>
-          </div>
-        </div>
-      </div>
-      <a href="<?php echo esc_url(is_front_page() ? '#process' : home_url('/#process')); ?>" class="nav-how">How we work</a>
-      <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
-      <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
-      <a href="<?php echo esc_url($blog_url ?: amatchless_anchor('blog')); ?>">Blog</a>
-      <a href="<?php echo esc_url(amatchless_page_url('contact')); ?>">Contact</a>
-    </div>
-    <div class="nav-cta">
-      <a <?php echo amatchless_calendly_attrs(); ?> class="btn btn-ink">Book a call <span aria-hidden="true">↗</span></a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mm-group">
-      <button class="mm-toggle" id="mmToggle" type="button" aria-expanded="false" aria-controls="mmServices">Services <?php echo $chev; ?></button>
-      <ul class="mm-sub" id="mmServices" hidden>
-        <li><a class="mm-all" href="<?php echo esc_url(amatchless_page_url('services')); ?>" data-nav="All services">All services overview <span aria-hidden="true">→</span></a></li>
-        <?php foreach ($nav_services as [, $items]) : foreach ($items as $slug => [$label]) : ?>
-        <li><a href="<?php echo esc_url(amatchless_page_url($slug)); ?>" data-nav="<?php echo esc_attr(html_entity_decode($label)); ?>"<?php echo is_page($slug) ? ' aria-current="page"' : ''; ?>><?php echo $label; ?></a></li>
-        <?php endforeach; endforeach; ?>
-      </ul>
-    </div>
-    <a href="<?php echo esc_url(is_front_page() ? '#process' : home_url('/#process')); ?>">How we work</a>
-    <a href="<?php echo esc_url(amatchless_page_url('work')); ?>">Work</a>
-    <a href="<?php echo esc_url(amatchless_page_url('about')); ?>">About</a>
-    <a href="<?php echo esc_url($blog_url ?: amatchless_anchor('blog')); ?>">Blog</a>
-    <a href="<?php echo esc_url(amatchless_page_url('contact')); ?>">Contact</a>
-  </div>
+<a class="skip-link" href="#top">Skip to content</a>
+<div style="position: relative; font-family: Geist, Inter, Arial, sans-serif; color: #000000; background: #000000; font-size: 18px; line-height: 1.5; overflow-x: clip" data-ref="root">
+<header style="position: sticky; top: 0; z-index: 60; height: 0; color: #ffffff">
+<div data-bar="" data-open="0" class="bar" style="position: relative; z-index: 2; display: flex; gap: 8px 32px; align-items: center; justify-content: space-between; padding: 14px clamp(20px, 2.8vw, 40px); font-size: 17px; font-weight: 500; line-height: 1.4" data-bind-attr="data-open=mo"><a href="<?php amx_link('/'); ?>" aria-label="Amatchless home" data-nav="Logo" style="display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 21px"><svg width="38" height="29" viewBox="58 58 1010 782" aria-hidden="true"><path fill="currentColor" d="M672.32,167.32 L388.50,658.59 L396.14,687.55 L479.82,832.32 L490.32,839.32 L582.27,839.64 L591.82,830.09 L504.64,671.95 L505.27,657.95 L545.68,587 L559.05,575.23 L580.05,590.18 L722.91,836.77 L820.27,839 L829.82,831.68 L807.23,781.41 L623.32,464.82 L623.95,449.55 L664.05,379.86 L681.55,367.45 L701.27,385.91 L959.32,833.91 L969.18,839.32 L1064,837.73 L1066.86,820.86 L711.45,201.05 L690.14,168.59 Z M627.45,61.05 L500.5,58.82 L490.64,65.82 L58.55,815.14 L59.18,837.73 L341.09,839.32 L350,835.18 L352.23,823.41 L301.95,742.27 L238.95,739.41 L230.05,730.18 L229.73,720.32 L547.27,169.55 L566.36,163.18 L583.23,179.41 L595.64,180.68 L614.41,157.45 L644.64,103.36 L644,85.55 Z"></path></svg>Amatchless</a><nav class="dk" aria-label="Main" style="display: flex; gap: 0 28px"><a class="nl" href="<?php amx_link('/services/'); ?>" style="padding: 11px 0"<?php amx_current('services'); ?>>Services</a><a class="nl" href="<?php amx_link('/work/'); ?>" style="padding: 11px 0"<?php amx_current('work'); ?>>Work</a><a class="nl" href="<?php amx_link('/about/'); ?>" style="padding: 11px 0"<?php amx_current('about'); ?>>About</a><a class="nl" href="<?php amx_link('/blog/'); ?>" style="padding: 11px 0"<?php amx_current('blog'); ?>>Blog</a><a class="nl" href="<?php amx_link('/careers/'); ?>" style="padding: 11px 0"<?php amx_current('careers'); ?>>Careers</a></nav><a class="dk" href="<?php amx_link('/contact/'); ?>" style="padding: 10px 0; box-shadow: inset 0 -2px 0 #ffffff">Book a call</a><button class="mb" type="button" aria-expanded="false" aria-controls="menu" style="display: none; min-width: 72px; min-height: 48px; padding: 0; background: none; border: 0; color: #ffffff; font-size: 18px; font-weight: 500; text-align: right" data-bind-attr="aria-expanded=mx" data-on="click:menu" data-bind-text="{{ mt }}">Menu</button></div>
+<div id="menu" style="position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh; max-height: 1100px; overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; background: #000000; padding: 96px clamp(20px, 2.8vw, 40px) 40px; visibility: hidden; clip-path: inset(0% 0% 100% 0%); transition: clip-path .55s cubic-bezier(.7,0,.15,1), visibility 0s .55s" data-bind-style="visibility: {{ mv }}; clip-path: {{ mc }}; transition: clip-path .55s cubic-bezier(.7,0,.15,1), visibility 0s {{ md }}"><nav aria-label="Menu" style="display: flex; flex-wrap: wrap; gap: 28px 80px"><div><a href="<?php amx_link('/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('home'); ?>>Home</a><a href="<?php amx_link('/services/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('services'); ?>>Services</a><a href="<?php amx_link('/work/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('work'); ?>>Work</a><a href="<?php amx_link('/about/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('about'); ?>>About</a><a href="<?php amx_link('/blog/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('blog'); ?>>Blog</a><a href="<?php amx_link('/careers/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('careers'); ?>>Careers</a><a href="<?php amx_link('/contact/'); ?>" style="display: block; padding: 6px 0; font-size: clamp(32px, 5.4vh, 60px); line-height: 1.04; font-weight: 500; letter-spacing: -0.05em"<?php amx_current('contact'); ?>>Contact</a></div><div style="padding-top: 6px"><a href="<?php amx_link('/business-discovery-strategy/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Business discovery and strategy</a><a href="<?php amx_link('/business-consultancy/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Business consultancy</a><a href="<?php amx_link('/custom-software-web/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Custom software and web</a><a href="<?php amx_link('/ai-automation/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">AI automation</a><a href="<?php amx_link('/seo-aeo-geo/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">SEO, AEO and GEO</a><a href="<?php amx_link('/google-meta-ads/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Google and Meta ads</a><a href="<?php amx_link('/social-media-management/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Social media management</a><a href="<?php amx_link('/influencer-marketing/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Influencer marketing</a><a href="<?php amx_link('/marketplace-listings/'); ?>" style="display: block; padding: 9px 0; font-size: 18px; line-height: 1.4">Marketplace listings</a></div></nav><div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px"><a class="bt" href="<?php amx_link('/contact/'); ?>" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; background: #ffffff; color: #000000">Book a discovery call</a><a class="bt" href="<?php echo esc_url(AMATCHLESS_WHATSAPP); ?>" target="_blank" rel="noopener" style="display: inline-block; padding: 17px 28px; font-size: 17px; line-height: 1.3; font-weight: 500; box-shadow: inset 0 0 0 1px currentColor">WhatsApp us</a></div></div>
 </header>
-
-<main id="top">
+<span id="top"></span>

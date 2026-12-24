@@ -3,7 +3,7 @@
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
-<?php get_template_part('template-parts/head-tags', null, ['gtm_delay' => amatchless_is_thank_you() ? 0 : 3500]); ?>
+<?php get_template_part('template-parts/head-tags', null, ['gtm_delay' => amatchless_is_thank_you() ? 0 : 3500, 'theme_color' => '#FBFAFF']); ?>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class('lp-body'); ?>>

@@ -1,11 +1,13 @@
 <?php
 /* Shared <head> start for the main site (header.php) and the ad landing pages (header-lp.php).
-   $args['gtm_delay']: ms before Tag Manager loads if the visitor doesn't interact first (0 = load at once). */
+   $args['gtm_delay']: ms before Tag Manager loads if the visitor doesn't interact first (0 = load at once).
+   $args['theme_color']: browser bar colour (black on the main site, the 3.x light colour on the ad pages). */
 $gtm_delay = isset($args['gtm_delay']) ? (int) $args['gtm_delay'] : 3500;
+$theme_color = $args['theme_color'] ?? '#000000';
 ?>
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBFAFF">
+<meta name="theme-color" content="<?php echo esc_attr($theme_color); ?>">
 <!-- Meta (Facebook) domain verification: must stay plain HTML in the <head>, not in Tag Manager -->
 <meta name="facebook-domain-verification" content="3qz4csx5tyaqf2irotm4jtqstmemi9" />
 <!-- Google Tag Manager -->
